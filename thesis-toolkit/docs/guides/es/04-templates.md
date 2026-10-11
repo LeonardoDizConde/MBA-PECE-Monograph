@@ -89,7 +89,7 @@ Referencias.
 
 Carga `abnt/generic` y cambia solo lo que el *Modelo* del curso y la mayoría de las tesis anteriores hacen distinto: una
 cara sin páginas en blanco, número de capítulo con punto (`1. INTRODUÇÃO`), número de página en 12 pt,
-párrafos sin sangría y con una línea en blanco entre ellos, tablas con cuadrícula completa, viñetas en
+tablas con cuadrícula completa, viñetas en
 vez de `a)`, palabras clave separadas por comas, citas `(SILVA, 2020)`, resumen sin referencia.
 
 ## `pucsp/computer-science`: trabajo de conclusión de curso de la PUC-SP

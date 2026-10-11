@@ -109,7 +109,7 @@ que o *Modelo* do orientador e a maioria das monografias anteriores fazem difere
 | Páginas | frente e verso, versos em branco | `oneside` e `openany`, sem páginas em branco |
 | Número do capítulo | `1 INTRODUÇÃO` | `1. INTRODUÇÃO` (o Modelo também), inclusive no sumário |
 | Número de página | 10 a 11 pt | 12 pt (o Modelo também) |
-| Parágrafos | não especificado | sem recuo, linha em branco entre parágrafos (o Modelo) |
+| Parágrafos | não especificado | recuo de 1,3 cm, sem linha em branco entre parágrafos (o do `abnt/generic`) |
 | Tabelas | sem traços verticais | grade completa |
 | Listas | alíneas `a)` | marcadores |
 | Palavras-chave | separadas por ponto | separadas por vírgula (o Modelo) |

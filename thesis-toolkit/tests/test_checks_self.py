@@ -75,3 +75,60 @@ def test_given_bold_and_plain_lines_when_parsing_heading_numbers_then_only_bold_
 def test_given_accented_and_spaced_text_when_normalizing_then_accents_and_case_are_dropped():
     """Dado texto com acento e espaços repetidos, quando normalizamos, então acento e caixa somem."""
     assert abnt_pdf.normalize("  Folha  de Aprovação ") == "folha de aprovacao"
+
+
+def test_given_a_toc_page_number_below_the_header_band_when_classifying_then_it_is_not_a_page_number():
+    """Dado o número de página de uma linha do Sumário a 3 cm do topo, quando classificamos, então ele não é número de página.
+
+    Quando o Sumário passa de uma página, a primeira entrada da folha seguinte começa na margem
+    superior e termina em um número solto, que não é o número da folha.
+    """
+
+    def line(text: str, top_cm: float) -> abnt_pdf.Line:
+        bold = False
+        return abnt_pdf.Line(1, text, 18.5, top_cm, 19.0, top_cm + 0.5, top_cm + 0.4, 12, bold, 0)
+
+    assert line("10", top_cm=1.75).is_page_number
+    assert not line("19", top_cm=3.03).is_page_number
+    assert not line("Capítulo 1", top_cm=1.75).is_page_number
+
+
+def make_two_page_pdf(path, odd_left_cm: float, even_left_cm: float) -> str:
+    """PDF de duas páginas A4: o texto da 1ª (anverso) e o da 2ª (verso) em posições diferentes."""
+    document = pymupdf.open()
+    for left_cm in (odd_left_cm, even_left_cm):
+        page = document.new_page(width=A4_POINTS[0], height=A4_POINTS[1])
+        page.insert_text(
+            (left_cm * abnt_pdf.POINTS_PER_CENTIMETER, 4.0 * abnt_pdf.POINTS_PER_CENTIMETER),
+            "Texto de teste",
+            fontsize=12.0,
+        )
+    target = str(path / "frente-verso.pdf")
+    document.save(target)
+    return target
+
+
+def test_given_a_double_sided_layout_when_checking_margins_then_the_verso_may_start_at_2cm(
+    tmp_path,
+):
+    """Dado frente e verso (verso a 2 cm da esquerda), quando checamos as margens, então nada é reportado."""
+    assert problems_of(make_two_page_pdf(tmp_path, odd_left_cm=3.0, even_left_cm=2.0)) == []
+
+
+def test_given_a_single_sided_layout_when_the_second_page_starts_at_2cm_then_it_is_reported(
+    tmp_path,
+):
+    """Dado página única com a 2ª página a 2 cm da esquerda, quando checamos, então a esquerda é reprovada."""
+    pdf = make_two_page_pdf(tmp_path, odd_left_cm=3.0, even_left_cm=3.0)
+    assert problems_of(pdf) == []
+    document = pymupdf.open()
+    for left_cm in (2.0, 2.0):
+        page = document.new_page(width=A4_POINTS[0], height=A4_POINTS[1])
+        page.insert_text(
+            (left_cm * abnt_pdf.POINTS_PER_CENTIMETER, 4.0 * abnt_pdf.POINTS_PER_CENTIMETER),
+            "Texto",
+            fontsize=12.0,
+        )
+    target = str(tmp_path / "estreito.pdf")
+    document.save(target)
+    assert any("esquerda" in problem for problem in problems_of(target))

@@ -7,15 +7,41 @@
 % modelos do documento, coloca natureza + área + orientador no bloco que
 % começa no meio da página e vai até a margem direita (Seção 2.2.1).
 % Valores vêm de .env (VERSION, AREA, ...) via thesis-toolkit/latex/metadata.tex.
+%
+% Título da capa e da folha de rosto em 14 pt (negrito), como nos modelos em
+% Word (\ABNTEXchapterfont\bfseries\LARGE do abntex2 dá ~20,7 pt na capa e
+% \Large ~17,3 pt na folha de rosto, grande demais para o formato A4).
 % ============================================================================
 \makeatletter
+\newcommand{\covertitlesize}{\fontsize{14pt}{17pt}\selectfont}
+
+% Capa: a do abntex2 (\imprimircapa), só com o título em 14 pt.
+\renewcommand{\imprimircapa}{%
+    \begin{capa}%
+        \center
+        \ABNTEXchapterfont\large\imprimirautor
+
+        \vfill
+        \begin{center}
+            \ABNTEXchapterfont\bfseries\covertitlesize\imprimirtitulo
+        \end{center}
+        \vfill
+
+        \large\imprimirlocal
+
+        \large\imprimirdata
+
+        \vspace*{1cm}
+    \end{capa}
+}
+
 \renewcommand{\folhaderostocontent}{%
     \begin{center}
         {\ABNTEXchapterfont\large\imprimirautor}
 
         \vspace*{\fill}\vspace*{\fill}
         \begin{center}
-            \ABNTEXchapterfont\bfseries\Large\imprimirtitulo
+            \ABNTEXchapterfont\bfseries\covertitlesize\imprimirtitulo
         \end{center}
         \vspace*{\fill}
 

@@ -48,20 +48,19 @@
         dos requisitos para a conclusão do curso de \envProgram.}
 
     % Número de página em 12 pt. Modelo: 12 pt. Alunos: 25/39. Diretrizes:
-    % fonte menor, 10 ou 11. Mesmos cabeçalhos do abntex2.cls, trocando
-    % \ABNTEXfontereduzida por \normalsize só no número da página.
+    % fonte menor, 10 ou 11. Mesmo estilo do abnt (só o número, no canto
+    % superior direito; thesis-toolkit/latex/page-template.tex), trocando
+    % \ABNTEXfontereduzida por \normalsize.
     \makepagestyle{abntheadings}
-    \makeevenhead{abntheadings}{\normalsize\thepage}{}{\ABNTEXfontereduzida\textit\leftmark}
-    \makeoddhead{abntheadings}{\ABNTEXfontereduzida\textit\rightmark}{}{\normalsize\thepage}
-    \makeheadrule{abntheadings}{\textwidth}{\normalrulethickness}
+    \makeevenhead{abntheadings}{\normalsize\thepage}{}{}
+    \makeoddhead{abntheadings}{}{}{\normalsize\thepage}
     \makepagestyle{abntchapfirst}
     \makeoddhead{abntchapfirst}{}{}{\normalsize\thepage}
 
-    % Parágrafo sem recuo e com uma linha em branco entre parágrafos.
-    % Modelo: assim. Alunos: dividido (24 com recuo, 23 sem). Diretrizes: não
-    % definem.
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{\onelineskip}
+    % Parágrafo: o do abnt (recuo de 1,3 cm, sem linha em branco entre
+    % parágrafos; thesis-toolkit/latex/page-template.tex). O Modelo traz o
+    % texto de exemplo sem recuo, mas os trabalhos anteriores se dividem
+    % (24 com recuo, 23 sem) e as Diretrizes não definem.
 
     % Tabelas com grade. Alunos: 30/39. Diretrizes: sem traços verticais.
     % Os comandos do booktabs viram \hline e \gridtables (thesis-toolkit/latex/components.tex)

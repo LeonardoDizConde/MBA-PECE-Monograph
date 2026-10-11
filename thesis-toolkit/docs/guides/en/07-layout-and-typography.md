@@ -48,6 +48,14 @@ Title above the figure or table, with label and number separated from the title 
 
 ## Paragraphs
 
-Base: first-line indent 1.3 cm and 0.2 cm between paragraphs. The course template uses no indent and a
-blank line between paragraphs. The guidelines define neither. Override preferences in a template's
+Base: first-line indent 1.3 cm and no extra space between paragraphs (the indent separates them).
+1.3 cm is the canonical abntex2 model value: NBR 14724 and the guidelines fix neither the indent
+nor the paragraph spacing. All templates use this default. Override preferences in a template's
 `\templatesetup`, not in `page-template.tex`.
+
+## Page number and cover title
+
+The page number sits alone in the header, top right (top left on the verso, in `twoside`).
+abntex2's default style also prints the chapter title on continuation pages, which the guidelines
+do not ask for and which intrudes on the top margin; the toolkit does not print it. The cover and
+title-page title is set in 14 pt bold, as in the Word models.

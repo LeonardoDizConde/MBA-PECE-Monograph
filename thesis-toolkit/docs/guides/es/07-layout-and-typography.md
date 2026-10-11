@@ -48,6 +48,14 @@ largo. La "Fonte:" (fuente) y la "Legenda:" opcional van debajo, en tamaño redu
 
 ## Párrafos
 
-Base: sangría de primera línea de 1,3 cm y 0,2 cm entre párrafos. La plantilla del curso no usa sangría y
-deja una línea en blanco entre párrafos. Las directrices no definen ninguna de las dos cosas. Sobrescribe
-las preferencias en el `\templatesetup` de una plantilla, no en `page-template.tex`.
+Base: sangría de primera línea de 1,3 cm y ningún espacio extra entre párrafos (la sangría los separa).
+1,3 cm es el valor del modelo canónico de abntex2: la NBR 14724 y las directrices no fijan ni la
+sangría ni el espacio entre párrafos. Todas las plantillas usan este valor. Sobrescribe las
+preferencias en el `\templatesetup` de una plantilla, no en `page-template.tex`.
+
+## Número de página y título de la portada
+
+El número va solo en el encabezado, arriba a la derecha (en el verso, en `twoside`, a la izquierda).
+El estilo de abntex2 también imprime el título del capítulo en las hojas de continuación, algo que las
+directrices no piden y que invade el margen superior; el toolkit no lo imprime. El título de la portada
+y de la hoja de rostro va en 14 pt, negrita, como en los modelos de Word.

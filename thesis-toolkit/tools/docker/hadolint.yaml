@@ -1,5 +1,5 @@
 # Configuração do hadolint (linter de Dockerfile). Rode da raiz do repositório:
-#   docker run --rm -v "$PWD:/work" -w /work hadolint/hadolint hadolint --config thesis-toolkit/tools/docker/hadolint.yaml thesis-toolkit/tools/docker/Dockerfile
+#   MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W 2>/dev/null || pwd):/work" -w /work hadolint/hadolint hadolint --config thesis-toolkit/tools/docker/hadolint.yaml thesis-toolkit/tools/docker/Dockerfile
 ignored:
   # Fixar a versão de cada pacote apt quebra a cada atualização da imagem do TeX Live; a
   # reprodutibilidade vem da etiqueta da imagem base (thesis-toolkit/tools/scripts/tools.env), não do apt.

@@ -103,7 +103,8 @@ desde 2024):
    esquerda (Seção 2.2, repetido na Seção 4.1)
 8. N/A — a diretriz não especifica recuo de primeira linha de
    parágrafo (`\parindent`) nem espaçamento entre parágrafos
-   (`\parskip`) além da entrelinha de 1,5 já citada
+   (`\parskip`) além da entrelinha de 1,5 já citada. O toolkit usa
+   recuo de 1,3 cm (o do abntex2) e `\parskip` de 0
 
 ## 5. Numeração progressiva de seções e destaque tipográfico (NBR 6024)
 

@@ -87,8 +87,8 @@ reference, title page with version and concentration area, author-date citations
 ## `poli-usp/pece/mba-software-engineering`: the course layer
 
 Loads `abnt/generic` and changes only what the course *Model* and most previous theses do differently: one-sided
-without blank pages, chapter number with a dot (`1. INTRODUÇÃO`), page number at 12 pt, paragraphs
-without indent and a blank line between them, tables with full grid, bullets instead of `a)`,
+without blank pages, chapter number with a dot (`1. INTRODUÇÃO`), page number at 12 pt, tables
+with full grid, bullets instead of `a)`,
 keywords separated by commas, citations `(SILVA, 2020)`, abstract without reference.
 
 ## `pucsp/computer-science`: PUC-SP final project
