@@ -42,12 +42,21 @@ def test_given_the_monograph_when_measuring_text_margins_then_they_follow_the_gu
 def test_given_a_numbered_page_when_locating_the_number_then_it_is_at_the_top_right(
     document, lines
 ) -> None:
-    """Dado uma página numerada, quando localizamos o número, então ele está no canto superior direito [Seção 2.2.2]."""
+    """Dado uma página numerada, quando localizamos o número, então ele está no canto superior direito [Seção 2.2.2].
+
+    Em frente e verso, o número das folhas pares (verso) fica no canto superior esquerdo.
+    """
+    mirrored = abnt_pdf.mirrored_layout(lines)
     for line in lines:
         if not line.is_page_number:
             continue
         width, _ = abnt_pdf.page_size_cm(document, line.page)
-        assert line.left_cm > width / 2, f"p.{line.page}: número fora da metade direita"
+        if mirrored and line.page % 2 == 0:
+            assert line.left_cm < width / 2, (
+                f"p.{line.page}: número do verso fora da metade esquerda"
+            )
+        else:
+            assert line.left_cm > width / 2, f"p.{line.page}: número fora da metade direita"
         assert line.top_cm < abnt_pdf.MARGIN_TOP_CM, f"p.{line.page}: número abaixo da margem"
 
 

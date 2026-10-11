@@ -68,7 +68,9 @@ Todos os serviços herdam as mesmas restrições (âncora `x-tool` no `compose.y
 
 - A imagem base é fixada por etiqueta em `thesis-toolkit/tools/scripts/tools.env`; troque lá e aqui juntos.
 - `hadolint` confere o `Dockerfile`:
-  `docker run --rm -v "$PWD:/work" -w /work hadolint/hadolint hadolint --config thesis-toolkit/tools/docker/hadolint.yaml thesis-toolkit/tools/docker/Dockerfile`.
+  `MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W 2>/dev/null || pwd):/work" -w /work hadolint/hadolint hadolint --config thesis-toolkit/tools/docker/hadolint.yaml thesis-toolkit/tools/docker/Dockerfile`.
+  No Git Bash e no Cmder, `-v "$PWD:/work"` faz o Git Bash converter o caminho e o Docker criar uma
+  pasta vazia `<repositório>;C` ao lado do repositório; o `MSYS_NO_PATHCONV=1` com `pwd -W` evita isso.
 - `docker compose -f thesis-toolkit/tools/docker/compose.yaml config` valida o `compose.yaml` e mostra o resultado
   já interpolado.
 

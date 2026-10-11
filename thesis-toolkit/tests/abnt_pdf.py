@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import functools
 import re
+import statistics
 import unicodedata
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
@@ -31,6 +32,9 @@ MARGIN_BOTTOM_CM = 2.0
 TOLERANCE_CM = 0.2
 # O número de página fica na faixa do cabeçalho, dentro da margem superior.
 PAGE_NUMBER_BAND_CM = MARGIN_TOP_CM - 0.5
+# Quanto o texto das folhas pares precisa estar à esquerda do das ímpares (1 cm no verso)
+# para o PDF ser tratado como frente e verso.
+MIRROR_MIN_SHIFT_CM = 0.5
 FOOTNOTE_MARK_MAX_SIZE = 9.0
 HEADING_NUMBER_PATTERN = re.compile(r"^(\d+(?:\.\d+)*)(?:\.?\s+\S.*|\.)?$")
 
@@ -58,7 +62,7 @@ class Line:
     @property
     def is_page_number(self) -> bool:
         """Número impresso sozinho na faixa do cabeçalho."""
-        return self.text.strip().isdigit() and self.top_cm < PAGE_NUMBER_BAND_CM + 1.0
+        return self.text.strip().isdigit() and self.top_cm < PAGE_NUMBER_BAND_CM
 
 
 def normalize(text: str) -> str:
@@ -169,17 +173,39 @@ def follows_progressively(previous: tuple[int, ...], current: tuple[int, ...]) -
     return False
 
 
+def mirrored_layout(lines: tuple[Line, ...]) -> bool:
+    """O PDF é frente e verso: o texto das folhas pares começa mais à esquerda que o das ímpares.
+
+    No verso (``twoside``) as margens esquerda e direita trocam de lugar (Seção 2.2): 2 cm à
+    esquerda e 3 cm à direita. A página 1 do PDF é sempre o anverso.
+    """
+    leftmost: dict[int, float] = {}
+    for line in lines:
+        if not line.is_page_number:
+            leftmost[line.page] = min(leftmost.get(line.page, line.left_cm), line.left_cm)
+    odd = [value for page, value in leftmost.items() if page % 2 == 1]
+    even = [value for page, value in leftmost.items() if page % 2 == 0]
+    if not odd or not even:
+        return False
+    return statistics.median(even) <= statistics.median(odd) - MIRROR_MIN_SHIFT_CM
+
+
 def margin_violations(document: pymupdf.Document, lines: tuple[Line, ...]) -> list[str]:
-    """Linhas que invadem as margens das Diretrizes (Seção 2.2, formato digital)."""
+    """Linhas que invadem as margens das Diretrizes (Seção 2.2, formato digital e frente/verso)."""
     problems: list[str] = []
+    mirrored = mirrored_layout(lines)
     for line in lines:
         if line.is_page_number:
             continue  # o número fica na faixa do cabeçalho, de propósito
         width, height = page_size_cm(document, line.page)
+        verso = mirrored and line.page % 2 == 0
+        left_minimum, right_minimum = (
+            (MARGIN_RIGHT_CM, MARGIN_LEFT_CM) if verso else (MARGIN_LEFT_CM, MARGIN_RIGHT_CM)
+        )
         measures = {
-            "esquerda": (line.left_cm, MARGIN_LEFT_CM),
+            "esquerda": (line.left_cm, left_minimum),
             "superior": (line.top_cm, MARGIN_TOP_CM),
-            "direita": (width - line.right_cm, MARGIN_RIGHT_CM),
+            "direita": (width - line.right_cm, right_minimum),
             "inferior": (height - line.baseline_cm, MARGIN_BOTTOM_CM),
         }
         problems.extend(

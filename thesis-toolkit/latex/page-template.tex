@@ -52,5 +52,17 @@
 \captionsetup[table]{position=top}
 
 % Espaçamento (2.2.1): 1,5 no texto é o padrão do abntex2.
+% Parágrafo: recuo de primeira linha de 1,3 cm (o valor do modelo canônico do
+% abntex2; a NBR 14724 e as Diretrizes não fixam um) e nenhum espaço extra entre
+% parágrafos: o que separa um do outro é o recuo.
 \setlength{\parindent}{1.3cm}
-\setlength{\parskip}{0.2cm}
+\setlength{\parskip}{0pt}
+
+% Número de página (2.2.2): só o número, no canto superior direito (anverso) ou
+% esquerdo (verso, só em twoside). O estilo padrão do abntex2 também imprime o título
+% do capítulo (e uma linha) no cabeçalho das folhas de continuação, o que as Diretrizes
+% não pedem e invade a margem superior de 3 cm. Um template pode trocar o tamanho do
+% número em \templatesetup (veja poli-usp/pece/mba-software-engineering).
+\makepagestyle{abntheadings}
+\makeevenhead{abntheadings}{\ABNTEXfontereduzida\thepage}{}{}
+\makeoddhead{abntheadings}{}{}{\ABNTEXfontereduzida\thepage}

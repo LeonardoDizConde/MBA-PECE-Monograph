@@ -69,9 +69,18 @@ permitem numerar por capítulo. Os ambientes estão em [componentes](08-componen
 
 ## Parágrafos
 
-Base: `\parindent` de 1,3 cm e `\parskip` de 0,2 cm. O template do curso usa sem recuo e
-linha em branco entre parágrafos, como o *Modelo*. As Diretrizes não definem nenhum dos
-dois.
+Base: `\parindent` de 1,3 cm e `\parskip` de 0 (o recuo separa os parágrafos). O valor de
+1,3 cm é o do modelo canônico do abntex2: a NBR 14724 e as Diretrizes não fixam o recuo
+de primeira linha nem o espaço entre parágrafos, e 1,25 cm (a tabulação do Word) também
+é comum. Todos os templates usam esse padrão.
+
+## Número de página e título da capa
+
+O número fica sozinho no cabeçalho, no canto superior direito (no verso, em `twoside`, no
+esquerdo). O estilo do abntex2 também imprime o título do capítulo nas folhas de
+continuação, o que as Diretrizes não pedem e invade a margem superior; o toolkit não o
+imprime. O título da capa e o da folha de rosto saem em 14 pt, negrito, como nos modelos
+em Word.
 
 ## Sobrescrever para um template
 

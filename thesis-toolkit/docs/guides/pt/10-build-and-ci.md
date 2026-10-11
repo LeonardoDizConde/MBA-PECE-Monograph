@@ -269,7 +269,7 @@ O tempo é dominado pela instalação do TeX Live e pela compilação. A pipelin
 Docker** (`DEV_RUNNER=native`) e corta o resto:
 
 - **sem `setup-*` na compilação:** usa o shell, então não instala Python (o
-  `ubuntu-latest` já traz `sh` e `node`);
+  `ubuntu-24.04` já traz `sh` e `node`);
 - **ferramentas instaladas no runner:** TeX Live e Ghostscript pelo `apt`, e o mermaid-cli pelo
   `npm`, na versão da tag de `MERMAID_IMAGE` em `tools.env`. O Mermaid e o BPMN rodam em paralelo;
 - **logs fora do terminal:** a saída das ferramentas vai para `thesis/.local/logs/`

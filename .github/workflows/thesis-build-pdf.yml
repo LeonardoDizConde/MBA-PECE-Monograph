@@ -49,10 +49,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Runner fixado em ubuntu-24.04 (não ubuntu-latest): o label migra para o Ubuntu 26 em 19/10/2026 e
+  # a troca de SO muda o TeX Live/Ghostscript (paginação do PDF). Migre de propósito, depois de testar.
   # Decide o que entra na matriz: o template do main.tex, ou o que o disparo manual pedir.
   plan:
     if: github.event_name != 'pull_request' || github.actor == github.repository_owner
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
@@ -95,7 +97,7 @@ jobs:
 
   build:
     needs: plan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -182,7 +184,7 @@ jobs:
   # push na main e em tag v* (o job release só roda se eles passarem).
   validate:
     needs: [plan, build]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     # No disparo manual os testes só informam; no pull request e na tag, bloqueiam.
     continue-on-error: ${{ github.event_name == 'workflow_dispatch' }}
@@ -245,7 +247,7 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [build, validate]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
