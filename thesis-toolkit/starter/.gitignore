@@ -1,0 +1,33 @@
+# Regras da pasta do trabalho. Ficam aqui, e não no .gitignore da raiz, para não se misturar com o
+# do seu projeto. Valem para tudo dentro de thesis/.
+
+# Dados pessoais: nunca vão para o Git (o modelo é .env.example)
+.env
+.env.*
+!.env.example
+
+# Backups do `make thesis:setup`/`make thesis:restore` e rascunhos pessoais
+.local/
+
+# Gerado pelas ferramentas (reproduzível): auxiliares do LaTeX, env.tex, PDF intermediário
+.cache/
+# PDFs finais com timestamp
+output/
+
+# Auxiliares do LaTeX, caso alguém compile fora do Makefile
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.loq
+*.run.xml
+*.bcf
+main-test.*

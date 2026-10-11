@@ -1,0 +1,7 @@
+# Metadados do template (lidos por "make thesis:template"; CHAVE=valor, # comenta).
+INSTITUTION=USP, Escola Politécnica, PECE
+COURSE=MBA em Engenharia de Software
+DESCRIPTION=Monografia do MBA PECE: o abnt mais as escolhas do Modelo do curso e da maioria dos trabalhos anteriores.
+BASED_ON=abnt/generic
+WORD_MODEL=thesis-toolkit/templates/poli-usp/pece/mba-software-engineering/word/model.docx
+OMITS=

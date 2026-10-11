@@ -1,0 +1,37 @@
+{
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+
+    // ------------------------------------------------------------------
+    // Markdown -> PDF para DOCUMENTOS INTERMEDIÁRIOS (thesis-toolkit/docs/): propostas,
+    // atas, rascunhos, notas de orientação. Não segue ABNT; a monografia
+    // em si é gerada pelo LaTeX (make). Guia: thesis-toolkit/docs/guides/pt/11-intermediate-docs.md
+    // Extensão: yzane.markdown-pdf
+    // ------------------------------------------------------------------
+    // Estilo = layout (base.css) + cores (o tema da sua instituição). Cada template tem o seu tema
+    // em thesis-toolkit/templates/<...>/css/theme.css (abnt/generic, pucsp/computer-science,
+    // poli-usp/pece/mba-software-engineering). O `make thesis:setup T=<template>` copia o do
+    // template escolhido para thesis/theme.css, que é o segundo arquivo abaixo; para ajustar as
+    // cores, edite thesis/theme.css.
+    "markdown-pdf.styles": [
+        "thesis-toolkit/docs/templates/base.css",
+        "thesis/theme.css"
+    ],
+    "markdown-pdf.includeDefaultStyles": true,
+    "markdown-pdf.breaks": false,
+    "markdown-pdf.quality": 100,
+    "markdown-pdf.format": "A4",
+    "markdown-pdf.scale": 1,
+    "markdown-pdf.mermaidServer": "https://unpkg.com/mermaid@10.3.1/dist/mermaid.js",
+
+    // Cabeçalho: nome do arquivo à esquerda, data de geração à direita.
+    // Rodapé: "Entrega intermediária" + "página X / Y".
+    // (placeholders: title, pageNumber, totalPages, date; %%ISO-DATE%% é da extensão)
+    "markdown-pdf.displayHeaderFooter": true,
+    "markdown-pdf.margin.top": "1.8cm",
+    "markdown-pdf.margin.bottom": "1.8cm",
+    "markdown-pdf.margin.left": "2cm",
+    "markdown-pdf.margin.right": "2cm",
+    "markdown-pdf.headerTemplate": "<div style='font-size:9px; color:#6b7280; width:100%; display:flex; justify-content:space-between; padding:0 2cm;'><span class='title'></span><span>%%ISO-DATE%%</span></div>",
+    "markdown-pdf.footerTemplate": "<div style='font-size:9px; color:#6b7280; width:100%; display:flex; justify-content:space-between; padding:0 2cm;'><span>Entrega intermediária</span><span><span class='pageNumber'></span> / <span class='totalPages'></span></span></div>"
+}

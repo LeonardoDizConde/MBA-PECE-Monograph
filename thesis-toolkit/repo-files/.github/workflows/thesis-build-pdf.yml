@@ -1,0 +1,304 @@
+# Workflow de quem usa o toolkit: gera o PDF da tese, valida contra as regras da ABNT e, quando
+# você cria uma tag v* (git tag v1.0.0 && git push origin v1.0.0), publica a release com o PDF.
+#
+# Compila SÓ o template que está no thesis/main.tex (\templatename); o padrão do toolkit é o
+# abnt/generic. Para testar outros, use o disparo manual.
+#
+# Não roda no merge nem em push na main: roda ANTES, no pull request, e só para o dono do
+# repositório (pull request de outra pessoa não dispara nada).
+#
+#   disparo manual   Actions > Thesis: Build PDF > Run workflow (template: current, all ou um nome);
+#                    os testes só informam
+#   pull request     do dono do repositório que mexe no texto ou nas ferramentas: compila e valida o
+#                    template do main.tex; os testes BLOQUEIAM e o relatório vira comentário no PR
+#   tag v*           você envia a tag (git push origin v1.0.0): compila, valida (os testes BLOQUEIAM)
+#                    e publica a release (zip, tar.gz, PDF, relatório e SHA256SUMS;
+#                    tag com hífen vira pré-release)
+#
+# Os dados do trabalho vêm das Variables do repositório (nomes do thesis/.env.example).
+# Guia: thesis-toolkit/docs/guides/pt/10-build-and-ci.md e 16-tests-and-releases.md.
+# (A release do próprio toolkit é outro workflow, só do repositório do toolkit: toolkit-release.yml.)
+name: "Thesis: Build PDF"
+
+on:
+  workflow_dispatch:
+    inputs:
+      template:
+        description: "current (o do thesis/main.tex), all (todos os de thesis-toolkit/templates/) ou o nome de um template"
+        default: current
+  # Em pull requests do dono que mexem no texto ou nas ferramentas (ver o "if" do job plan).
+  pull_request:
+    paths:
+      - thesis/main.tex
+      - thesis/content/**
+      - thesis/assets/**
+      - thesis-toolkit/latex/**
+      - thesis-toolkit/templates/**
+      - thesis-toolkit/tools/**
+      - thesis-toolkit/tests/**
+      - .github/workflows/thesis-build-pdf.yml
+  # Tag v*: gera a release da sua tese (você envia a tag; não há push na main como gatilho).
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thesis-build-pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Decide o que entra na matriz: o template do main.tex, ou o que o disparo manual pedir.
+  plan:
+    if: github.event_name != 'pull_request' || github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Build the template matrix
+        id: matrix
+        env:
+          # manual: o campo (padrão current); PR, push na main e tag: só o template do main.tex.
+          REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.template || 'current' }}
+        run: |
+          # O nome do template é o caminho da pasta do curso: <instituição>/[<sub>/]<curso>
+          all_templates=$(find thesis-toolkit/templates -type f -path '*/tex/template.tex' |
+            sed -e 's#thesis-toolkit/templates/##' -e 's#/tex/template.tex$##' | sort)
+          case "$REQUESTED" in
+            all) selected=$all_templates ;;
+            current | "") selected=current ;;
+            *)
+              # Entrada livre do disparo manual: só letras minúsculas, dígitos, "-" e "/", e tem de
+              # ser um template que existe (evita injeção de comandos nos passos seguintes).
+              case "$REQUESTED" in
+                *[!a-z0-9/-]* | /* | */ | *//* | *..*)
+                  echo "invalid template: $REQUESTED" >&2
+                  exit 1
+                  ;;
+              esac
+              printf '%s\n' "$all_templates" | grep -Fxq -- "$REQUESTED" || {
+                echo "template does not exist: $REQUESTED" >&2
+                exit 1
+              }
+              selected=$REQUESTED
+              ;;
+          esac
+          # "slug" (sem "/") serve para nomes de artefato, que não aceitam barra.
+          json=$(for name in $selected; do
+            printf '{"template":"%s","slug":"%s"}\n' "$name" "$(printf '%s' "$name" | tr '/' '-')"
+          done | paste -sd, -)
+          echo "matrix={\"include\":[$json]}" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      # Native runner: TeX Live, Ghostscript and Mermaid CLI are installed on the runner (no Docker).
+      DEV_RUNNER: native
+      AUTHOR: ${{ vars.AUTHOR }}
+      YEAR: ${{ vars.YEAR }}
+      TITLE: ${{ vars.TITLE }}
+      UNIVERSITY: ${{ vars.UNIVERSITY }}
+      SCHOOL: ${{ vars.SCHOOL }}
+      PROGRAM: ${{ vars.PROGRAM }}
+      ADVISOR: ${{ vars.ADVISOR }}
+      AREA: ${{ vars.AREA }}
+      LOCAL: ${{ vars.LOCAL }}
+      VERSION: ${{ vars.VERSION }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # Cria a pasta thesis/ (esqueleto + main do template abnt) se o repositório não a versiona.
+      - name: Create the thesis/ folder
+        run: sh thesis-toolkit/tools/scripts/setup-root.sh --skip
+
+      # Fails if ruff diverges between requirements.txt and thesis-toolkit/tools/scripts/tools.env.
+      - name: Check versions
+        run: sh thesis-toolkit/tools/scripts/shell/dev.sh check:versions
+
+      # TeX Live from apt, only the collections the toolkit uses (about 1 GB instead of the 5 GB of
+      # texlive-full). The \usepackage list is in thesis-toolkit/latex/packages.tex: abntex2 is in
+      # texlive-publishers, algorithm2e in texlive-science, tikz in texlive-pictures, memoir in
+      # texlive-latex-recommended, enumitem/todonotes/lastpage in texlive-latex-extra and the
+      # Brazilian hyphenation in texlive-lang-portuguese. bibtexu comes with texlive-binaries.
+      # A template that needs another package: add its Ubuntu package to this list.
+      - name: Install TeX Live and Ghostscript
+        run: |
+          # man-db rebuilds its index after every install (minutes with thousands of files)
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-plain-generic texlive-pictures \
+            texlive-publishers texlive-science texlive-lang-portuguese lmodern \
+            latexmk ghostscript
+
+      # Mermaid CLI with the same version as the MERMAID_IMAGE tag in tools.env. The Chromium
+      # sandbox is unavailable on the runner, so mmdc gets a puppeteer config without it.
+      - name: Install Mermaid CLI
+        run: |
+          version=$(sed -n 's#^MERMAID_IMAGE=.*:\([0-9][0-9.]*\)$#\1#p' thesis-toolkit/tools/scripts/tools.env)
+          npm install --global --silent "@mermaid-js/mermaid-cli@${version}"
+          printf '{"args":["--no-sandbox"]}\n' > "${RUNNER_TEMP}/puppeteer-config.json"
+          echo "MERMAID_NATIVE_PUPPETEER_CONFIG=${RUNNER_TEMP}/puppeteer-config.json" >> "${GITHUB_ENV}"
+
+      - name: Switch thesis/main.tex to the template's
+        if: matrix.template != 'current'
+        env:
+          TEMPLATE: ${{ matrix.template }}
+        run: sh thesis-toolkit/tools/scripts/shell/dev.sh setup "$TEMPLATE"
+
+      - name: Build the PDF
+        run: sh thesis-toolkit/tools/scripts/shell/dev.sh build:main
+
+      # The tools' full output goes to thesis/.local/logs/ (the terminal only shows the steps).
+      - name: Upload the build log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: build-log-${{ matrix.slug }}
+          path: thesis/.local/logs/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload the PDF as an artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: pdf-${{ matrix.slug }}
+          path: thesis/output/*.pdf
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  # Testes ABNT (thesis-toolkit/tests). Não bloqueiam em PR/manual (continue-on-error); bloqueiam em
+  # push na main e em tag v* (o job release só roda se eles passarem).
+  validate:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # No disparo manual os testes só informam; no pull request e na tag, bloqueiam.
+    continue-on-error: ${{ github.event_name == 'workflow_dispatch' }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # Cria a pasta thesis/ (esqueleto + main do template abnt) se o repositório não a versiona.
+      - name: Create the thesis/ folder
+        run: sh thesis-toolkit/tools/scripts/setup-root.sh --skip
+
+      # The tests read the OMITS of the template thesis/main.tex uses: switch before validating.
+      - name: Switch thesis/main.tex to the template's
+        if: matrix.template != 'current'
+        env:
+          TEMPLATE: ${{ matrix.template }}
+        run: sh thesis-toolkit/tools/scripts/shell/dev.sh setup "$TEMPLATE"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: pdf-${{ matrix.slug }}
+          path: thesis/output
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: thesis-toolkit/tools/scripts/python/requirements-test.txt
+
+      - run: python -m pip install -r thesis-toolkit/tools/scripts/python/requirements-test.txt
+
+      - name: Validate the PDF against the ABNT rules
+        run: python thesis-toolkit/tests/run.py --pdf-tests-only --summary "$GITHUB_STEP_SUMMARY"
+
+      # Em pull request, o relatório vira um comentário por template (atualizado a cada push).
+      # With the gh CLI (preinstalled) instead of a third-party action: the repository only allows
+      # actions pinned by SHA. --edit-last keeps one comment, updated on every push.
+      - name: Comment the report on the pull request
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "${PR_NUMBER}" --body-file thesis/.cache/test-report/report.md --edit-last --create-if-none
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: test-report-${{ matrix.slug }}
+          path: thesis/.cache/test-report/
+          retention-days: 1
+
+  # Só em tag v*: empacota e publica a release da sua tese (precisa de build e validate verdes).
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, validate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # The toolkit repository itself has its own release workflow (toolkit-release.yml) triggered
+      # by the same v* tag; publishing here too would fail with "release already exists".
+      - name: Check who publishes the release
+        id: owner
+        run: |
+          if [ -f .github/workflows/toolkit-release.yml ]; then
+            echo "publish=false" >> "${GITHUB_OUTPUT}"
+            echo "toolkit-release.yml publishes the release of this repository; nothing to do here."
+          else
+            echo "publish=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Download the PDF
+        if: steps.owner.outputs.publish == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: pdf-current
+          path: dist
+
+      - name: Download the report
+        if: steps.owner.outputs.publish == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: test-report-current
+          path: report
+
+      - name: Package
+        if: steps.owner.outputs.publish == 'true'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="thesis-${TAG}"
+          git archive --format=zip --prefix="${name}/" -9 -o "dist/${name}.zip" "${TAG}"
+          git archive --format=tar.gz --prefix="${name}/" -o "dist/${name}.tar.gz" "${TAG}"
+          cp report/report.md dist/TEST-REPORT.md
+          cp report/ctrf.json dist/ctrf.json
+          cd dist
+          sha256sum -- *.pdf *.zip *.tar.gz > SHA256SUMS
+          ls -l
+
+      - name: Publish the release
+        if: steps.owner.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          flags="--generate-notes --verify-tag --notes-file report/report.md"
+          case "${TAG}" in *-*) flags="${flags} --prerelease" ;; esac
+          # shellcheck disable=SC2086
+          gh release create "${TAG}" ${flags} --title "${TAG}" dist/*

@@ -1,0 +1,45 @@
+Plantillas de trabajos académicos (ABNT): comandos disponibles (ejecute con "make <comando>")
+
+  Compilar
+    build:main          compila thesis/main.tex y escribe el PDF en thesis/output/
+    build:examples      compila los ejemplos de thesis-toolkit/docs/examples/
+    build:all           compila thesis/main.tex y los ejemplos
+    build:diagrams      convierte los diagramas Mermaid y BPMN a PDF
+    optimize            reduce el tamaño de los PDF de thesis-toolkit/docs/ (F=archivo.pdf O=salida.pdf)
+
+  Calidad
+    lint                ejecuta todos los lints (md, tex, bib, py)
+    lint:md             Markdown                lint:md:fix      corrige Markdown
+    lint:tex            LaTeX (chktex)          lint:bib         bibliografía (biber)
+    lint:py             Python (ruff)           lint:py:local    ruff instalado localmente
+    lint:sh             scripts shell (shellcheck)   lint:ps1   PowerShell (PSScriptAnalyzer)
+    format:tex          reformatea los archivos .tex
+    test:pdf            prueba el PDF contra las reglas de la ABNT (PDF=archivo.pdf)
+    test:examples       pruebas válidas para cualquier página, sobre los ejemplos
+    docs:rules          regenera la tabla de reglas de la guía 16 desde las pruebas
+
+  Preparación
+    env                 crea el .env a partir de .env.example
+    template            lista las plantillas (la elección está en thesis/main.tex)
+    setup               reemplaza thesis/main.tex por el de la plantilla y crea .env (T=<plantilla>, sin T= abre un menú con flechas)
+    restore             vuelve thesis/main.tex de un backup de thesis/.local/backup/ (B=<id>, sin B= abre un menú)
+    update              actualiza el thesis-toolkit desde el repositorio oficial (REF=<rama|tag|commit>, por defecto main)
+    check               verifica los requisitos (Docker, TeX Live, Make)
+    check:versions      verifica que las versiones declaradas coincidan
+    install:hooks       activa el git hook de pre-commit
+    install:test        instala pytest y PyMuPDF (pruebas del PDF)
+    install:lint        instala ruff (lint de Python en su equipo)
+
+  Limpiar y depurar
+    clean               elimina los archivos auxiliares de LaTeX
+    clean:all           elimina también thesis/.cache/
+    shell               abre una shell dentro del contenedor (solo Docker)
+
+  Modos
+    make IMPL=shell <comando>   usa la implementación en shell (sin Python)
+    make thesis:native:<comando>       usa el TeX Live instalado en su equipo (sin Docker)
+    make thesis:compose:<servicio>     Docker Compose, sin instalar nada: main, examples, all,
+                                optimize, test, lint, shell (thesis-toolkit/tools/docker/compose.yaml)
+
+  Idiomas: make thesis:help (pt, ASCII), make thesis:help:pt, make thesis:help:en, make thesis:help:es
+  Documentación en español: thesis-toolkit/docs/guides/es/README.md

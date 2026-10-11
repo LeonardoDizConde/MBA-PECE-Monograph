@@ -1,0 +1,26 @@
+% Componente: diagramas Mermaid e BPMN (depende de figura). Carregado por thesis-toolkit/latex/components.tex.
+
+% Diagrama como figura ABNT (Mermaid ou BPMN):
+%   \figuramermaid{label}{título}{fonte}{nome-do-arquivo}[legenda opcional]
+%   \figurabpmn{label}{título}{fonte}{nome-do-arquivo}[legenda opcional]
+% O LaTeX não desenha diagramas: o thesis-toolkit/tools/scripts/ (make / make thesis:build:examples) converte cada
+% .mmd (Mermaid) e cada .bpmn (BPMN 2.0, do Camunda Modeler, bpmn.io etc.) de
+% thesis/assets/diagrams/ em thesis/.cache/diagrams/<nome>.pdf antes de compilar, e estes
+% comandos incluem esse PDF dentro de uma \begin{figura}. O {nome-do-arquivo} é o
+% do arquivo sem a extensão (único entre os dois tipos). Referencie com
+% Figura~\ref{fig:label}. Se o PDF não existir (compilou sem o make), aparece
+% uma caixa de aviso em vez de quebrar a compilação. Os dois comandos são
+% idênticos; só o nome documenta o tipo de fonte.
+\NewDocumentCommand{\figuradiagrama}{ m m m m O{} }{%
+    \begin{figura}{#1}{#2}{#3}[#5]%
+        \IfFileExists{thesis/.cache/diagrams/#4.pdf}{%
+            \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]%
+                {thesis/.cache/diagrams/#4.pdf}%
+        }{%
+            \PackageWarning{components}{Diagrama #4 nao encontrado; rode make}%
+            \fbox{\parbox{0.8\linewidth}{\centering Diagrama \texttt{#4} ainda n\~ao gerado: compile com \texttt{make}.}}%
+        }%
+    \end{figura}%
+}
+\NewDocumentCommand{\figuramermaid}{ m m m m O{} }{\figuradiagrama{#1}{#2}{#3}{#4}[#5]}
+\NewDocumentCommand{\figurabpmn}{ m m m m O{} }{\figuradiagrama{#1}{#2}{#3}{#4}[#5]}

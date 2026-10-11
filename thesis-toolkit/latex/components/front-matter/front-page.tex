@@ -1,0 +1,49 @@
+% ============================================================================
+% Folha de rosto - Seção 3.1.2.1.1 do "Diretrizes USP 5ª ed."
+%
+% O conteúdo padrão do abntex2 (\folhaderostocontent) não traz dois itens
+% exigidos pelas Diretrizes: a indicação da versão (alínea d) e a área de
+% concentração (alínea f). Esta redefinição acrescenta ambos e, como nos
+% modelos do documento, coloca natureza + área + orientador no bloco que
+% começa no meio da página e vai até a margem direita (Seção 2.2.1).
+% Valores vêm de .env (VERSION, AREA, ...) via thesis-toolkit/latex/metadata.tex.
+% ============================================================================
+\makeatletter
+\renewcommand{\folhaderostocontent}{%
+    \begin{center}
+        {\ABNTEXchapterfont\large\imprimirautor}
+
+        \vspace*{\fill}\vspace*{\fill}
+        \begin{center}
+            \ABNTEXchapterfont\bfseries\Large\imprimirtitulo
+        \end{center}
+        \vspace*{\fill}
+
+        {\large\bfseries Versão \envVersion\par}
+        \vspace*{\fill}
+
+        \abntex@ifnotempty{\imprimirpreambulo}{%
+            \hspace{.45\textwidth}
+            \begin{minipage}{.5\textwidth}
+                \SingleSpacing
+                \imprimirpreambulo
+
+                \medskip
+                Área de concentração: \imprimirarea
+
+                \medskip
+                \imprimirorientadorRotulo: \imprimirorientador
+                \abntex@ifnotempty{\imprimircoorientador}{%
+                    \par\smallskip
+                    \imprimircoorientadorRotulo: \imprimircoorientador}%
+            \end{minipage}%
+            \vspace*{\fill}
+        }%
+
+        {\large\imprimirlocal}
+        \par
+        {\large\imprimirdata}
+        \vspace*{1cm}
+    \end{center}
+}
+\makeatother

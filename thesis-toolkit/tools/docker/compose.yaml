@@ -1,0 +1,69 @@
+# Docker Compose da monografia: um serviço por tarefa sobre a mesma imagem, com o repositório
+# montado em /work. Uso e lista de serviços: thesis-toolkit/tools/docker/README.md (ou make thesis:compose:main).
+# Segurança aplicada a todos via x-tool: usuário sem privilégios, raiz somente leitura,
+# sem capacidades extras e sem rede.
+
+name: monografia
+
+x-tool: &tool
+  build:
+    context: ../../..
+    dockerfile: thesis-toolkit/tools/docker/Dockerfile
+    target: runtime
+    args:
+      TEXLIVE_IMAGE: ${TEXLIVE_IMAGE:-texlive/texlive:latest@sha256:a7ae4dfa9d521b5db14446872fa488b839021d1f604d0a3c74461784895f2a67}
+      USER_UID: ${USER_UID:-1000}
+      USER_GID: ${USER_GID:-1000}
+  image: thesis-tools:${IMAGE_TAG:-local}
+  pull_policy: missing
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  network_mode: none
+  volumes:
+    - ../../..:/work
+  environment:
+    CI: ${CI:-}
+  labels:
+    org.opencontainers.image.title: thesis-tools
+
+services:
+  main:
+    <<: *tool
+    command: ["build:main"]
+
+  examples:
+    <<: *tool
+    command: ["build:examples"]
+
+  all:
+    <<: *tool
+    command: ["build:all"]
+
+  optimize:
+    <<: *tool
+    command: ["optimize"]
+
+  lint:
+    <<: *tool
+    entrypoint:
+      - sh
+      - -c
+      - sh /work/thesis-toolkit/tools/scripts/shell/dev.sh lint:tex && sh /work/thesis-toolkit/tools/scripts/shell/dev.sh lint:bib
+
+  test:
+    <<: *tool
+    entrypoint:
+      - python
+      - thesis-toolkit/tests/run.py
+
+  shell:
+    <<: *tool
+    entrypoint: ["bash"]
+    stdin_open: true
+    tty: true

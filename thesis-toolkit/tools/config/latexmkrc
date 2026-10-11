@@ -1,0 +1,5 @@
+# BibTeX com suporte a UTF-8 (bibtexu): o bibtex clássico quebra no meio de
+# caracteres acentuados (erro "Invalid UTF-8 byte sequence") e não coloca
+# acentuadas em caixa alta (GONçALVES). bibtexu sai com 1 em simples avisos;
+# so 2 ou mais e erro de verdade.
+$bibtex = q{bibtexu %O %B; [ $? -le 1 ]};

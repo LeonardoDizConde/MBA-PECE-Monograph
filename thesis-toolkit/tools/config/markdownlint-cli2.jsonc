@@ -1,0 +1,16 @@
+{
+  // Configuração do `make thesis:lint:md` (markdownlint-cli2 via Docker, chamado por
+  // thesis-toolkit/tools/scripts/python/devtools/use_cases/lint.py). guidelines-usp-5th-ed.md fica de fora:
+  // o primeiro é uma conversão bruta do PDF das Diretrizes da USP (material de
+  // referência, não texto autoral) e conferi-lo só geraria ruído.
+  // Só o que é do toolkit e da tese: o resto do seu projeto não é conferido.
+  "globs": ["thesis/**/*.md", "thesis-toolkit/**/*.md"],
+  "ignores": ["thesis/.local/**", "thesis-toolkit/docs/reference/guidelines-usp-5th-ed.md", "node_modules/**", "thesis/.cache/**", "thesis/output/**", ".github/pull_request_template.md"],
+  "config": {
+    "default": true,
+    "MD013": false, // line-length: texto corrido não precisa quebrar linha
+    "MD033": false, // no-inline-html: permite HTML cru quando necessário
+    "MD060": false, // table-column-style: estilo de alinhamento das tabelas e puramente estetico
+    "MD029": false  // ol-prefix: guidelines-requirements.md numera os itens de forma contínua entre notas intercaladas
+  }
+}

@@ -1,0 +1,43 @@
+% ============================================================================
+% Manifesto de dependências: todo \usepackage num só lugar. Sem Docker, basta
+% instalar o que faltar (`tlmgr install <nome>`). Vem depois do \documentclass
+% e antes dos outros thesis-toolkit/latex/*.tex. Detalhes: thesis-toolkit/docs/guides/pt/07-layout-and-typography.md
+% ============================================================================
+
+% --- Fontes e codificação ---
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+% As Diretrizes (2.2) não definem família de fonte. Helvetica é o substituto
+% livre e metricamente compatível com Arial, a mais usada nos trabalhos do
+% curso; \familydefault é trocado em thesis-toolkit/latex/page-template.tex.
+\usepackage[scaled=1]{helvet}
+
+% --- Utilidades gerais ---
+\usepackage{lastpage}
+\usepackage{indentfirst}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{amsmath}        % 2.5 - equações e fórmulas numeradas
+\usepackage{enumitem}       % 2.3.1/2.3.2 - alíneas e subalíneas
+\usepackage{booktabs}       % 2.7 - tabelas sem traços verticais
+\usepackage{etoolbox}       % \palavraschave (thesis-toolkit/latex/components.tex)
+\usepackage{xparse}         % argumento opcional "legenda" (thesis-toolkit/latex/components.tex)
+\usepackage{longtable}      % 2.7-e - tabelas que atravessam páginas
+
+% --- Legendas e flutuantes ---
+\usepackage{float}          % [H] e \newfloat (Quadro)
+\usepackage{caption}
+
+% --- Citações (5.1 - autor-data) ---
+% Grafia do autor: \templatecitestyle (definido pelo template) escolhe entre
+% "(Silva, 2020)" e "(SILVA, 2020)". As opções vêm de thesis/content/abnt-options.bib
+% (no-abnt-option-file): thesis-toolkit/docs/guides/pt/09-citations-and-references.md
+\providecommand{\templatecitestyle}{abnt-cite-style=Mixed}
+\edef\citeoptions{alf,no-abnt-option-file,\templatecitestyle}
+\expandafter\usepackage\expandafter[\citeoptions]{abntex2cite}
+
+% --- Componentes (thesis-toolkit/latex/components.tex e thesis-toolkit/latex/components/) ---
+\usepackage{algorithm2e}    % ambiente "algoritmo"
+\usepackage{todonotes}      % \pendencia; troque por [disable] na versão final

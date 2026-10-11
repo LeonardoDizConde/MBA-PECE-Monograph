@@ -1,0 +1,20 @@
+% Componente: palavras-chave e referência do resumo. Carregado por thesis-toolkit/latex/components.tex.
+
+% ---------------------------------------------------------------------------
+% Palavras-chave (Seção 3.1.2.1.8-c): \palavraschave{termo 1, termo 2, ...}
+% imprime os termos separados por \kwdelim e finalizados por ponto. Padrão
+% das Diretrizes: separados por ponto ("A. B. C."). A camada do curso
+% (thesis-toolkit/templates/poli-usp/pece/mba-software-engineering/tex/template.tex) troca o separador por vírgula.
+% \ifshowabstractref: imprime a referência do documento antes do texto do
+% Resumo/Abstract (Seção 3.1.2.1.8-d, obrigatório); a camada do curso desliga.
+% ---------------------------------------------------------------------------
+\newcommand{\kwdelim}{. }
+\newif\ifshowabstractref
+\showabstractreftrue
+\newcommand{\palavraschave}[1]{%
+    \begingroup
+    \def\kwsep{}%
+    \renewcommand*{\do}[1]{\kwsep##1\def\kwsep{\kwdelim}}%
+    \docsvlist{#1}.%
+    \endgroup
+}

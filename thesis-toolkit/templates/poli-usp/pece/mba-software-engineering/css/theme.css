@@ -1,0 +1,15 @@
+/*
+ * Tema "Poli-USP / PECE": azul institucional + dourado, para os documentos em Markdown -> PDF
+ * (extensão "Markdown PDF"). Carregado depois de thesis-toolkit/docs/templates/base.css.
+ * `make thesis:setup T=poli-usp/pece/mba-software-engineering` copia este arquivo para
+ * thesis/theme.css, que é o que .vscode/settings.json usa.
+ */
+:root {
+  --accent: #005a9c;
+  --accent-strong: #003b71;
+  --highlight: #c89b3c;
+  --text: #1f2937;
+  --muted-bg: #f3f7fb;
+  --border: #d9e2ec;
+  --note-bg: #fdf8ef;
+}

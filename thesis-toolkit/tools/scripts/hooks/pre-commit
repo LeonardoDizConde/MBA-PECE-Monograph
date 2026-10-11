@@ -1,0 +1,21 @@
+#!/bin/sh
+# Hook de pre-commit: confere as versões e roda todos os lints.
+# Ative com: make thesis:install:hooks   (ou: sh thesis-toolkit/tools/scripts/dev install:hooks)
+# Para pular uma vez: git commit --no-verify
+# A implementação (python ou shell) vem de DEV_IMPL e o modo (docker ou native)
+# de DEV_RUNNER; veja thesis-toolkit/tools/scripts/dev. Guia: thesis-toolkit/docs/guides/pt/10-build-and-ci.md
+
+# Windows: o cmd e o PowerShell usam a página de código 850 e estragam acentos em UTF-8.
+# Troca para UTF-8 (65001) só quando a saída é um terminal e o chcp existe (Git Bash, WSL
+# com interop). Em Linux e macOS o comando não existe e nada acontece.
+if [ -t 1 ] && command -v chcp.com >/dev/null 2>&1; then
+    chcp.com 65001 >/dev/null 2>&1
+fi
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+echo "pre-commit: conferindo versões..."
+sh thesis-toolkit/tools/scripts/dev check:versions || exit 1
+
+echo "pre-commit: rodando os lints..."
+sh thesis-toolkit/tools/scripts/dev lint || exit 1

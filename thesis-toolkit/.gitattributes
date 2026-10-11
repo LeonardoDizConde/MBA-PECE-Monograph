@@ -1,0 +1,22 @@
+# Fins de linha das ferramentas do toolkit. Ficam aqui, e não no .gitattributes da raiz, para não
+# se misturar com o do seu projeto (as regras valem só para arquivos de thesis-toolkit/).
+#
+# CRLF atrapalha o Make, o shebang e o `sh` de forma silenciosa e inconsistente entre sistemas.
+*.py text eol=lf
+*.sh text eol=lf
+*.mk text eol=lf
+Makefile text eol=lf
+.tool-versions text eol=lf
+*.toml text eol=lf
+tools/scripts/dev text eol=lf
+tools/scripts/hooks/* text eol=lf
+tools/scripts/tools.env text eol=lf
+tools/scripts/help/*.txt text eol=lf
+tools/docker/Dockerfile* text eol=lf
+
+# Workflows e YAML: LF (um CR perdido iria parar dentro dos scripts de run:)
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# .bat só existe para Windows: CRLF, a convenção nativa.
+*.bat text eol=crlf

@@ -1,0 +1,23 @@
+# Regras do toolkit. Ficam aqui, e não no .gitignore da raiz, para não se misturar com o do seu
+# projeto. As regras da pasta do trabalho estão em thesis/.gitignore (vem de starter/).
+
+# Python
+__pycache__/
+*.pyc
+.ruff_cache/
+.venv/
+
+# Variáveis do Docker Compose (o modelo é tools/docker/.env.example)
+tools/docker/.env
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+~$*
+node_modules/
+
+# Registro da versão instalada pelo `make thesis:update`
+.toolkit-version

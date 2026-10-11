@@ -1,0 +1,10 @@
+# Configuração do hadolint (linter de Dockerfile). Rode da raiz do repositório:
+#   docker run --rm -v "$PWD:/work" -w /work hadolint/hadolint hadolint --config thesis-toolkit/tools/docker/hadolint.yaml thesis-toolkit/tools/docker/Dockerfile
+ignored:
+  # Fixar a versão de cada pacote apt quebra a cada atualização da imagem do TeX Live; a
+  # reprodutibilidade vem da etiqueta da imagem base (thesis-toolkit/tools/scripts/tools.env), não do apt.
+  - DL3008
+  # O pip instala de um arquivo com versões exatas (requirements-test.txt).
+  - DL3013
+trustedRegistries:
+  - docker.io

@@ -1,0 +1,44 @@
+% ============================================================================
+% Seletor de template. Carregado por thesis/main.tex ANTES do \documentclass, depois
+% de thesis-toolkit/latex/env.tex.
+%
+% O template é escolhido SÓ no thesis/main.tex, em \newcommand{\templatename}{...}. Sem
+% essa linha (por exemplo, num documento avulso) vale "abnt" (a ABNT, com as
+% Diretrizes da USP como referência).
+%
+% Cada template vive em thesis-toolkit/templates/<instituição>/[<sub-instituição>/]<curso>/tex/template.tex
+% (o nome do template é esse caminho a partir de templates/) e define macros:
+%   \templateclassoptions  opções extras da classe (lista separada por vírgula)
+%   \templatesetup         ajustes aplicados em thesis/main.tex depois de todos os
+%                          thesis-toolkit/latex/*.tex (é aqui que um template sobrescreve)
+%   \templatecitestyle     estilo de citação (opcional)
+% Para criar outro template: thesis-toolkit/docs/guides/pt/04-templates.md
+% ============================================================================
+% Ganchos que o template pode sobrescrever (\renewcommand ou \tplXXXfalse). O valor
+% padrão é o da ABNT; o thesis/main.tex e o thesis-toolkit/latex/metadata.tex os usam.
+%   \templatekeywords    palavras-chave dos metadados do PDF
+%   \templatework        tipo do trabalho na folha de rosto ("Monografia", "TCC"...)
+%   \templatepreamble    natureza do trabalho na folha de rosto (texto do preâmbulo)
+%   \templatecover       capa (padrão: a do abntex2)
+%   \templatetitlepage   folha de rosto (padrão: a de thesis-toolkit/latex/components/front-matter/front-page.tex)
+%   \iftplcatalog        imprime a ficha catalográfica (padrão: sim)
+%   \iftplapproval       imprime a folha de aprovação (padrão: sim)
+\newcommand{\templatekeywords}{abnt, monografia}
+\newcommand{\templatework}{Monografia}
+\newcommand{\templatepreamble}{\templatework\ apresentada à \envSchool\ da
+    \envUniversity\ como requisito parcial para a obtenção do título referente ao
+    \envProgram.}
+\newcommand{\templatecover}{\imprimircapa}
+\newcommand{\templatetitlepage}{\imprimirfolhaderosto*}
+\newif\iftplcatalog \tplcatalogtrue
+\newif\iftplapproval \tplapprovaltrue
+
+\providecommand{\templatename}{abnt/generic}
+\edef\templatefile{thesis-toolkit/templates/\templatename/tex/template}
+\IfFileExists{\templatefile.tex}{%
+    \input{\templatefile}%
+}{%
+    \PackageError{template}{%
+        Template \templatename\space nao encontrado: esperado thesis-toolkit/templates/\templatename/tex/template.tex%
+    }{Use abnt/generic, pucsp/computer-science ou poli-usp/pece/mba-software-engineering, ou crie thesis-toolkit/templates/<instituicao>/[<sub>/]<curso>/tex/template.tex.}%
+}

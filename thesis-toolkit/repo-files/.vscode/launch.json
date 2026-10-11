@@ -1,0 +1,124 @@
+{
+    // Atalhos para o Makefile no painel "Executar e Depurar" (Ctrl+Shift+D):
+    // escolha uma configuração na lista e aperte F5. Cada uma abre um terminal
+    // e roda o comando.
+    //
+    // As tarefas que executam ferramentas (compilar, lint, limpar...) perguntam
+    // DUAS coisas, e o terminal imprime a linha "[modo: ...]" confirmando:
+    //   Implementação: Python ou shell (têm os mesmos comandos)
+    //   Modo:          Docker (make <alvo>) ou nativo (make thesis:native:<comando>:
+    //                  TeX Live instalado no computador, sem Docker)
+    // As demais (criar .env, hooks) não usam container.
+    // Guia: thesis-toolkit/docs/guides/pt/10-build-and-ci.md
+    "version": "0.2.0",
+    "inputs": [
+        {
+            "id": "impl",
+            "type": "pickString",
+            "description": "Qual implementação das ferramentas? (python ou shell)",
+            "options": [
+                { "label": "Python (padrão)", "value": "python" },
+                { "label": "Shell (não precisa de Python)", "value": "shell" }
+            ],
+            "default": "python"
+        },
+        {
+            "id": "runner",
+            "type": "pickString",
+            "description": "Como rodar o LaTeX? (Docker ou TeX Live nativo)",
+            "options": [
+                { "label": "Docker: o LaTeX roda num container", "value": "thesis:" },
+                { "label": "Nativo: ferramentas instaladas no computador, sem Docker", "value": "thesis:native:" }
+            ],
+            "default": ""
+        }
+    ],
+    "configurations": [
+        {
+            "name": "1. Preparar: criar o .env (sem container)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make thesis:env"
+        },
+        {
+            "name": "2. Compilar: gerar o PDF (escolha o modo)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} ${input:runner}build:main"
+        },
+        {
+            "name": "3. Compilar: exemplos (escolha o modo)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} ${input:runner}build:examples"
+        },
+        {
+            "name": "4. Qualidade: lint md + tex + bib + py (escolha o modo)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} ${input:runner}lint"
+        },
+        {
+            "name": "5. Qualidade: corrigir Markdown (escolha o modo)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} ${input:runner}lint:md:fix"
+        },
+        {
+            "name": "6. Qualidade: formatar .tex (escolha o modo)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} ${input:runner}format:tex"
+        },
+        {
+            "name": "7. Limpar: arquivos auxiliares (escolha o modo)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} ${input:runner}clean"
+        },
+        {
+            "name": "8. Limpar: tudo, inclusive thesis/.cache (escolha o modo)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} ${input:runner}clean:all"
+        },
+        {
+            "name": "9. Conferir requisitos (escolha o modo)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} ${input:runner}check"
+        },
+        {
+            "name": "10. Conferir versões de Python e ruff (sem container)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make thesis:check:versions"
+        },
+        {
+            "name": "11. Ativar o git hook de pre-commit (sem container)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make thesis:install:hooks"
+        },
+        {
+            "name": "Abrir a pasta thesis/output/",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "xdg-open thesis/output",
+            "windows": { "command": "explorer thesis\\output" },
+            "osx": { "command": "open thesis/output" }
+        },
+        {
+            "name": "Windows: conferir requisitos (sem Python)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "thesis-toolkit\\tools\\scripts\\windows-check.bat"
+        },
+        {
+            "name": "Depurar: shell dentro do container (Docker)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make IMPL=${input:impl} thesis:shell"
+        }
+    ]
+}

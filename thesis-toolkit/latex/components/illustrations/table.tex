@@ -1,0 +1,10 @@
+% Componente: tabela. Carregado por thesis-toolkit/latex/components.tex.
+
+\NewDocumentEnvironment{tabela}{ m m m O{} }{%
+    \def\ABNTEXtabelanota{#4}%
+    \begin{table}[H]\centering\caption{#2}\label{tab:#1}%
+}{%
+    \def\ABNTEXvazio{}%
+    \ifx\ABNTEXtabelanota\ABNTEXvazio\else\legend{\ABNTEXfontereduzida Legenda: \ABNTEXtabelanota}\fi
+    \legend{\ABNTEXfontereduzida Fonte: #3}\end{table}%
+}

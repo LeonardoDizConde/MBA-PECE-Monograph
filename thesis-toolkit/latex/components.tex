@@ -1,0 +1,21 @@
+% ============================================================================
+% Componentes reutilizáveis: reduzem o boilerplate ABNT de figura, tabela,
+% quadro, algoritmo, pendência e palavras-chave. Cada componente é um arquivo na pasta do seu assunto
+% (thesis-toolkit/latex/components/<assunto>/); este só liga os que valem para o documento. Para desligar um,
+% comente a linha; para criar outro, escreva thesis-toolkit/latex/components/<assunto>/<nome>.tex e
+% acrescente o \input aqui. Ordem importa: o diagrama usa a figura. Uso,
+% argumentos e exemplos: thesis-toolkit/docs/guides/pt/08-components.md e thesis-toolkit/docs/examples/.
+% ============================================================================
+\input{thesis-toolkit/latex/components/illustrations/figure}
+\input{thesis-toolkit/latex/components/illustrations/table}
+\input{thesis-toolkit/latex/components/illustrations/box}
+\input{thesis-toolkit/latex/components/illustrations/algorithm}
+\input{thesis-toolkit/latex/components/illustrations/diagram}
+\input{thesis-toolkit/latex/components/citations-and-references/quotation}
+\input{thesis-toolkit/latex/components/todo}
+\input{thesis-toolkit/latex/components/front-matter/keywords}
+\input{thesis-toolkit/latex/components/citations-and-references/references}
+\input{thesis-toolkit/latex/components/illustrations/grid}
+
+% Alíneas/subalíneas (2.3.1/2.3.2): ambientes alineas / subalineas do abntex2, sem
+% definição própria. Exemplo em thesis-toolkit/docs/examples/list-items/.

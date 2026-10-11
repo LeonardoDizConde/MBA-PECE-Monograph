@@ -1,0 +1,25 @@
+% Componente: referências (espaçamento e nota da norma). Carregado por thesis-toolkit/latex/components.tex.
+
+% Referências separadas entre si por um espaço simples em branco (2.2.1).
+\makeatletter
+\renewcommand{\ABCIthebiblihook}{\setlength{\itemsep}{\f@baselineskip}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}}
+\makeatother
+
+% ---------------------------------------------------------------------------
+% Referências - Seção 3.1.2.3.1: "Indicar em nota de rodapé a norma utilizada
+% para elaboração das referências". Mesmo \bibsection do abntex2.cls, com a
+% nota presa ao título (o Sumário continua sem a nota: ele usa \bibname puro).
+% ---------------------------------------------------------------------------
+\makeatletter
+\renewcommand{\bibsection}{%
+    \chapter*{\bibname\protect\footnotemark}%
+    \footnotetext{Referências elaboradas conforme a ABNT NBR 6023 (Associação
+        Brasileira de Normas Técnicas, 2018).}%
+    \bibmark
+    \ifnobibintoc\else
+        \phantomsection
+        \addcontentsline{toc}{chapter}{\texorpdfstring{\MakeTextUppercase{\bibname}}{\bibname}}%
+    \fi
+    \prebibhook
+}
+\makeatother

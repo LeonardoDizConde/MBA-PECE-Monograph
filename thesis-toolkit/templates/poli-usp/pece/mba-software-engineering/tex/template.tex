@@ -1,0 +1,87 @@
+% ============================================================================
+% Template "poli-usp/pece/mba-software-engineering": MBA em Engenharia de Software, PECE / Poli-USP.
+%
+% Herda de "abnt" e sobrescreve só onde o Modelo do orientador e/ou a maioria
+% dos trabalhos anteriores fazem diferente das Diretrizes. Cada bloco de
+% \templatesetup cita a evidência (N = 47 trabalhos estudados) e o
+% que a norma pede; para reverter um item, apague ou comente o bloco.
+% ============================================================================
+\input{thesis-toolkit/templates/abnt/generic/tex/template}
+
+% Digital: sem páginas em branco (44/47), formato só frente.
+% Mantém chapter=TITLE (capítulos em caixa alta).
+\renewcommand{\templateclassoptions}{oneside,openany,chapter=TITLE}
+
+% Chamada autor-data com o sobrenome em MAIÚSCULAS, "(SILVA, 2020)" (30/47
+% trabalhos; 15/47 usam caixa mista). As Diretrizes 5ª ed. mostram caixa mista.
+\renewcommand{\templatecitestyle}{abnt-cite-style=AUTHORYEAR}
+
+\renewcommand{\templatekeywords}{abnt, usp, mba, pece, monografia}
+
+\let\abnttemplatesetup\templatesetup
+\makeatletter
+\renewcommand{\templatesetup}{%
+    \abnttemplatesetup
+
+    % Ponto depois do número do capítulo ("1. INTRODUÇÃO").
+    % Modelo: sim. Alunos: 29/46. Diretrizes: exemplos sem ponto. Cópia do
+    % \printchapternum do abntex2.cls com o "." a mais, só para capítulos
+    % numerados (apêndices/anexos seguem "APÊNDICE A –"); o Sumário repete.
+    \renewcommand{\printchapternum}{%
+        \tocprintchapter
+        \setboolean{abntex@innonumchapter}{false}
+        \chapnumfont%
+        \space\thechapter
+        \ifthenelse{\boolean{abntex@apendiceousecao}}{}{.}%
+        \space%
+        \ifthenelse{\boolean{abntex@apendiceousecao}}{%
+            \tocinnonumchapter
+            \ABNTEXcaptiondelim%
+        }{}%
+    }
+    \renewcommand{\cftchapteraftersnum}{.}
+
+    % Natureza do trabalho na folha de rosto com o texto do Modelo
+    % (thesis-toolkit/templates/poli-usp/pece/mba-software-engineering/word/model.docx; 34/47 trabalhos).
+    \preambulo{Monografia apresentada ao PECE -- Programa de Educação
+        Continuada em Engenharia da \envSchool\ da \envUniversity\ como parte
+        dos requisitos para a conclusão do curso de \envProgram.}
+
+    % Número de página em 12 pt. Modelo: 12 pt. Alunos: 25/39. Diretrizes:
+    % fonte menor, 10 ou 11. Mesmos cabeçalhos do abntex2.cls, trocando
+    % \ABNTEXfontereduzida por \normalsize só no número da página.
+    \makepagestyle{abntheadings}
+    \makeevenhead{abntheadings}{\normalsize\thepage}{}{\ABNTEXfontereduzida\textit\leftmark}
+    \makeoddhead{abntheadings}{\ABNTEXfontereduzida\textit\rightmark}{}{\normalsize\thepage}
+    \makeheadrule{abntheadings}{\textwidth}{\normalrulethickness}
+    \makepagestyle{abntchapfirst}
+    \makeoddhead{abntchapfirst}{}{}{\normalsize\thepage}
+
+    % Parágrafo sem recuo e com uma linha em branco entre parágrafos.
+    % Modelo: assim. Alunos: dividido (24 com recuo, 23 sem). Diretrizes: não
+    % definem.
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{\onelineskip}
+
+    % Tabelas com grade. Alunos: 30/39. Diretrizes: sem traços verticais.
+    % Os comandos do booktabs viram \hline e \gridtables (thesis-toolkit/latex/components.tex)
+    % acrescenta os traços verticais a todo tabular, sem escrever "|".
+    \gridtables
+    \renewcommand{\toprule}{\hline}
+    \renewcommand{\midrule}{\hline}
+    \renewcommand{\bottomrule}{\hline}
+
+    % Listas com marcador em vez de alíneas "a)". Alunos: 30/47 (marcador),
+    % 9/47 (alínea). O ambiente continua alineas/subalineas; só muda o rótulo.
+    \setlist[alineas,1]{label={\textbullet}}
+    \setlist[alineas,2]{label={--}}
+
+    % Palavras-chave separadas por vírgula. Modelo: vírgula. Alunos: vírgula
+    % 19/45, ponto e vírgula 14/45, ponto 10/45. Diretrizes: ponto.
+    \renewcommand{\kwdelim}{, }
+
+    % Resumo/Abstract sem a referência do documento. Alunos: 40/45 omitem;
+    % Diretrizes e Modelo pedem. Troque por \showabstractreftrue para voltar.
+    \showabstractreffalse
+}
+\makeatother

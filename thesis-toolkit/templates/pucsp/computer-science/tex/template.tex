@@ -1,0 +1,112 @@
+% ============================================================================
+% Template "pucsp/computer-science": TCC da Faculdade de Ciências Exatas e Tecnologia da PUC-SP
+% (curso de Ciência da Computação).
+%
+% Herda de "abnt" e sobrescreve o que o modelo da PUC-SP faz diferente: capa e folha de
+% rosto próprias, Times em vez de Helvetica, sem ficha catalográfica nem folha de aprovação,
+% resumo sem a referência do documento e palavras-chave separadas por vírgula.
+%
+% Origem das escolhas: o TCC antigo em LaTeX da faculdade (article, 12 pt, margens 3/3/2/2,
+% entrelinha 1,5, \parskip de 0,2 cm, abntex2cite [alf]) e o modelo "Modelo TCC PUCSP
+% (Computação)" do Overleaf (classe abntpuc, autor João Fouyer, CC BY 4.0). Dados da PUC-SP
+% que variam por trabalho (faculdade, curso, orientador) vêm do .env: UNIVERSITY, SCHOOL,
+% PROGRAM e ADVISOR. Para os detalhes: thesis-toolkit/docs/guides/pt/04-templates.md.
+% ============================================================================
+\input{thesis-toolkit/templates/abnt/generic/tex/template}
+
+% Só frente, sem páginas em branco; capítulos em caixa alta (como "1 INTRODUÇÃO").
+\renewcommand{\templateclassoptions}{oneside,openany,chapter=TITLE}
+
+% Chamada autor-data com o sobrenome em MAIÚSCULAS, "(SILVA, 2020)": o padrão do
+% abntex2cite [alf] usado no modelo da faculdade.
+\renewcommand{\templatecitestyle}{abnt-cite-style=AUTHORYEAR}
+
+\renewcommand{\templatekeywords}{abnt, pucsp, tcc, computação}
+\renewcommand{\templatework}{Trabalho de Conclusão de Curso}
+\renewcommand{\templatepreamble}{Trabalho de Conclusão de Curso, sob a orientação do(a)
+    \imprimirorientador, requisito para a conclusão do curso de \envProgram.}
+
+% O modelo da PUC-SP não leva ficha catalográfica nem folha de aprovação no TCC.
+% Para incluí-las, troque por \tplcatalogtrue e \tplapprovaltrue.
+\tplcatalogfalse
+\tplapprovalfalse
+
+% Capa: universidade e faculdade no alto, título em negrito e caixa alta, autor(es) à
+% direita, cidade e ano embaixo (como na Capa.tex do TCC de referência).
+\makeatletter
+\renewcommand{\templatecover}{%
+    \begin{titlingpage}
+        \thispagestyle{empty}
+        \begin{center}
+            \SingleSpacing
+            {\large\MakeUppercase{\envUniversity}\par}
+            {\large\MakeUppercase{\envSchool}\par}
+            {\large\envProgram\par}
+
+            \vfill
+
+            {\large\bfseries\MakeUppercase{\imprimirtitulo}\par}
+
+            \vspace{4.5cm}
+            \begin{flushright}
+                \large\MakeUppercase{\imprimirautor}
+            \end{flushright}
+
+            \vfill
+
+            {\large\imprimirlocal\par}
+            {\large\imprimirdata\par}
+        \end{center}
+    \end{titlingpage}
+}
+
+% Folha de rosto (a "contracapa" do TCC de referência): autor(es), título, natureza do
+% trabalho no bloco da metade direita e orientador, cidade e ano embaixo.
+\renewcommand{\templatetitlepage}{%
+    \begin{titlingpage}
+        \thispagestyle{empty}
+        \pdfbookmark[0]{Folha de rosto}{titlingpage}
+        \begin{center}
+            \SingleSpacing
+            {\large\MakeUppercase{\imprimirautor}\par}
+
+            \vfill
+
+            {\large\bfseries\MakeUppercase{\imprimirtitulo}\par}
+
+            \vspace{3cm}
+            \hspace{.45\textwidth}
+            \begin{minipage}{.5\textwidth}
+                \large
+                \imprimirpreambulo
+
+                \bigskip
+                \imprimirorientadorRotulo: \imprimirorientador
+            \end{minipage}
+
+            \vfill
+
+            {\large\imprimirlocal\par}
+            {\large\imprimirdata\par}
+        \end{center}
+    \end{titlingpage}
+}
+\makeatother
+
+\let\abnttemplatesetup\templatesetup
+\renewcommand{\templatesetup}{%
+    \abnttemplatesetup
+
+    % Times (como o \usepackage{pslatex} do modelo antigo) no lugar da Helvetica do abnt.
+    \usepackage{mathptmx}
+    \renewcommand{\familydefault}{\rmdefault}
+
+    % Parágrafo com recuo de 1,3 cm e 0,2 cm entre parágrafos: o padrão do abnt, igual ao
+    % modelo da faculdade (indentfirst e \parskip de 0,2 cm).
+    \setlength{\parindent}{1.3cm}
+    \setlength{\parskip}{0.2cm}
+
+    % Palavras-chave separadas por vírgula e resumo sem a referência do documento.
+    \renewcommand{\kwdelim}{, }
+    \showabstractreffalse
+}

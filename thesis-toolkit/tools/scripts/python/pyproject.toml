@@ -1,0 +1,83 @@
+# Configuração do ruff para todo o Python que está DENTRO de thesis/ e de thesis-toolkit/ (e só
+# eles: o ruff não olha o resto do seu projeto). Rode com: make thesis:lint:py (o ruff vem de uma
+# imagem Docker, não precisa instalar).
+#
+# A política é a mais restritiva possível: todas as regras do ruff, inclusive as em preview, ficam
+# ligadas, os limites de complexidade são baixos e só se desligam as regras que não se aplicam,
+# cada uma com o motivo ao lado.
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+src = ["thesis-toolkit/tools/scripts/python", "thesis-toolkit/tests"]
+# Só thesis/ e thesis-toolkit/ são analisados; o ruff nunca sobe para o resto do projeto.
+extend-exclude = [".cache", ".local", "output", "node_modules"]
+
+[tool.ruff.lint]
+preview = true
+select = ["ALL"]
+ignore = [
+    "D203",   # conflita com D211 (linha em branco antes da docstring de classe)
+    "D213",   # conflita com D212 (a docstring começa na primeira linha)
+    "COM812", # conflita com o formatador do ruff (vírgula final)
+    "ISC001", # conflita com o formatador do ruff (concatenação de strings)
+    "T201",   # print é a saída oficial de uma ferramenta de linha de comando
+    "S603",   # subprocess chama sempre thesis-toolkit/tools/docker/git com lista fixa de argumentos
+    "S607",   # docker, git e make são procurados no PATH de propósito
+    "INP001", # thesis-toolkit/tools/scripts/python/ é uma pasta de scripts, não um pacote importável
+    "EXE002", # no Docker sobre Windows todo arquivo montado aparece como executável
+    "CPY001", # o repositório não usa cabeçalho de copyright nos arquivos
+    "RUF001", # texto em português usa acentos; confusões de Unicode não se aplicam
+    "RUF002", # idem, em docstrings
+    "RUF003", # idem, em comentários
+    "DOC201", # a docstring de uma linha já diz o que a função devolve; "Returns:" só repetiria
+    "RUF201", # os códigos (D203, S603...) são o formato que a documentação do ruff usa
+    "S404",   # a ferramenta orquestra docker/git/make: importar subprocess é o ponto dela
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pylint]
+max-args = 4
+max-positional-args = 4
+max-branches = 6
+max-returns = 3
+max-statements = 30
+max-nested-blocks = 3
+
+[tool.ruff.lint.mccabe]
+max-complexity = 6
+
+[tool.ruff.lint.isort]
+required-imports = ["from __future__ import annotations"]
+lines-after-imports = 2
+
+[tool.ruff.lint.flake8-annotations]
+mypy-init-return = true
+suppress-none-returning = false
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.format]
+preview = true
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = [
+    "S101",    # assert é a forma de escrever teste no pytest
+    "D103",    # o nome do teste e a docstring de uma linha já dizem a regra
+    "ANN",     # fixtures do pytest não pedem anotação de tipo
+    "PLR2004", # limites numéricos da norma ficam à vista no teste
+    "E402",    # o conftest ajusta o sys.path antes de importar o auxiliar
+    "PLC0415", # import local só para pular o teste
+    "E501",    # a frase "Dado, quando, então" do teste fica numa linha, para o relatório
+]
+
+[tool.pytest.ini_options]
+# Testes de conformidade ABNT do PDF gerado (make thesis:test:pdf). Veja tests/conftest.py.
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

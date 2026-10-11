@@ -1,0 +1,49 @@
+#!/bin/sh
+# Launcher: roda os comandos de desenvolvimento na implementação que VOCÊ escolher.
+#
+#   DEV_IMPL=python|shell sh thesis-toolkit/tools/scripts/dev <comando>      (ex.: sh thesis-toolkit/tools/scripts/dev build:main)
+#
+# Sem DEV_IMPL, usa Python se houver; senão, shell. As duas têm os mesmos comandos
+# (python: thesis-toolkit/tools/scripts/python, shell: thesis-toolkit/tools/scripts/shell). Usado pelo git hook
+# de pre-commit; o Makefile faz a mesma escolha com IMPL=... (veja o README).
+
+# Windows: o cmd e o PowerShell usam a página de código 850 e estragam acentos em UTF-8.
+# Troca para UTF-8 (65001) só quando a saída é um terminal e o chcp existe (Git Bash, WSL
+# com interop). Em Linux e macOS o comando não existe e nada acontece.
+if [ -t 1 ] && command -v chcp.com >/dev/null 2>&1; then
+    chcp.com 65001 >/dev/null 2>&1
+fi
+
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd) || exit 1
+
+find_python() {
+    for candidate in python3 python py; do
+        if command -v "$candidate" >/dev/null 2>&1; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+implementation=${DEV_IMPL:-}
+if [ -z "$implementation" ]; then
+    if find_python >/dev/null; then implementation=python; else implementation=shell; fi
+fi
+
+case $implementation in
+    python)
+        python_command=$(find_python) || {
+            echo "erro: Python não encontrado; instale-o ou use DEV_IMPL=shell." >&2
+            exit 1
+        }
+        exec "$python_command" "$root/thesis-toolkit/tools/scripts/python/dev.py" "$@"
+        ;;
+    shell)
+        exec sh "$root/thesis-toolkit/tools/scripts/shell/dev.sh" "$@"
+        ;;
+    *)
+        echo "erro: DEV_IMPL='$implementation' inválido: use python ou shell." >&2
+        exit 1
+        ;;
+esac

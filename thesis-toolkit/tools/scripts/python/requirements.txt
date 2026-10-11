@@ -1,0 +1,11 @@
+# Bibliotecas Python do repositório, com versão exata (reprodutível).
+# A versão do ruff precisa ser a mesma da imagem Docker usada por make thesis:lint:py;
+# make thesis:check:versions confere isso.
+# Instale com: make thesis:install:lint
+# (ou: python -m pip install -r requirements.txt)
+#
+# As ferramentas em thesis-toolkit/tools/scripts/ usam só a biblioteca padrão do Python e o LaTeX roda
+# no Docker, então NADA aqui é obrigatório para compilar a monografia. A lista
+# existe para quem quer o ruff (lint do Python) direto no computador, por
+# exemplo no editor, sem passar pelo Docker (make thesis:lint:py:local).
+ruff==0.16.10

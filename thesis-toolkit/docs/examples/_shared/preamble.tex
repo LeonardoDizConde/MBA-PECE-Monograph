@@ -1,0 +1,42 @@
+% ============================================================================
+% Preâmbulo compartilhado de thesis-toolkit/docs/examples/*/example.tex: reaproveita os mesmos
+% thesis-toolkit/latex/*.tex do documento principal (menos o metadata.tex, específico da
+% monografia: título/autor/orientador não fazem sentido aqui).
+% Sempre compilado a partir da raiz do repositório (veja o alvo "examples" do
+% Makefile), então os caminhos abaixo são relativos à raiz, como em thesis/main.tex.
+% ============================================================================
+\documentclass[12pt,a4paper]{abntex2}
+\input{thesis-toolkit/latex/packages}
+\input{thesis-toolkit/latex/page-template}
+\input{thesis-toolkit/latex/components}
+% Os exemplos mostram código e caminhos longos: sem quebra eles estouram a margem
+% direita da página.
+%   fvextra   \VerbatimInput quebra as linhas do código (breaklines);
+%   hyphenat  deixa \texttt{...} hifenizar (opção htt);
+%   \sloppy e \emergencystretch evitam linhas estouradas em texto corrido.
+\usepackage{fvextra}
+\usepackage[htt]{hyphenat}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
+\sloppy
+\setlength{\emergencystretch}{3em}
+
+% ---------------------------------------------------------------------------
+% \examplepage{título}{descrição}{caminho/do/snippet sem .tex}
+% Página 1: título, descrição (o que é / para que serve) e o código-fonte do
+% componente (literal, lido do mesmo arquivo que é executado depois, então
+% nunca fica desatualizado). Página 2: o componente já renderizado.
+% ---------------------------------------------------------------------------
+\newcommand{\examplepage}[3]{%
+    \section*{#1}
+    #2
+
+    \bigskip
+    \noindent\textbf{Código (\texttt{#3.tex}):}
+    \VerbatimInput{#3.tex}
+
+    \newpage
+    \noindent\textbf{Componente renderizado:}
+
+    \bigskip
+    \input{#3}
+}

@@ -1,0 +1,40 @@
+% ============================================================================
+% Folha de avaliação ou aprovação - Seção 3.1.2.1.4 do "Diretrizes USP 5ª ed."
+%
+% Elemento obrigatório. Campos e rótulos do modelo das Diretrizes: Nome,
+% Título (minúsculas exceto a 1ª letra e nomes próprios, sem negrito),
+% natureza (tipo, objetivo, instituição, área), data de aprovação e banca
+% (nome, titulação, instituição, julgamento). Deixe a data e os dados da banca
+% em branco: são preenchidos na defesa.
+% ============================================================================
+\begin{folhadeaprovacao}
+    \noindent\textbf{Nome:} \imprimirautor
+
+    \medskip
+    \noindent\textbf{Título:} \imprimirtitulo
+
+    \vspace*{\fill}
+
+    \begin{center}
+        \begin{minipage}{.85\textwidth}
+            \SingleSpacing
+            \imprimirpreambulo
+
+            \smallskip
+            Área de concentração: \imprimirarea
+        \end{minipage}
+    \end{center}
+
+    \vspace*{\fill}
+
+    \begin{center}
+        Aprovado em: \_\_\_\_/\_\_\_\_/\_\_\_\_
+
+        \bigskip
+        \textbf{Banca Examinadora}
+
+        \assinatura{Prof. Dr. \\ Instituição: \\ Julgamento:}
+        \assinatura{Prof. Dr. \\ Instituição: \\ Julgamento:}
+        \assinatura{Prof. Dr. \\ Instituição: \\ Julgamento:}
+    \end{center}
+\end{folhadeaprovacao}

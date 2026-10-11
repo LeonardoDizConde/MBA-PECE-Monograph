@@ -1,0 +1,179 @@
+% ============================================================================
+% Trabalho acadêmico (ABNT), com o template da sua instituição.
+% Os comentários "% Seção X.Y" remetem às Diretrizes da USP (ver
+% thesis-toolkit/docs/reference/guidelines-usp-5th-ed.pdf). Notas de projeto:
+% thesis-toolkit/docs/guides/pt/15-architecture-and-extending.md
+% ============================================================================
+% TEMPLATE: o único lugar que o escolhe (thesis-toolkit/templates/<instituição>/[<sub>/]<curso>/tex/template.tex).
+%   Opções: abnt/generic, pucsp/computer-science, poli-usp/pece/mba-software-engineering
+%   (make thesis:template lista).
+% Precisa vir antes do \documentclass. Guia: thesis-toolkit/docs/guides/pt/04-templates.md
+\newcommand{\templatename}{abnt/generic}
+\input{thesis-toolkit/latex/env}
+\input{thesis-toolkit/latex/template}
+
+\documentclass[
+    12pt,               % Seção 2.2 - fonte tamanho 12 para o texto
+    a4paper,            % Seção 2.2 - papel formato A4 (21 cm x 29,7 cm)
+    \templateclassoptions,  % frente/verso e caixa das seções: ver o template
+    english,
+    brazil
+]{abntex2}
+
+% thesis-toolkit/latex/: preâmbulo comum (pacotes, página, componentes, metadados); thesis-toolkit/latex/components/: o que cada parte
+% do trabalho traz (pré-textuais, ilustrações, citações, qualidade). Guia: thesis-toolkit/docs/guides/pt/18.
+\input{thesis-toolkit/latex/packages}
+\input{thesis-toolkit/latex/page-template}
+\input{thesis-toolkit/latex/components}
+\input{thesis-toolkit/latex/metadata}
+\input{thesis-toolkit/latex/components/front-matter/front-page}
+% Ajustes do template: por último, para vencerem os arquivos acima.
+\templatesetup
+
+% Metadados do PDF: depois dos metadados do trabalho e do template.
+\makeatletter
+\hypersetup{
+    pdftitle={\@title},
+    pdfauthor={\@author},
+    pdfsubject={\imprimirpreambulo},
+    pdfcreator={LaTeX com abnTeX2},
+    pdfkeywords={\templatekeywords},
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    filecolor=black,
+    urlcolor=black,
+    bookmarksdepth=4
+}
+\makeatother
+
+% ============================================================================
+\begin{document}
+
+\selectlanguage{brazil}
+\frenchspacing
+
+% ----------------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS - Seção 3.1.2.1
+% ----------------------------------------------------------------------------
+\pretextual
+
+% --- Parte externa - Capa (Seção 3.1.1.1) ---
+\templatecover
+
+% --- Folha de rosto (Seção 3.1.2.1.1); o "*" reserva o verso para a ficha
+% catalográfica (Seção 3.1.2.1.2) ---
+\templatetitlepage
+
+% --- Ficha catalográfica (verso da folha de rosto): o template pode dispensá-la ---
+\iftplcatalog
+    \input{thesis/content/front-matter/CatalogCard}
+\fi
+
+% --- Errata (Seção 3.1.2.1.3) - opcional; não use junto com a Versão Corrigida ---
+%\input{thesis/content/front-matter/Errata}
+
+% --- Folha de avaliação/aprovação (Seção 3.1.2.1.4) - obrigatória; o template pode
+% dispensá-la ---
+\iftplapproval
+    \input{thesis/content/front-matter/ApprovalSheet}
+\fi
+
+% --- Dedicatória (Seção 3.1.2.1.5) - opcional ---
+%\input{thesis/content/front-matter/Dedication}
+
+% --- Agradecimentos (Seção 3.1.2.1.6) - opcional ---
+\input{thesis/content/front-matter/Acknowledgements}
+
+% --- Epígrafe (Seção 3.1.2.1.7) - opcional ---
+%\input{thesis/content/front-matter/Epigraph}
+
+% --- Resumo em língua portuguesa (Seção 3.1.2.1.8) - obrigatório ---
+\input{thesis/content/front-matter/AbstractPortuguese}
+
+% --- Resumo em língua estrangeira / Abstract (Seção 3.1.2.1.9) - obrigatório ---
+\input{thesis/content/front-matter/AbstractEnglish}
+
+% --- Listas (Seção 3.1.2.1.10) - opcionais ---
+% Lista de ilustrações: descomente se tiver 5 ou mais figuras.
+%\pdfbookmark[0]{\listfigurename}{lof}
+%\listoffigures*
+%\cleardoublepage
+
+% Lista de tabelas: idem.
+%\pdfbookmark[0]{\listtablename}{lot}
+%\listoftables*
+%\cleardoublepage
+
+% Lista de quadros: idem, para o ambiente "quadro".
+%\pdfbookmark[0]{Lista de quadros}{loq}
+%\listadequadros
+%\cleardoublepage
+
+% Lista de abreviaturas e siglas: edite os itens conforme o texto.
+\pdfbookmark[0]{Lista de abreviaturas e siglas}{siglas}
+\begin{siglas}
+    \item[ABNT] Associação Brasileira de Normas Técnicas
+    \item[NBR] Norma Brasileira
+    \item[SIGLA] [Significado: acrescente as suas, em ordem alfabética]
+\end{siglas}
+\cleardoublepage
+
+% Lista de símbolos (Seção 3.1.2.1.10): montada à mão (o abntex2 não tem ambiente para ela).
+%\phantomsection
+%\pdfbookmark[0]{Lista de símbolos}{simbolos}
+%\begin{center}
+%    \ABNTEXchapterfont\large LISTA DE SÍMBOLOS
+%\end{center}
+%\vspace{1cm}
+%\begin{tabular}{@{}ll}
+%    R\$ & Real (moeda) \\
+%    \% & Percentual \\
+%\end{tabular}
+%\cleardoublepage
+
+% --- Sumário (Seção 3.1.2.1.11) - obrigatório ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ----------------------------------------------------------------------------
+% ELEMENTOS TEXTUAIS - Seção 3.1.2.2
+% ----------------------------------------------------------------------------
+\textual
+
+\input{thesis/content/chapters/01-introduction/Introduction}
+\input{thesis/content/chapters/02-literature-review/LiteratureReview}
+\input{thesis/content/chapters/03-development/Development}
+\input{thesis/content/chapters/04-results/Results}
+\input{thesis/content/chapters/05-final-considerations/FinalConsiderations}
+
+% Exemplos de formatação: thesis-toolkit/docs/examples/ (make thesis:build:examples). Notas: thesis-toolkit/docs/guides/pt/15-architecture-and-extending.md
+
+% ----------------------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS - Seção 3.1.2.3
+% ----------------------------------------------------------------------------
+\postextual
+
+% --- Referências (Seção 3.1.2.3.1) - obrigatório ---
+\bibliography{thesis/content/ref,thesis/content/abnt-options}
+
+% --- Glossário (Seção 3.1.2.3.2) - opcional ---
+%\input{thesis/content/back-matter/Glossary}
+
+% --- Apêndice(s) (Seção 3.1.2.3.3) - opcional ---
+\begin{apendicesenv}
+    \partapendices
+    \input{thesis/content/back-matter/Appendix}
+\end{apendicesenv}
+
+% --- Anexo(s) (Seção 3.1.2.3.4) - opcional ---
+\begin{anexosenv}
+    \partanexos
+    \input{thesis/content/back-matter/Annex}
+\end{anexosenv}
+
+% --- Índice(s) (Seção 3.1.2.3.5) - opcional ---
+%\input{thesis/content/back-matter/Index}
+
+\end{document}

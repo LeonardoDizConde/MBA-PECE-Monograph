@@ -1,0 +1,11 @@
+% Componente: algoritmo. Carregado por thesis-toolkit/latex/components.tex.
+
+\NewDocumentEnvironment{algoritmo}{ m m m O{} }{%
+    \def\ABNTEXalgoritmonota{#4}%
+    \begin{algorithm}[H]\caption{#2}\label{alg:#1}%
+}{%
+    \end{algorithm}%
+    \def\ABNTEXvazio{}%
+    \ifx\ABNTEXalgoritmonota\ABNTEXvazio\else\legend{\ABNTEXfontereduzida Legenda: \ABNTEXalgoritmonota}\fi
+    \legend{\ABNTEXfontereduzida Fonte: #3}%
+}

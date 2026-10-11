@@ -1,0 +1,18 @@
+/*
+ * Tema "PUC-SP / Ciência da Computação": azul e dourado do brasão (puc-sp.png do site da
+ * universidade), para os documentos em Markdown -> PDF (extensão "Markdown PDF"). Carregado depois
+ * de thesis-toolkit/docs/templates/base.css.
+ * Cores medidas na imagem: azul #3c73b3, azul escuro #2b4d73, dourado #e7c100 e dourado
+ * escuro #bb9c3c. Se a faculdade publicar um manual de identidade visual, ajuste ao manual.
+ * `make thesis:setup T=pucsp/computer-science` copia este arquivo para thesis/theme.css, que é o
+ * que .vscode/settings.json usa.
+ */
+:root {
+  --accent: #3c73b3;
+  --accent-strong: #2b4d73;
+  --highlight: #e7c100;
+  --text: #1f2937;
+  --muted-bg: #f1f6fb;
+  --border: #c9dcec;
+  --note-bg: #fdf8e3;
+}

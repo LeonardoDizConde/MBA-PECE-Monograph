@@ -1,0 +1,14 @@
+% Componente: figura. Carregado por thesis-toolkit/latex/components.tex.
+
+% figura / tabela / quadro / algoritmo:
+%   \begin{X}{label}{título}{fonte}[legenda opcional]
+% Título acima; "Legenda:" (nota explicativa, opcional) e "Fonte:" abaixo, em
+% fonte reduzida (10 pt; Diretrizes 2.6/2.7). Termine a fonte com ponto final.
+\NewDocumentEnvironment{figura}{ m m m O{} }{%
+    \def\ABNTEXfiguranota{#4}%
+    \begin{figure}[H]\centering\caption{#2}\label{fig:#1}%
+}{%
+    \def\ABNTEXvazio{}%
+    \ifx\ABNTEXfiguranota\ABNTEXvazio\else\legend{\ABNTEXfontereduzida Legenda: \ABNTEXfiguranota}\fi
+    \legend{\ABNTEXfontereduzida Fonte: #3}\end{figure}%
+}

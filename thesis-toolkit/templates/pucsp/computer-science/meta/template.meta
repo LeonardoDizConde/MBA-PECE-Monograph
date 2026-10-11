@@ -1,0 +1,8 @@
+# Metadados do template (lidos por "make thesis:template"; CHAVE=valor, # comenta).
+INSTITUTION=PUC-SP, Faculdade de Ciências Exatas e Tecnologia
+COURSE=Ciência da Computação (TCC)
+DESCRIPTION=TCC da PUC-SP: capa e folha de rosto próprias, Times, sem ficha catalográfica nem folha de aprovação, palavras-chave por vírgula.
+BASED_ON=abnt/generic
+WORD_MODEL=thesis-toolkit/templates/pucsp/computer-science/word/model.docx
+# Elementos obrigatórios da ABNT que este template dispensa (os testes do PDF respeitam).
+OMITS=folha de aprovacao

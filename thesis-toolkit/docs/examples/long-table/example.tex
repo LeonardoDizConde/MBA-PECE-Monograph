@@ -1,0 +1,17 @@
+\input{thesis-toolkit/docs/examples/_shared/preamble}
+\begin{document}
+\examplepage{Tabela longa (ocupa várias páginas)}{%
+    Diretrizes da ABNT (Seção 2.7-e): uma tabela que ocupa mais de uma página
+    deve omitir o traço inferior na quebra, repetir o cabeçalho das colunas em
+    cada página de continuação e marcar as páginas para o leitor saber que a
+    tabela continua (``continua'') ou termina (aqui não há marca na última
+    página; alguns programas também esperam ``conclusão'', confira o seu). O
+    ambiente \texttt{tabela} (um \texttt{table} de tamanho fixo) não faz isso:
+    é preciso o pacote \texttt{longtable}, que não ganhou componente próprio
+    porque sua estrutura (\texttt{\textbackslash endfirsthead}/\texttt{\textbackslash
+        endhead}/\texttt{\textbackslash endfoot}/\texttt{\textbackslash
+        endlastfoot}) precisa ficar dentro do corpo da própria tabela. Copie este
+    trecho como ponto de partida e aumente o número de linhas até ele realmente
+    precisar quebrar.%
+}{thesis-toolkit/docs/examples/long-table/snippet}
+\end{document}

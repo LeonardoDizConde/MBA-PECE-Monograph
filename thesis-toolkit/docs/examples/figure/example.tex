@@ -1,0 +1,16 @@
+\input{thesis-toolkit/docs/examples/_shared/preamble}
+\begin{document}
+\examplepage{Figura}{%
+    O ambiente \texttt{figura} (Diretrizes da ABNT, Seção 2.6, definido em
+    \texttt{thesis-toolkit/latex/components.tex}): título \emph{acima} da imagem, fonte
+    \emph{abaixo}, sem repetir o código
+    \texttt{\textbackslash begin\{figure\}\ldots\textbackslash legend\{\}\ldots
+        \textbackslash end\{figure\}} a cada imagem. Assinatura:
+    \texttt{\textbackslash begin\{figura\}\{rótulo\}\{título\}\{fonte\}}, com um
+    \texttt{[legenda]} opcional no fim: uma nota explicativa (por exemplo,
+    desdobrando uma abreviatura usada dentro da figura) que sai entre a imagem e
+    a linha da fonte, como a própria Seção 2.6 usa a palavra ``legenda'' para
+    esse bloco de baixo (e não para o título). Referencie com
+    \texttt{Figura\textasciitilde\textbackslash ref\{fig:example\}}.%
+}{thesis-toolkit/docs/examples/figure/snippet}
+\end{document}

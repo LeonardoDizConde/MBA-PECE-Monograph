@@ -1,0 +1,16 @@
+% Componente: citação longa. Carregado por thesis-toolkit/latex/components.tex.
+
+% Citação longa (4.1): recuo de 4 cm da margem esquerda. O ambiente citacao do
+% abntex2 soma o recuo padrão de lista (2,5 em, ~1 cm) aos 4 cm; aqui o recuo
+% da lista é exatamente \ABNTEXcitacaorecuo. Fonte reduzida, espaço simples.
+\makeatletter
+\renewenvironment{citacao}[1][default]{%
+    \list{}{\setlength{\leftmargin}{\ABNTEXcitacaorecuo}\setlength{\rightmargin}{0pt}}%
+    \ABNTEXfontereduzida
+    \item[]%
+    \begin{SingleSpace}%
+    \ifthenelse{\not\equal{#1}{default}}{\itshape\selectlanguage{#1}}{}
+}{%
+    \end{SingleSpace}%
+    \endlist}
+\makeatother

@@ -1,0 +1,56 @@
+% ============================================================================
+% Aparência da página: fonte, títulos, legendas, espaçamento (Diretrizes 2.2).
+% Margens: as do abntex2 (3/3/2/2 cm) já atendem; não há o que sobrescrever.
+% Por que cada valor: thesis-toolkit/docs/guides/pt/07-layout-and-typography.md
+% Preferência de um curso/template: sobrescreva em \templatesetup, não aqui.
+% ============================================================================
+
+% Helvetica (substituta livre da Arial) em todo o documento.
+\renewcommand{\familydefault}{\sfdefault}
+
+% Títulos: 12-14 pt, negrito (o padrão do abntex2, ~25/17/14 pt, é grande
+% demais). O negrito entra só no título impresso, não em \ABNTEXchapterfont /
+% \ABNTEXsectionfont, que também formatam a capa e o Sumário.
+\renewcommand{\ABNTEXchapterfontsize}{\large}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\chaptitlefont}{\ABNTEXchapterfont\bfseries\ABNTEXchapterfontsize}
+\setsecheadstyle{\ABNTEXsectionfont\bfseries\ABNTEXsectionfontsize\ABNTEXsectionupperifneeded}
+\setsubsecheadstyle{\ABNTEXsubsectionfont\bfseries\itshape\ABNTEXsubsectionfontsize\ABNTEXsubsectionupperifneeded}
+\setsubsubsecheadstyle{\ABNTEXsubsubsectionfont\normalfont\ABNTEXsubsubsectionfontsize\ABNTEXsubsubsectionupperifneeded}
+\setsubsubsubsecheadstyle{\ABNTEXsubsubsubsectionfont\normalfont\itshape\ABNTEXsubsubsubsectionfontsize\ABNTEXsubsubsubsectionupperifneeded}
+
+% Destaque hierárquico, da primária à quinária (2.3, NBR 6024):
+%   1 PRIMÁRIA (negrito, caixa alta)   1.1 Secundária (negrito)
+%   1.1.1 Terciária (negrito itálico)   1.1.1.1 Quaternária (normal)
+%   1.1.1.1.1 Quinária (itálico)
+% O Sumário repete o mesmo destaque do texto (2.3), em fonte 12 (2.2: o Sumário
+% não está entre as exceções de 10/11 pt).
+\renewcommand{\cftsectionfont}{\normalsize\bfseries}
+\renewcommand{\cftsectionpagefont}{\normalsize\bfseries}
+\renewcommand{\cftsubsectionfont}{\normalsize\bfseries\itshape}
+\renewcommand{\cftsubsectionpagefont}{\normalsize\bfseries\itshape}
+\renewcommand{\cftsubsubsectionfont}{\normalsize\normalfont}
+\renewcommand{\cftsubsubsectionpagefont}{\normalsize\normalfont}
+\renewcommand{\cftparagraphfont}{\normalsize\itshape}
+\renewcommand{\cftparagraphpagefont}{\normalsize\normalfont}
+
+% Folhas de abertura "Apêndices" / "Anexos" (partes do abntex2): mesmo destaque
+% dos títulos de seção primária, centralizado.
+\renewcommand{\cftpartfont}{\normalsize\bfseries}
+\renewcommand{\cftpartpagefont}{\normalsize\bfseries}
+\renewcommand{\printparttitle}[1]{\centering\chaptitlefont\ABNTEXchapterupperifneeded{#1}}
+
+% Espaço fixo (memoir) de 40 pt entre título e texto ficaria exagerado com o
+% título menor; coluna do número no Sumário estreitada (cabe "10.10").
+\setlength{\afterchapskip}{10pt}
+\setlength{\cftlastnumwidth}{2em}
+
+% Legendas (2.6, 2.7): "Figura 1 – ..." acima da ilustração / tabela.
+\captionsetup{labelsep=endash}
+\captionsetup[figure]{position=top}
+\captionsetup[table]{position=top}
+
+% Espaçamento (2.2.1): 1,5 no texto é o padrão do abntex2.
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}

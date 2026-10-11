@@ -1,0 +1,15 @@
+/*
+ * Tema "ABNT genérico" (neutro: cinza/grafite) para os documentos em Markdown -> PDF
+ * (extensão "Markdown PDF"). Carregado depois de thesis-toolkit/docs/templates/base.css.
+ * `make thesis:setup T=abnt/generic` copia este arquivo para thesis/theme.css, que é o que
+ * .vscode/settings.json usa. Defina as variáveis abaixo; o layout vem do base.css.
+ */
+:root {
+  --accent: #374151;
+  --accent-strong: #111827;
+  --highlight: #9ca3af;
+  --text: #1f2937;
+  --muted-bg: #f3f4f6;
+  --border: #d1d5db;
+  --note-bg: #f9fafb;
+}

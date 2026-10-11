@@ -1,0 +1,45 @@
+Academic work templates (ABNT): available commands (run with "make <command>")
+
+  Build
+    build:main          build thesis/main.tex and write the PDF to thesis/output/
+    build:examples      build the examples in thesis-toolkit/docs/examples/
+    build:all           build thesis/main.tex and the examples
+    build:diagrams      convert Mermaid and BPMN diagrams to PDF
+    optimize            shrink the PDFs in thesis-toolkit/docs/ (F=file.pdf O=out.pdf)
+
+  Quality
+    lint                run every lint (md, tex, bib, py)
+    lint:md             Markdown                lint:md:fix      auto-fix Markdown
+    lint:tex            LaTeX (chktex)          lint:bib         bibliography (biber)
+    lint:py             Python (ruff)           lint:py:local    ruff installed locally
+    lint:sh             shell scripts (shellcheck)   lint:ps1   PowerShell (PSScriptAnalyzer)
+    format:tex          reformat the .tex files
+    test:pdf            test the PDF against ABNT rules (PDF=file.pdf)
+    test:examples       tests that apply to any page, on the examples
+    docs:rules          regenerate the rules table of guide 16 from the tests
+
+  Setup
+    env                 create .env from .env.example
+    template            list the templates (the choice lives in thesis/main.tex)
+    setup               replace thesis/main.tex with the template's and create .env (T=<template>, without T= opens an arrow-key menu)
+    restore             bring back thesis/main.tex from a backup in thesis/.local/backup/ (B=<id>, without B= opens a menu)
+    update              update the thesis-toolkit from the official repository (REF=<branch|tag|commit>, default main)
+    check               check requirements (Docker, TeX Live, Make)
+    check:versions      check that declared tool versions agree
+    install:hooks       enable the pre-commit git hook
+    install:test        install pytest and PyMuPDF (PDF tests)
+    install:lint        install ruff (Python lint on your machine)
+
+  Clean and debug
+    clean               remove LaTeX auxiliary files
+    clean:all           also remove thesis/.cache/
+    shell               open a shell inside the container (Docker only)
+
+  Modes
+    make IMPL=shell <command>   use the shell implementation (no Python needed)
+    make thesis:native:<command>       use the TeX Live installed on your machine (no Docker)
+    make thesis:compose:<service>      Docker Compose, nothing to install: main, examples, all,
+                                optimize, test, lint, shell (thesis-toolkit/tools/docker/compose.yaml)
+
+  Languages: make thesis:help (pt, ASCII), make thesis:help:pt, make thesis:help:en, make thesis:help:es
+  Documentation in English: thesis-toolkit/docs/guides/en/README.md

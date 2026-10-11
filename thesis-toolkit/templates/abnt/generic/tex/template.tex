@@ -1,0 +1,15 @@
+% ============================================================================
+% Template "abnt" - Diretrizes USP 5ª ed. seguidas à risca.
+%
+% É a base: todo o resto de thesis-toolkit/latex/*.tex já implementa as Diretrizes. Aqui
+% ficam só as escolhas que dependem da classe: layout impresso (anverso e
+% verso, que as Diretrizes sugerem para os elementos textuais) e capítulos em
+% caixa alta. Seções em caixa mista: o destaque hierárquico vem do negrito e
+% do itálico (thesis-toolkit/latex/page-template.tex), repetido no Sumário.
+% Outros templates herdam deste com \input{thesis-toolkit/templates/abnt/generic/tex/template}.
+% ============================================================================
+\newcommand{\templateclassoptions}{twoside,openright,chapter=TITLE}
+\newcommand{\templatesetup}{}
+% Chamada autor-data em caixa mista, "(Silva, 2020)": exemplos da 5ª ed.
+% (Seções 4 e 5.1, NBR 10520:2023). Consumido por thesis-toolkit/latex/packages.tex.
+\newcommand{\templatecitestyle}{abnt-cite-style=Mixed}

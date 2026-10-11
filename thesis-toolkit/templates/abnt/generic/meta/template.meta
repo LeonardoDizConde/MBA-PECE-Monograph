@@ -1,0 +1,7 @@
+# Metadados do template (lidos por "make thesis:template"; CHAVE=valor, # comenta).
+INSTITUTION=ABNT (qualquer instituição)
+COURSE=Qualquer curso
+DESCRIPTION=Base do repositório: NBR 14724, 6023, 6024, 10520 e 6028, com as Diretrizes da USP (5a ed.) como referência. Os demais templates herdam dele.
+BASED_ON=
+WORD_MODEL=thesis-toolkit/templates/abnt/generic/word/model.docx
+OMITS=

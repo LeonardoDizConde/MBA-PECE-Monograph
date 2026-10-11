@@ -1,0 +1,31 @@
+% Componente: quadro (e a lista de quadros). Carregado por thesis-toolkit/latex/components.tex.
+
+% Quadro (elemento ABNT distinto de Tabela, numeração própria) via \newfloat.
+% Estilo "plaintop": título ACIMA do quadro (2.6: quadros são ilustrações, com
+% a identificação na parte superior); o estilo "plain" o poria abaixo.
+\floatstyle{plaintop}
+\newfloat{quadrofloat}{H}{loq}
+\floatstyle{plain}
+\floatname{quadrofloat}{Quadro}
+\captionsetup[quadrofloat]{position=top,labelsep=endash}
+% Lista de quadros: "Quadro N – Título ..... pág.", como as de figuras/tabelas.
+\makeatletter
+\newcommand{\quadronumberline}[1]{Quadro~#1\space\textendash\space}
+% (\listof da float.sty redefine \l@quadrofloat ao ser chamado, por isso
+% \listadequadros repete o seu corpo com a nossa definição.)
+\newcommand*{\listadequadros}{%
+    \def\l@quadrofloat##1##2{%
+        \begingroup\let\numberline\quadronumberline
+        \@dottedtocline{1}{0em}{0em}{##1}{##2}\endgroup}%
+    \float@listhead{Lista de quadros}%
+    \begingroup\setlength{\parskip}{\z@}\@starttoc{loq}\endgroup}
+\makeatother
+
+\NewDocumentEnvironment{quadro}{ m m m O{} }{%
+    \def\ABNTEXquadronota{#4}%
+    \begin{quadrofloat}[H]\centering\caption{#2}\label{qua:#1}%
+}{%
+    \def\ABNTEXvazio{}%
+    \ifx\ABNTEXquadronota\ABNTEXvazio\else\legend{\ABNTEXfontereduzida Legenda: \ABNTEXquadronota}\fi
+    \legend{\ABNTEXfontereduzida Fonte: #3}\end{quadrofloat}%
+}

@@ -1,0 +1,4 @@
+# O contexto de build só precisa do arquivo de dependências dos testes (o repositório
+# inteiro é montado em /work na execução, não copiado para a imagem).
+*
+!thesis-toolkit/tools/scripts/python/requirements-test.txt

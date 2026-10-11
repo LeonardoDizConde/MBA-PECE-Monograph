@@ -1,0 +1,26 @@
+% ============================================================================
+% Opções do estilo bibliográfico (abntex2-alf) - NÃO são referências.
+%
+% Carregado junto de ref.bib: \bibliography{thesis/content/ref,thesis/content/abnt-options}.
+% Fica fora de ref.bib porque 'make thesis:lint:bib' (biber --tool) rejeita chaves com
+% "=" e chaves repetidas. Detalhes: thesis-toolkit/docs/guides/pt/09-citations-and-references.md
+% ============================================================================
+% ----------------------------------------------------------------------------
+% Opções do estilo bibliográfico (não são referências): grafia do autor na
+% chamada autor-data. "Mixed" = "(Silva, 2020)", como nos exemplos da 5ª ed.
+% das Diretrizes; "AUTHORYEAR" = "(SILVA, 2020)". O abntex2-options.bib da
+% distribuição traz as duas com chaves que só diferem em maiúsculas (o BibTeX
+% descarta uma e acusa erro), por isso aqui elas ficam com chaves próprias e o
+% pacote é carregado com no-abnt-option-file (thesis-toolkit/latex/packages.tex). A escolha
+% vem de \templatecitestyle (thesis-toolkit/templates/*.tex).
+% ----------------------------------------------------------------------------
+@ABNT-options{abnt-cite-style=Mixed,
+ abnt-cite-style="(Author, YEAR)",
+ key="aaaa"}
+@ABNT-options{abnt-cite-style=AUTHORYEAR,
+ abnt-cite-style="(AUTHOR, YEAR)",
+ key="aaaa"}
+@ABNT-options{abnt-url-package=url,
+ abnt-url-package="url",
+ key="aaaa"}
+

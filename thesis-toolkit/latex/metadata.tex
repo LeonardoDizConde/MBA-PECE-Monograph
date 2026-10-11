@@ -1,0 +1,30 @@
+% ============================================================================
+% Metadados para CAPA (Seção 3.1.1.1) e FOLHA DE ROSTO (Seção 3.1.2.1.1)
+%
+% Os valores em si (título, autor, orientador, universidade, ano, área) NÃO
+% ficam aqui - vêm de .env (gitignorado, veja .env.example) via
+% thesis/.cache/env.tex (de .env, via thesis-toolkit/latex/env.tex, carregado em thesis/main.tex).
+% *** EDITE .env, NÃO este arquivo. ***
+% ============================================================================
+\titulo{\envTitle}
+\autor{\envAuthor}
+\local{\envLocal}
+\data{\envYear}
+\instituicao{%
+    \envUniversity
+    \par
+    \envSchool
+}
+% Tipo do trabalho e natureza (preâmbulo): vêm do template, pois cada instituição tem a sua
+% redação (thesis-toolkit/latex/template.tex, ganchos \templatework e \templatepreamble).
+\tipotrabalho{\templatework}
+% O preâmbulo reúne: tipo do trabalho, objetivo, instituição e área de
+% concentração (Seção 3.1.2.1.1, alínea f, das Diretrizes USP).
+\preambulo{\templatepreamble}
+\orientador[Orientador]{\envAdvisor}
+%\coorientador[Coorientador]{[NOME DO COORIENTADOR]}
+% \area / \imprimirarea: não fazem parte do abnTeX2 - definidos abaixo para
+% uso na Folha de Aprovação (Seção 3.1.2.1.4).
+\providecommand{\imprimirarea}{}
+\newcommand{\area}[1]{\renewcommand{\imprimirarea}{#1}}
+\area{\envArea}

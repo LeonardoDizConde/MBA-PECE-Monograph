@@ -1,0 +1,18 @@
+\input{thesis-toolkit/docs/examples/_shared/preamble}
+\begin{document}
+\examplepage{Diagrama BPMN}{%
+    O comando \texttt{\textbackslash figurabpmn}: insere como figura ABNT um
+    processo de negócio modelado em BPMN 2.0, o padrão da OMG (ISO/IEC 19510)
+    que o Camunda Modeler, o bpmn.io, o Bizagi e o draw.io exportam como
+    \texttt{.bpmn}. O LaTeX não desenha BPMN; antes de compilar, o \texttt{make}
+    converte cada arquivo \texttt{.bpmn} de \texttt{thesis/assets/diagrams/} (ou desta
+    pasta, neste exemplo) em PDF vetorial, e o comando inclui esse PDF.
+    Assinatura:
+    \texttt{\textbackslash figurabpmn\{rótulo\}\{título\}\{fonte\}\{nome\}},
+    com \texttt{[legenda]} opcional no fim; \texttt{nome} é o do \texttt{.bpmn}
+    sem a extensão. Referencie com
+    \texttt{Figura\textasciitilde\textbackslash ref\{fig:rótulo\}}. O arquivo
+    precisa ter a parte gráfica (\texttt{bpmndi}), que os modeladores já gravam.
+    O diagrama deste exemplo é \texttt{example-process.bpmn}.%
+}{thesis-toolkit/docs/examples/bpmn/snippet}
+\end{document}

@@ -1,0 +1,7 @@
+# Configuração do `make thesis:format:tex` (latexindent, chamado por thesis-toolkit/tools/scripts/devtools/use_cases/lint.py).
+# O latexindent indenta por padrão com um caractere de tabulação
+# (defaultIndent no defaultSettings.yaml dele). Isso é um problema para
+# thesis-toolkit/docs/examples/*/snippet.tex, que aparece byte a byte nos PDFs via \verbatiminput:
+# a tabulação é desenhada com a largura que o leitor de PDF usar e pode ficar
+# inconsistente. Usamos espaços, como na convenção de 4 espaços do repositório.
+defaultIndent: "    "

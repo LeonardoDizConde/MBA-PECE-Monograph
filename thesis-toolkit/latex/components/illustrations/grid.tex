@@ -1,0 +1,126 @@
+% Componente: tabelas com grade (\gridtables). Carregado por thesis-toolkit/latex/components.tex.
+
+% ---------------------------------------------------------------------------
+% Tabelas com grade, sem escrever "|" na especificação das colunas.
+%
+% Só define \gridtables: quem liga é o template (o poli-usp/pece/mba-software-engineering
+% chama \gridtables no \templatesetup). Depois de
+% \gridtables, todo ambiente tabular ganha uma linha vertical antes de cada
+% coluna e uma no fim: \begin{tabular}{lcp{3cm}} vira {|l|c|p{3cm}|}. Traços
+% "|" que o autor já tenha escrito são descartados (evita traço duplo).
+%
+% Como funciona: o array guarda a especificação em \@tabarray; aqui ela passa
+% antes por \pece_gridcols:n, que percorre os itens (letra de coluna, ou
+% chave com argumento: p m b > < @ !) e monta a nova especificação. Só afeta
+% tabular/tabular*; o ambiente array (matemática) não muda. Redefinir os
+% tipos de coluna (\newcolumntype{l}{|l}) não serve: o array reescreve
+% a própria letra para sempre e o LaTeX trava.
+%
+% Limite: o argumento de *{n}{spec} é repassado sem alteração (sem traços).
+% ---------------------------------------------------------------------------
+\makeatletter
+\newif\ifpece@grid
+
+\ExplSyntaxOn
+\tl_new:N \l__pece_gridout_tl
+\bool_new:N \l__pece_gridarg_bool    % próximo item é argumento entre chaves
+\bool_new:N \l__pece_gridrule_bool   % uma coluna pode começar aqui (falta o traço)
+\int_new:N \l__pece_gridpending_int  % quantos argumentos ainda faltam
+
+\cs_new_protected:Npn \pece_gridcols:n #1
+{
+    \tl_clear:N \l__pece_gridout_tl
+    \bool_set_true:N \l__pece_gridrule_bool
+    \bool_set_false:N \l__pece_gridarg_bool
+    \tl_map_inline:nn {#1}
+    {
+        \bool_if:NTF \l__pece_gridarg_bool
+        {
+            \tl_put_right:Nn \l__pece_gridout_tl { {##1} }
+            \int_decr:N \l__pece_gridpending_int
+            \int_compare:nT { \l__pece_gridpending_int < 1 }
+            { \bool_set_false:N \l__pece_gridarg_bool }
+        }
+        {
+            \str_case:nnF {##1}
+            {
+                { | } { }
+                { > }
+                {
+                    \bool_if:NT \l__pece_gridrule_bool
+                    { \tl_put_right:Nn \l__pece_gridout_tl { | } }
+                    \bool_set_false:N \l__pece_gridrule_bool
+                    \tl_put_right:Nn \l__pece_gridout_tl { > }
+                    \int_set:Nn \l__pece_gridpending_int { 1 }
+                    \bool_set_true:N \l__pece_gridarg_bool
+                }
+                { < }
+                {
+                    \tl_put_right:Nn \l__pece_gridout_tl { < }
+                    \int_set:Nn \l__pece_gridpending_int { 1 }
+                    \bool_set_true:N \l__pece_gridarg_bool
+                }
+                { @ }
+                {
+                    \tl_put_right:Nn \l__pece_gridout_tl { @ }
+                    \int_set:Nn \l__pece_gridpending_int { 1 }
+                    \bool_set_true:N \l__pece_gridarg_bool
+                }
+                { ! }
+                {
+                    \tl_put_right:Nn \l__pece_gridout_tl { ! }
+                    \int_set:Nn \l__pece_gridpending_int { 1 }
+                    \bool_set_true:N \l__pece_gridarg_bool
+                }
+                { * }
+                {
+                    \tl_put_right:Nn \l__pece_gridout_tl { * }
+                    \int_set:Nn \l__pece_gridpending_int { 2 }
+                    \bool_set_true:N \l__pece_gridarg_bool
+                }
+                { p } { \__pece_gridcolumn:nn { p } { 1 } }
+                { m } { \__pece_gridcolumn:nn { m } { 1 } }
+                { b } { \__pece_gridcolumn:nn { b } { 1 } }
+            }
+            { \__pece_gridcolumn:nn {##1} { 0 } }
+        }
+    }
+    \tl_put_right:Nn \l__pece_gridout_tl { | }
+}
+
+% coluna (letra #1; #2 = número de argumentos que a seguem): traço antes dela
+\cs_new_protected:Npn \__pece_gridcolumn:nn #1#2
+{
+    \bool_if:NT \l__pece_gridrule_bool
+    { \tl_put_right:Nn \l__pece_gridout_tl { | } }
+    \tl_put_right:Nn \l__pece_gridout_tl {#1}
+    \bool_set_true:N \l__pece_gridrule_bool
+    \int_compare:nT { #2 > 0 }
+    {
+        \int_set:Nn \l__pece_gridpending_int {#2}
+        \bool_set_true:N \l__pece_gridarg_bool
+    }
+}
+
+\cs_new_protected:Npn \pece_gridtabarray:w [ #1 ] #2
+{
+    \ifpece@grid
+        \global\pece@gridfalse
+        \pece_gridcols:n {#2}
+        \expandafter\@@array\expandafter[\expandafter#1\expandafter]%
+        \expandafter{\l__pece_gridout_tl}
+    \else
+        \@@array [ #1 ] {#2}
+    \fi
+}
+\cs_set_eq:NN \pecegridtabarray \pece_gridtabarray:w
+\ExplSyntaxOff
+
+% Liga a grade: tabular/tabular* marcam o flag; \@tabarray o consome. O ^^5b é o
+% caractere "[" escrito em notação do TeX, só para o chktex não contar um "[" solto.
+\newcommand{\gridtables}{%
+    \let\pece@oldtabular\@tabular
+    \def\@tabular{\pece@gridtrue\pece@oldtabular}%
+    \def\@tabarray{\@ifnextchar^^5b{\pecegridtabarray}{\pecegridtabarray[c]}}%
+}
+\makeatother

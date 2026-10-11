@@ -1,0 +1,26 @@
+% ============================================================================
+% Resumo na língua portuguesa - Seção 3.1.2.1.8 do "Diretrizes USP 5ª ed."
+%
+% Elemento obrigatório: parágrafo único, 150 a 500 palavras, apresentando
+% objetivos, métodos, resultados e conclusões. Precedido pela referência do
+% próprio documento (\ifshowabstractref: ligado nas Diretrizes, desligado na
+% camada "curso" - ver thesis-toolkit/templates/poli-usp/pece/mba-software-engineering/tex/template.tex). Finalizado com "Palavras-chave:"
+% (\palavraschave: termos separados por ponto nas Diretrizes, por vírgula na
+% camada "curso", preferencialmente do Vocabulário Controlado SIBiX da USP).
+% ============================================================================
+\setlength{\absparsep}{18pt}
+\begin{resumo}
+    \ifshowabstractref
+    [SOBRENOME, N. N.] \textbf{[TÍTULO DO TRABALHO]}. [ANO]. Monografia (MBA em
+        [NOME DO MBA]) -- Escola Politécnica, Universidade de São Paulo, São
+    Paulo, [ANO].
+
+    \fi
+    [Texto do resumo em parágrafo único: contextualização, objetivo,
+        metodologia, principais resultados e conclusão. Entre 150 e 500 palavras.]
+
+    \vspace{\onelineskip}
+
+    \noindent
+    \textbf{Palavras-chave}: \palavraschave{Palavra-chave 1, Palavra-chave 2, Palavra-chave 3}
+\end{resumo}

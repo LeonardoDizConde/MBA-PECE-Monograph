@@ -1,0 +1,6 @@
+# Dependências dos testes de conformidade ABNT do PDF (make thesis:test:pdf), com versão
+# exata. Só quem roda os testes precisa delas: compilar a monografia não exige nada.
+# Instale com: make thesis:install:test
+pytest==9.1.1
+pymupdf==1.28.2
+pytest-xdist==3.8.0
