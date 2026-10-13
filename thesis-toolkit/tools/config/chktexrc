@@ -1,0 +1,12 @@
+# Regras extras do chktex, carregadas com `-l` por `make thesis:lint:tex`
+# (thesis-toolkit/tools/scripts/python/devtools/use_cases/lint.py).
+# Aviso 44 (User Regex): linha com mais de 80 caracteres. Quebre a linha; o
+# `make thesis:format:tex` faz isso sozinho (latexindent.yaml, columns: 80).
+# A regex conta caracteres, não bytes: cada caractere UTF-8 é um byte inicial
+# seguido de bytes de continuação (0x80-0xBF), por isso há bytes crus abaixo.
+# O chktex casa a regex com 3 caracteres a menos do que a linha tem a partir
+# do limite; por isso 84 aqui equivale a avisar linhas acima de 80.
+# Não regrave este arquivo em um editor que converta a codificação.
+UserWarnRegex {
+    ^([^�-�][�-�]*){84,}$
+}

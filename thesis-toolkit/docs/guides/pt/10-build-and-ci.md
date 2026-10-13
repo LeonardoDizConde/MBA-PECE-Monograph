@@ -137,7 +137,6 @@ As imagens Docker das ferramentas (TeX Live, markdownlint, [shellcheck](https://
 `.tex` gera sempre o mesmo PDF, e uma tag movida no registro não muda o que roda. Para atualizar,
 troque a tag e o digest juntos; no repositório do toolkit o [Renovate](https://docs.renovatebot.com/) abre o PR sozinho.
 
-
 A versão do ruff aparece em mais de um arquivo e eles precisam concordar.
 `make thesis:check:versions` compara:
 

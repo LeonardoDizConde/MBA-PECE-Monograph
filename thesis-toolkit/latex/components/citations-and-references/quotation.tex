@@ -5,7 +5,9 @@
 % da lista é exatamente \ABNTEXcitacaorecuo. Fonte reduzida, espaço simples.
 \makeatletter
 \renewenvironment{citacao}[1][default]{%
-    \list{}{\setlength{\leftmargin}{\ABNTEXcitacaorecuo}\setlength{\rightmargin}{0pt}}%
+    \list{}{%
+        \setlength{\leftmargin}{\ABNTEXcitacaorecuo}%
+        \setlength{\rightmargin}{0pt}}%
     \ABNTEXfontereduzida
     \item[]%
     \begin{SingleSpace}%

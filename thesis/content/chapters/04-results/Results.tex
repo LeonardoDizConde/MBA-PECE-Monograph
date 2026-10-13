@@ -14,10 +14,12 @@
 % Exemplos de ilustrações com título acima e Fonte abaixo (Seções 2.6 e 2.7).
 % Apague ou troque pelos seus. Guia: thesis-toolkit/docs/guides/pt/08-components.md
 \begin{figura}{exemplo}{Figura de exemplo com o título no lugar certo}{o autor.}
-    \fbox{\parbox[c][4cm][c]{8cm}{\centering [substitua por \texttt{\textbackslash includegraphics\{...\}}]}}
+    \fbox{\parbox[c][4cm][c]{8cm}{\centering
+            [substitua por \texttt{\textbackslash includegraphics\{...\}}]}}  % chktex 11
 \end{figura}
 
-\begin{tabela}{exemplo}{Tabela de exemplo no estilo IBGE}{dados da pesquisa.}[VA (Valor A: quanto maior, melhor); VB (Valor B: quanto menor, melhor).]
+\begin{tabela}{exemplo}{Tabela de exemplo no estilo IBGE}{dados da pesquisa.}[
+        VA (Valor A: quanto maior, melhor); VB (Valor B: quanto menor, melhor).]
     \begin{tabular}{lcc}
         \toprule
         Categoria & Valor A & Valor B \\

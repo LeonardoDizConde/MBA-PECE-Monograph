@@ -72,7 +72,7 @@
 \templatetitlepage
 
 % --- Ficha catalográfica (verso da folha de rosto): o template pode dispensá-la ---
-\iftplcatalog
+\iftplcatalog    
     \input{thesis/content/front-matter/CatalogCard}
 \fi
 
@@ -81,7 +81,7 @@
 
 % --- Folha de avaliação/aprovação (Seção 3.1.2.1.4) - obrigatória; o template pode
 % dispensá-la ---
-\iftplapproval
+\iftplapproval    
     \input{thesis/content/front-matter/ApprovalSheet}
 \fi
 
@@ -118,10 +118,16 @@
 
 % Lista de abreviaturas e siglas: edite os itens conforme o texto.
 \pdfbookmark[0]{Lista de abreviaturas e siglas}{siglas}
-\begin{siglas}
-    \item[ABNT] Associação Brasileira de Normas Técnicas
-    \item[NBR] Norma Brasileira
-    \item[SIGLA] [Significado: acrescente as suas, em ordem alfabética]
+\begin{siglas}    
+    \item[LLM] Modelo de Linguagem de Larga Escala (\emph{Large Language Model})
+    \item[IA] Inteligência Artificial
+    \item[CEO] Diretor Executivo (\emph{Chief Executive Officer})
+    \item[TI] Tecnologia da Informação
+    \item[MVP] Produto Mínimo Viável (\emph{Minimum Viable Product})
+    \item[AARRR] Aquisição, Ativação, Retenção, Receita e Recomendação
+    (\emph{Acquisition, Activation, Retention, Revenue, Referral})
+    \item[QA] Garantia de Qualidade (\emph{Quality Assurance})
+    \item[UX] Experiência do Usuário (\emph{User Experience})
 \end{siglas}
 \cleardoublepage
 
@@ -168,13 +174,13 @@
 %\input{thesis/content/back-matter/Glossary}
 
 % --- Apêndice(s) (Seção 3.1.2.3.3) - opcional ---
-\begin{apendicesenv}
+\begin{apendicesenv}    
     \partapendices
     \input{thesis/content/back-matter/Appendix}
 \end{apendicesenv}
 
 % --- Anexo(s) (Seção 3.1.2.3.4) - opcional ---
-\begin{anexosenv}
+\begin{anexosenv}    
     \partanexos
     \input{thesis/content/back-matter/Annex}
 \end{anexosenv}
