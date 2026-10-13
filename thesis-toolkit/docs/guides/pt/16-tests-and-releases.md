@@ -97,7 +97,7 @@ margens só valem para a monografia, porque as páginas de exemplo não seguem a
 ### Como as medidas são feitas
 
 - **Entrelinha:** distância entre linhas de corpo consecutivas dividida pelo tamanho da
-  fonte, esperada perto de 1,5 (faixa de 1,4 a 1,6). Só conta páginas textuais,
+  fonte, esperada perto de 1,5 (faixa de 1,4 a 1,8: o "1,5" do Word dá ~1,7 do corpo). Só conta páginas textuais,
   porque folha de rosto e ficha usam espaço simples por exceção da norma.
 - **Margens:** tolerância de 2 mm, porque o PDF arredonda e a nota de rodapé do [LaTeX](https://www.latex-project.org/)
   avança até cerca de 1,8 mm sobre a margem inferior. Um erro de verdade costuma errar em

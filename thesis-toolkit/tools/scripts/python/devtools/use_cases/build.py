@@ -40,6 +40,10 @@ def optimize_pdf(input_pdf_path: str, output_pdf_path: str) -> None:
     hypersetup de thesis/main.tex). O formato clássico em tabela (1.4) preserva esses
     metadados, ao custo de um pouco de compressão.
 
+    O ``NeverEmbed`` vazio faz o Ghostscript embutir também as 14 fontes padrão
+    (Helvetica, Times...), que ele nunca embute por padrão: o depósito digital exige
+    todas as fontes dentro do arquivo (os diagramas BPMN usam a Helvetica).
+
     Args:
         input_pdf_path: caminho do PDF de entrada, relativo à raiz do repositório.
         output_pdf_path: caminho do PDF recomprimido, relativo à raiz do repositório.
@@ -58,6 +62,9 @@ def optimize_pdf(input_pdf_path: str, output_pdf_path: str) -> None:
             "-dSubsetFonts=true",
             "-dDetectDuplicateImages=true",
             f"-sOutputFile={output_pdf_path}",
+            "-c",
+            "<</NeverEmbed []>> setdistillerparams",
+            "-f",
             input_pdf_path,
         ],
         log_output=True,

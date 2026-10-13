@@ -14,7 +14,7 @@ A4_WIDTH_CM = 21.0
 A4_HEIGHT_CM = 29.7
 BODY_FONT_SIZE = 12.0
 SMALL_FONT_SIZES = (10.0, 11.0)
-LINE_SPACING_RANGE = (1.4, 1.6)
+LINE_SPACING_RANGE = (1.4, 1.8)
 SIZE_TOLERANCE = 0.3
 MIN_SPACING_SAMPLES = 3
 MAX_BODY_GAP_RATIO = 2.5
@@ -97,7 +97,9 @@ def test_given_body_lines_when_measuring_line_spacing_then_it_is_one_and_a_half(
     por exceção da norma).
 
     Mede a distância entre linhas consecutivas do corpo (12 pt, mesma coluna) dividida
-    pelo tamanho da fonte, a métrica usada pelos trabalhos do curso.
+    pelo tamanho da fonte, a métrica usada pelos trabalhos do curso. O "1,5" do Word é
+    1,5 vez a altura natural da fonte (~1,15 em), ou seja ~1,7 vez o corpo: por isso a
+    faixa vai até 1,8 (o modelo do curso mede 20,7 pt para 12 pt).
     """
     first_textual = abnt_pdf.first_page_of(document, "introducao") or 1
     ratios: list[float] = []

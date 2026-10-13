@@ -23,6 +23,16 @@
 \renewcommand{\templatesetup}{%
     \abnttemplatesetup
 
+    % Entrelinha 1,5 como no Word: o "1,5" do Word é 1,5 vez a altura de linha
+    % natural da fonte (Arial/Helvetica 12 pt: 20,7 pt entre linhas; medido no
+    % modelo do curso, 00098186_000600_monografia01.pdf). O "1,5" do setspace/
+    % abntex2 parte de 14,5 pt de linha simples e dá só ~17,9 pt, um texto bem
+    % mais colado. 20,7 / 14,5 = 1,43.
+    % O abntex2 é baseado no memoir, que emula o setspace sem definir
+    % \onehalfspacing/\setstretch; o equivalente é \setSpacing.
+    \renewcommand{\OnehalfSpacing}{\setSpacing{1.43}}
+    \OnehalfSpacing
+
     % Ponto depois do número do capítulo ("1. INTRODUÇÃO").
     % Modelo: sim. Alunos: 29/46. Diretrizes: exemplos sem ponto. Cópia do
     % \printchapternum do abntex2.cls com o "." a mais, só para capítulos
