@@ -72,7 +72,7 @@
 \templatetitlepage
 
 % --- Ficha catalográfica (verso da folha de rosto): o template pode dispensá-la ---
-\iftplcatalog    
+\iftplcatalog
     \input{thesis/content/front-matter/CatalogCard}
 \fi
 
@@ -81,7 +81,7 @@
 
 % --- Folha de avaliação/aprovação (Seção 3.1.2.1.4) - obrigatória; o template pode
 % dispensá-la ---
-\iftplapproval    
+\iftplapproval
     \input{thesis/content/front-matter/ApprovalSheet}
 \fi
 
@@ -118,7 +118,7 @@
 
 % Lista de abreviaturas e siglas: edite os itens conforme o texto.
 \pdfbookmark[0]{Lista de abreviaturas e siglas}{siglas}
-\begin{siglas}    
+\begin{siglas}
     \item[LLM] Modelo de Linguagem de Larga Escala (\emph{Large Language Model})
     \item[IA] Inteligência Artificial
     \item[CEO] Diretor Executivo (\emph{Chief Executive Officer})
@@ -156,9 +156,10 @@
 
 \input{thesis/content/chapters/01-introduction/Introduction}
 \input{thesis/content/chapters/02-literature-review/LiteratureReview}
-\input{thesis/content/chapters/03-development/Development}
-\input{thesis/content/chapters/04-results/Results}
-\input{thesis/content/chapters/05-final-considerations/FinalConsiderations}
+\input{thesis/content/chapters/03-methodology/Methodology}
+\input{thesis/content/chapters/04-method-application/MethodApplication}
+\input{thesis/content/chapters/05-results/Results}
+\input{thesis/content/chapters/06-final-considerations/FinalConsiderations}
 
 % Exemplos de formatação: thesis-toolkit/docs/examples/ (make thesis:build:examples). Notas: thesis-toolkit/docs/guides/pt/15-architecture-and-extending.md
 
@@ -174,13 +175,13 @@
 %\input{thesis/content/back-matter/Glossary}
 
 % --- Apêndice(s) (Seção 3.1.2.3.3) - opcional ---
-\begin{apendicesenv}    
+\begin{apendicesenv}
     \partapendices
     \input{thesis/content/back-matter/Appendix}
 \end{apendicesenv}
 
 % --- Anexo(s) (Seção 3.1.2.3.4) - opcional ---
-\begin{anexosenv}    
+\begin{anexosenv}
     \partanexos
     \input{thesis/content/back-matter/Annex}
 \end{anexosenv}
