@@ -129,10 +129,9 @@ como o que o produto nunca fará e o que ainda não deve fazer.
 Após isso, partimos para o esclarecimento dos objetivos, em que cada
 participante escreve individualmente três objetivos de negócio, respondendo à
 pergunta ``se você tiver que resumir o produto em três objetivos, quais
-seriam?''.% chktex 38
-As respostas são compartilhadas em um \emph{canvas} comum, onde são
+seriam?''.As respostas são compartilhadas em um \emph{canvas} comum, onde são
 agrupadas por similaridade e reescritas coletivamente, e os itens que não são
-objetivos são descartados, deixando o foco do projeto nítido.
+objetivos são descartados, deixando o foco do projeto nítido.% chktex 38
 
 Por fim, partimos para o entendimento dos \emph{trade-offs}, em que as
 categorias relevantes para o produto são escritas como linhas de um quadro, e
@@ -176,8 +175,8 @@ produto. Objetivos (colunas) e personas (linhas), ambos em ordem de prioridade,
 da esquerda para a direita e de cima para baixo, formam uma matriz. Para cada
 combinação, começando pelas de maior prioridade, a equipe levanta as
 funcionalidades necessárias, guiada por perguntas como ``o que deve ter no
-produto para atender às necessidades da persona?''% chktex 38
-e ``quais funcionalidades devemos construir para atingir esse objetivo?''.% chktex 38
+produto para atender às necessidades da persona?''e ``quais funcionalidades
+devemos construir para atingir esse objetivo?''.% chktex 38% chktex 38
 
 Recomenda-se limitar a três ou quatro objetivos e personas, que podem ser
 priorizados distribuindo cinco \emph{post-its} com ``\$'' por grupo, e
@@ -344,6 +343,65 @@ inteiro com o apoio de uma LLM, e não apenas a atividade de proto-personas.
 
 \section{Como funciona um agente com LLM}
 
- [Texto.]
+Um agente baseado em LLM é um sistema em que o modelo conduz a execução de uma
+tarefa, decidindo como realizá-la e quais ferramentas usar, ao contrário dos
+fluxos de trabalho em que a sequência de passos é predefinida em
+código~\cite{anthropic2024}.
 
-Pode usar doc do Gepeto oui Claudin
+Vários agentes podem ser combinados para executar uma mesma tarefa. Um dos
+arranjos descritos pela Anthropic é o de orquestrador e subagentes: um agente
+líder analisa a demanda, planeja a abordagem e dispara subagentes, que atuam em
+paralelo, cada um em sua própria janela de contexto, e devolvem ao líder o que
+encontraram para que ele sintetize o resultado~\cite{anthropic2025}. Como cada
+subagente trabalha com um contexto separado, ele explora uma parte da tarefa
+sem ser influenciado pelo trabalho dos demais~\cite{anthropic2025}.
+
+\subsection{Etapas de execução}
+
+O sistema multiagente descrito pela Anthropic~\cite{anthropic2025} segue o
+padrão de orquestrador e trabalhadores e opera em etapas. Na primeira, o agente
+líder recebe a demanda do usuário e a analisa, avaliando a complexidade da
+tarefa, escolhendo as ferramentas e definindo quantos subagentes serão
+necessários e qual será o papel de cada um. Em seguida, o líder registra o
+plano em uma memória externa, pois o contexto do agente pode ser truncado
+quando atinge determinado tamanho e o plano precisa ser preservado.
+
+Na terceira etapa, o líder cria os subagentes, de três a cinco simultaneamente,
+em vez de um após o outro. Cada subagente recebe uma descrição de tarefa com
+quatro elementos: o objetivo, o formato esperado da saída, a orientação sobre
+as ferramentas e fontes a utilizar e os limites da tarefa. Segundo os autores,
+sem descrições detalhadas os agentes duplicam o trabalho e deixam lacunas. Em
+um dos exemplos relatados, um subagente investigou a crise de chips de 2021
+enquanto outros dois repetiam a mesma pesquisa sobre as cadeias de suprimento
+de 2025.
+
+Na quarta etapa, cada subagente executa a sua parte de forma independente, em
+uma janela de contexto própria. Ele planeja, realiza buscas e, a cada resultado
+obtido, avalia a qualidade das informações, identifica lacunas e refina a
+consulta seguinte. Os subagentes atuam, assim, como filtros: condensam o que
+encontram antes de devolver ao líder.
+
+Na quinta etapa, os resultados retornam ao líder, que os sintetiza e decide se
+é necessária mais pesquisa. Se for, ele cria novos subagentes ou muda a
+estratégia; caso contrário, encerra o ciclo. Por fim, o relatório é entregue a
+um agente de citações, que identifica onde cada fonte deve ser atribuída, e a
+resposta final é devolvida ao usuário.
+
+Os autores também descrevem princípios usados nas instruções dos agentes:
+ajustar o esforço à complexidade da tarefa, com regras explícitas sobre quantos
+agentes e chamadas de ferramenta usar em cada caso; ensinar o líder a delegar
+com descrições detalhadas; começar com consultas amplas e depois restringi-las;
+e definir limites para evitar que os agentes percam o controle da execução. A
+avaliação foi feita com cerca de 20 consultas representativas, julgadas por um
+LLM a partir de critérios como precisão, completude e qualidade das fontes,
+complementada por testes com pessoas, que identificaram falhas que a avaliação
+automática não captou~\cite{anthropic2025}.
+
+\subsection{Limitações}
+
+A própria Anthropic aponta limitações desse arranjo. Os agentes não são
+determinísticos, de modo que a execução pode variar mesmo com o mesmo
+\emph{prompt}, e os subagentes não se coordenam entre si durante a execução, o
+que torna o arranjo menos adequado a tarefas com muita dependência entre as
+partes. O uso de vários agentes também consome mais recursos do que uma
+conversa com um único agente~\cite{anthropic2025}.
