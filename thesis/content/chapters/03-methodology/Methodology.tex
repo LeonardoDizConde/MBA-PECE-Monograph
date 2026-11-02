@@ -1,14 +1,24 @@
 \chapter{Metodologia e Método Proposto}
 
+-Etapas como kickoff e showcase seão diferentes ou nem vão acontecer
+- pedir para os 4 executarem
+- delirios grandes -> refaz
+- delirios menores -> estacionamento de ideias
+- adicionar atividade defender ou muda escopo
+- Figura 7 -> adicionar o papel de agregador de ideias
+- trazer o detalhe em cada etapa
+- Rodadas concluídas? -> enquanto não tem convergencia? mas com limite de 3
+
+-escrever os prompts de cada atividade
+
 Este capítulo classifica a pesquisa, detalha suas etapas e critérios de
 avaliação e apresenta o método proposto para o experimento do capítulo
 seguinte.
 
 O método se diferencia dos dois trabalhos em que se apoia. Em relação a
 \citeonline{leao2024}, que restringem o uso da LLM à construção de
-proto-personas e obtiveram apenas duas coincidências com as do \emph{Lean
-    Inception} em 20 geradas, além de inconsistências que exigiram revisão humana,
-este trabalho percorre toda a agenda e analisa onde as divergências surgem e
+proto-personas e cujos participantes apontaram inconsistências e a necessidade
+de revisão humana, este trabalho percorre toda a agenda e analisa onde as divergências surgem e
 como se propagam entre as atividades. Em relação ao sistema da
 Anthropic~\cite{anthropic2025}, cujos subagentes não se coordenam entre si e
 cujos testes com pessoas revelaram falhas que a avaliação automática não
@@ -29,35 +39,54 @@ proto-personas~\cite{leao2024}.
 
 \subsection{Etapas da metodologia}
 
-A metodologia que será executada neste trabalho tem quatro etapas:
+A metodologia que será executada neste trabalho tem três etapas:
 
 \begin{enumerate}
-    \item \textbf{Definição do resultado esperado}: para cada atividade da
-          agenda do \emph{Lean Inception}~\cite{caroli2018}, será registrado,
-          antes da execução, o resultado que o livro prevê que ela produza.
     \item \textbf{Formação da equipe}: o autor descreverá o produto a uma LLM,
           informará três produtos de empresas diferentes, iguais ou
           correlatos, e pedirá que ela monte uma equipe diversa, indicando para
-          cada membro o ramo de atuação e as especialidades. Em seguida, pedirá
-          que cada membro seja detalhado como um currículo, com empresas reais,
-          projetos e experiências, e registrará cada um em um documento com
+          cada membro o ramo de atuação e as especialidades. Em seguida,
+          definirá as principais competências de cada membro, usando a LLM como
+          consulta para enriquecê-las, e registrará cada um como um currículo,
+          com empresas reais, projetos e experiências, em um documento com
           perfil, cargo e especialidade.
     \item \textbf{Execução das atividades}: as atividades serão executadas em
-          sequência, com cada membro em uma sessão isolada, conforme o método
-          da Seção~\ref{sec:metodo-proposto}.
+          sequência, com cada membro em uma sessão isolada e os membros em
+          paralelo dentro de cada atividade, conforme o método da
+          Seção~\ref{sec:metodo-proposto}.
     \item \textbf{Comparação dos resultados}: o resultado de cada atividade será
-          comparado ao esperado e às impressões de cada membro.
+          comparado ao que o autor esperava que fosse produzido e às impressões
+          de cada membro.
 \end{enumerate}
 
 \subsection{Fontes e critérios de avaliação}
 
 A fonte do resultado esperado de cada atividade é o livro do \emph{Lean
-    Inception}~\cite{caroli2018}, que descreve o que cada uma deve produzir. Esse
-resultado será registrado antes da execução, para que a comparação não seja
-influenciada pelo que foi gerado. Os critérios de avaliação são a divergência
-entre o resultado obtido e o esperado, as impressões de cada membro sobre a
-execução e a forma como as divergências se propagam às atividades seguintes. Os
-resultados da avaliação são apresentados no Capítulo~5.
+    Inception}~\cite{caroli2018}, que descreve o que cada uma deve produzir. O
+autor registra esse resultado antes da execução, com base no que espera que
+seja produzido, de modo que a comparação não seja influenciada pelo que foi
+gerado. Esse registro não faz parte do método: é apenas a forma de medir o que
+foi produzido.
+
+Os critérios de avaliação são a divergência entre o resultado obtido e o
+esperado, a similaridade entre as versões dos membros, as impressões de cada
+membro sobre a execução e a forma como as divergências se propagam às atividades
+seguintes. A similaridade é analisada para entender o que e por que o modelo
+gerou conteúdo parecido mesmo atuando como personas diferentes. Os resultados da
+avaliação são apresentados no Capítulo~5.
+
+\subsection{Análise e registro da execução}
+
+A análise será feita por análise de conteúdo, com um quadro por atividade com as
+colunas resultado obtido, resultado esperado, divergência e causa provável. A
+divergência é descrita pelo autor, e a causa provável é a hipótese do autor
+sobre o que levou o modelo àquele resultado, incluindo as similaridades entre as
+versões dos membros.
+
+Para que a execução possa ser interpretada, serão registrados o modelo e a sua
+versão, a data de cada execução e os \emph{prompts} utilizados. Se alguma
+atividade for repetida, cada execução será registrada separadamente, para
+observar a variação entre elas.
 
 \section{Método Proposto}
 \label{sec:metodo-proposto}
@@ -78,8 +107,10 @@ são apresentadas a seguir.
     \item \textbf{Agentes como membros ativos}: no lugar de subagentes criados
           pelo líder conforme a demanda, os agentes são os membros ativos da
           oficina, definidos antes da execução, cada um com seu perfil, e os
-          mesmos em todas as atividades. A própria equipe é proposta pela LLM a
-          partir da descrição do produto, e não escolhida de antemão pelo autor.
+          mesmos em todas as atividades. A equipe é proposta pela LLM a partir da
+          descrição do produto, mas as competências e experiências de cada
+          membro são, preferencialmente, escritas por quem executa o método,
+          com a LLM como consulta.
     \item \textbf{Autor como orquestrador, facilitador e juiz}: o papel do
           agente líder é exercido pelo autor, que atua como facilitador, papel
           previsto no \emph{Lean Inception}, ao conduzir as atividades e
@@ -97,8 +128,13 @@ são apresentadas a seguir.
           própria.
     \item \textbf{Tarefa definida pela agenda}: a tarefa de cada agente é uma
           atividade da agenda. O objetivo e o formato da saída vêm do livro, a
-          entrada é o resultado da atividade anterior e o resultado esperado é
-          registrado antes da execução.
+          entrada é o resultado da atividade anterior.
+    \item \textbf{Atividades em sequência e agentes em paralelo}: como cada
+          atividade depende do resultado da anterior, e o sistema da Anthropic
+          é menos adequado a partes muito dependentes entre si, as atividades
+          são executadas em sequência. O paralelismo é usado apenas dentro de
+          cada atividade, onde as versões individuais dos membros são
+          independentes.
     \item \textbf{Crítica e consolidação pelos membros}: no lugar da síntese
           feita pelo líder, os membros criticam e elogiam as versões dos demais
           em rodadas e escrevem juntos a conclusão, pois o \emph{Lean Inception}
@@ -110,13 +146,34 @@ são apresentadas a seguir.
 
 \subsection{Premissas e escopo}
 
-Como o resultado de cada atividade, após o julgamento do autor, é a entrada da
-seguinte, o estudo não isola o desempenho individual de cada uma. Observa-se
+O trabalho diagnostica o desempenho da LLM em cada atividade, mas o resultado de
+cada uma, após o julgamento do autor, é a entrada da seguinte. Por isso, o
+desempenho de uma atividade reflete também o das anteriores, e a análise observa
 onde e como os resultados divergem do esperado e como essas divergências se
 propagam ao longo da sequência. Os membros ativos são construtos fictícios, sem
 pretensão de representar profissionais reais, e a abordagem não substitui a
-pesquisa de mercado: é uma alternativa rápida e de baixo custo para levantar
-visões sobre o produto.
+pesquisa de mercado. É hipótese do autor que ela seja uma alternativa rápida e
+de baixo custo para levantar visões sobre o produto.
+
+O autor atua como juiz e avaliador, papéis que, neste experimento individual, se
+confundem: quem julga o que os agentes produzem é também quem o compara com o
+que esperava. Isso introduz viés, pois o autor conhece o resultado esperado ao
+julgar e o resultado reflete a sua concepção do produto. O viés é assumido e não
+eliminado, já que o propósito do trabalho é oferecer a quem se interessar por
+apoiar a concepção de um produto com LLMs algum \emph{insight} sobre o que elas
+podem trazer e onde falham, e não produzir resultados generalizáveis.
+
+Será usada uma única família de LLMs, a Claude, da Anthropic, o que também é um
+viés: todos os membros ativos compartilham o mesmo modelo de base e, portanto,
+as mesmas tendências e limitações, e os resultados podem não se repetir em
+outros modelos. A escolha decorre de uma restrição prática: pela quantidade de
+tarefas e de execuções, os planos gratuitos de LLMs não comportariam o
+experimento, e o Claude Code é a ferramenta paga pelo autor.
+
+Por fim, o estudo avalia os artefatos gerados em cada atividade e não o
+alinhamento entre pessoas, um dos propósitos do \emph{Lean
+    Inception}~\cite{caroli2018}. Sem pessoas, esse alinhamento não ocorre, e o
+que se observa é o que a LLM consegue produzir no lugar delas.
 
 Espera-se que, em algum momento, o agente alucine, isto é, produza conteúdo
 incoerente ou sem fundamento. O autor, como juiz, apara a qualidade do
@@ -139,13 +196,26 @@ indicando, para cada membro, o ramo em que atuou e suas especialidades. O pedido
 exigirá que a equipe seja diversa, com especialidades diferentes entre si, e que
 cada uma tenha algum valor para o produto descrito.
 
-Depois de revisar a proposta, o autor pedirá que a LLM detalhe cada membro além
-de uma expansão da experiência: o detalhamento deverá se aproximar de um
-currículo, com nomes de empresas reais e de projetos em que o membro atuou. Cada
-currículo, revisado pelo autor, será registrado em um documento por membro, que
-será reutilizado em todas as atividades. Os membros continuam sendo construtos
-fictícios: as empresas e os projetos reais servem para dar fundamento ao perfil,
-e não para representar pessoas reais.
+Depois de revisar a proposta, o autor definirá as principais competências de
+cada membro e usará a LLM como consulta para enriquecê-las com pontos que possa
+ter esquecido. Com isso, o detalhamento deverá se aproximar de um currículo,
+com nomes de empresas reais e de projetos em que o membro atuou, e não apenas de
+uma expansão da experiência. Cada currículo, revisado pelo autor, será
+registrado em um documento por membro, que será reutilizado em todas as
+atividades.
+
+É preferível que quem executa defina as competências, e não a LLM, porque ela
+pode alucinar. Os participantes do estudo de \citeonline{leao2024} apontaram
+inconsistências nas respostas do modelo e a necessidade de revisão humana, e a
+Anthropic relata que testes com pessoas identificaram falhas que a avaliação
+automática não captou e que os agentes não são
+determinísticos~\cite{anthropic2025}. Quando a equipe não tiver noção alguma das
+competências necessárias, é válido pedir que a LLM as gere, mas, nesse caso, a
+revisão de quem executa é obrigatória, inclusive para conferir se as empresas e
+os projetos citados existem. Os membros continuam sendo construtos
+fictícios: as empresas e os projetos reais não são usados como base para
+melhorar a pesquisa, e sim como âncora para a visão de cada agente, para que ele
+não extrapole os limites da experiência que lhe foi atribuída.
 
 \figurabpmn{processo-preparacao}{Preparação do método: formação e detalhamento
     da equipe de membros ativos}{o autor.}{lean-inception-preparacao}
@@ -154,16 +224,15 @@ e não para representar pessoas reais.
 
 Cada atividade segue o ciclo apresentado na
 Figura~\ref{fig:processo-execucao}. Primeiro, é elaborado um \emph{prompt} de
-entrada com a descrição da atividade e o resultado da atividade anterior, e o
-resultado esperado é registrado. Em seguida, cada membro ativo produz a sua
-versão de forma independente, sem acesso a conversas anteriores nem às versões
-dos demais. Na sequência, cada membro critica e elogia as versões dos demais,
+entrada com a descrição da atividade e o resultado da atividade anterior. Em
+seguida, os membros ativos, em paralelo, produzem cada um a sua versão de forma
+independente, sem acesso a conversas anteriores nem às versões dos demais. Na sequência, cada membro critica e elogia as versões dos demais,
 em duas ou três rodadas, com o autor atuando como facilitador, ao questionar
 dados e opiniões apresentados. Em seguida, os membros escrevem, em um único
 documento, a conclusão que consolida o que foi produzido, criticado e elogiado.
-Por fim, o autor, como juiz, avalia essa conclusão e apara a qualidade do
-resultado, apontando falhas e inconsistências, antes de ele ser usado como
-entrada da atividade seguinte. Quando o livro prevê um mecanismo de decisão,
+Por fim, o autor, como juiz e avaliador, julga essa conclusão, compara-a com o
+que esperava e apara a qualidade do resultado, apontando falhas e
+inconsistências, antes de ele ser usado como entrada da atividade seguinte. Quando o livro prevê um mecanismo de decisão,
 como votação, equalização de \emph{trade-offs} ou regras do sequenciador, ele é
 aplicado como parte do ciclo.
 

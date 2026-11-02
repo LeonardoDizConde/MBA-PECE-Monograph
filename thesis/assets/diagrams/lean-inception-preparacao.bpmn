@@ -28,15 +28,15 @@
       <bpmn:incoming>Flow_2</bpmn:incoming>
       <bpmn:outgoing>Flow_3</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Review" name="Revisar a equipe e pedir o currículo detalhado de cada membro">
+    <bpmn:task id="Review" name="Revisar a equipe e definir as principais competências de cada membro">
       <bpmn:incoming>Flow_3</bpmn:incoming>
       <bpmn:outgoing>Flow_4</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Detail" name="Detalhar cada membro com empresas reais, projetos e experiências">
+    <bpmn:task id="Detail" name="Enriquecer com pontos esquecidos, empresas reais e projetos">
       <bpmn:incoming>Flow_4</bpmn:incoming>
       <bpmn:outgoing>Flow_5</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Register" name="Revisar e registrar um documento por membro">
+    <bpmn:task id="Register" name="Revisar (obrigatório) e registrar um documento por membro">
       <bpmn:incoming>Flow_5</bpmn:incoming>
       <bpmn:outgoing>Flow_6</bpmn:outgoing>
     </bpmn:task>

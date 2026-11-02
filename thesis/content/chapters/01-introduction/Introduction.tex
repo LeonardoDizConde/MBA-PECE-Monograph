@@ -59,19 +59,28 @@ uso do \emph{framework} \emph{Lean Inception}, com o apoio de uma LLM. Após a
 execução de cada etapa, os resultados coletados serão analisados com a intensão
 de diagnosticar o desempenho do auxilio das LLMs em cada atividade.
 
+Este trabalho delega grande parte da concepção às LLMs e não espera, com isso,
+obter uma concepção perfeita. O trabalho de \citeonline{leao2024}, restrito a
+uma única atividade, apontou inconsistências nas respostas do modelo. Ele e o
+sistema da Anthropic~\cite{anthropic2025} diferem deste trabalho em modelo e em
+escopo, e por isso servem de alerta e não de evidência sobre o que ocorrerá
+aqui. O propósito é mais modesto: oferecer a quem se interessar por apoiar a concepção
+de um produto com LLMs algum \emph{insight} sobre o que elas podem trazer e
+onde falham.
+
 Neste trabalho, os membros ativos são representados por LLMs. Além disso, é
 definido um método, usando agentes personalizados, de usar o \emph{Lean
     Inception} com LLMs no lugar dos membros ativos, e o porquê de fazê-lo: nem
-sempre todas as visões estão disponíveis para participar da oficina, e o método
-é uma alternativa rápida e de baixo custo para levantar visões sobre o produto.
+sempre todas as visões estão disponíveis para participar da oficina. A hipótese
+do autor é que o método seja uma alternativa rápida e de baixo custo para
+levantar visões sobre o produto.
 
 A prova de conceito terá como escopo o domínio da carteira virtual biométrica.
-A carteira biométrica digital foi escolhida como objeto de concepção com o
-intuito de incentivar novas discussões envolvendo temas relacionados à
-identificação. Apesar de presente no cotidiano, como no reconhecimento facial
-para acesso a instalações (residenciais ou corporativas), em dispositivos
-móveis e em \emph{softwares} de diversos tipos, a identificação ainda conta com
-poucas produções acadêmicas no Brasil.
+Ela foi escolhida por um critério prático: o autor conhece o domínio da
+identificação, o que permite julgar o que a LLM produz e compará-lo com o que
+esperava. A identificação está presente no cotidiano, como no reconhecimento
+facial para acesso a instalações (residenciais ou corporativas), em dispositivos
+móveis e em \emph{softwares} de diversos tipos.
 
 \section{Justificativas}
 
@@ -99,12 +108,13 @@ da oficina, simulados pela LLM, com base em referências sobre o tamanho e a
 composição de times de desenvolvimento e na proposta de uma LLM que, a partir da
 descrição do produto e de três produtos de empresas diferentes, iguais ou
 correlatos, monta uma equipe diversa, com ramo de atuação e
-especialidades de valor para o produto, cada membro detalhado como um currículo,
-com empresas reais e projetos, em um documento com perfil, experiências, cargo e
+especialidades de valor para o produto, e nas competências definidas pelo autor,
+com a LLM como consulta, cada membro registrado como um currículo, com empresas
+reais e projetos, em um documento com perfil, experiências, cargo e
 especialidade; (iii) execução das
 atividades do \emph{Lean Inception}, em sequência, com cada membro em uma
 sessão isolada; (iv) comparação, em cada atividade, entre o resultado obtido e
-o esperado, registrado antes da execução, junto das impressões da execução de
+o que o autor esperava, registrado antes da execução, junto das impressões da execução de
 cada membro; e (v) disponibilização dos \emph{prompts} utilizados no Apêndice,
 para que o experimento possa ser reproduzido. O ciclo de execução de cada
 atividade, as premissas e os limites do método são detalhados no Capítulo~3.

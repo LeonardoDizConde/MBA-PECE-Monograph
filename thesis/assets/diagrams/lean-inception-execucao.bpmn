@@ -2,24 +2,17 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
   <bpmn:collaboration id="Collaboration_1">
     <bpmn:participant id="Participant_1" name="Atividade do Lean Inception" processRef="Process_1" />
-    <bpmn:textAnnotation id="TextAnnotation_0cqj01p">
-      <bpmn:text>documento com expectativas</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:association id="Association_0sa6q1y" associationDirection="None" sourceRef="Activity_1i9xf61" targetRef="TextAnnotation_0cqj01p" />
   </bpmn:collaboration>
   <bpmn:process id="Process_1" isExecutable="false">
     <bpmn:laneSet id="LaneSet_1">
       <bpmn:lane id="Lane_Pesquisador" name="Autor">
         <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Prepare</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Facilitate</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GatewayRounds</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Judge</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Compare</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GatewayNext</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_1s8nybr</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Prepare</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_1i9xf61</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Personas" name="Membros ativos (LLM)">
         <bpmn:flowNodeRef>Activity_1x4qhi9</bpmn:flowNodeRef>
@@ -27,28 +20,25 @@
         <bpmn:flowNodeRef>Activity_0t20leh</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Prepare" />
-    <bpmn:sequenceFlow id="Flow_2" sourceRef="Prepare" targetRef="Activity_1i9xf61" />
-    <bpmn:sequenceFlow id="Flow_5" sourceRef="Facilitate" targetRef="GatewayRounds" />
-    <bpmn:sequenceFlow id="Flow_MoreRounds" name="não" sourceRef="GatewayRounds" targetRef="Activity_1x4qhi9" />
-    <bpmn:sequenceFlow id="Flow_Done" name="sim" sourceRef="GatewayRounds" targetRef="Conclude" />
-    <bpmn:sequenceFlow id="Flow_6" sourceRef="Conclude" targetRef="Judge" />
-    <bpmn:sequenceFlow id="Flow_Judge" sourceRef="Judge" targetRef="Compare" />
-    <bpmn:sequenceFlow id="Flow_7" sourceRef="Compare" targetRef="GatewayNext" />
-    <bpmn:sequenceFlow id="Flow_Next" name="sim: o resultado alimenta a próxima atividade" sourceRef="GatewayNext" targetRef="Prepare" />
-    <bpmn:sequenceFlow id="Flow_End" name="não" sourceRef="GatewayNext" targetRef="End" />
-    <bpmn:sequenceFlow id="Flow_147eyu5" sourceRef="Activity_1i9xf61" targetRef="Gateway_1s8nybr" />
     <bpmn:startEvent id="Start" name="Início">
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:sequenceFlow id="Flow_08h8afn" sourceRef="Gateway_1s8nybr" targetRef="Activity_0t20leh" />
-    <bpmn:task id="Activity_1x4qhi9" name="Criticar e elogiar as demais agentes">
+    <bpmn:task id="Prepare" name="Preparar prompt para os agentes">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:incoming>Flow_Next</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_0t20leh" name="Criar versão individual">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_0wucdi5</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics />
+    </bpmn:task>
+    <bpmn:task id="Activity_1x4qhi9" name="Criticar e elogiar as demais versões">
       <bpmn:incoming>Flow_0wucdi5</bpmn:incoming>
       <bpmn:incoming>Flow_MoreRounds</bpmn:incoming>
       <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics />
     </bpmn:task>
-    <bpmn:sequenceFlow id="Flow_0wucdi5" sourceRef="Activity_0t20leh" targetRef="Activity_1x4qhi9" />
-    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_1x4qhi9" targetRef="Facilitate" />
     <bpmn:task id="Facilitate" name="Questionar dados e opiniões">
       <bpmn:incoming>Flow_4</bpmn:incoming>
       <bpmn:outgoing>Flow_5</bpmn:outgoing>
@@ -62,12 +52,8 @@
       <bpmn:incoming>Flow_Done</bpmn:incoming>
       <bpmn:outgoing>Flow_6</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Judge" name="Julgar e aparar a conclusão">
+    <bpmn:task id="Judge" name="Julgar, comparar com o esperado e aparar">
       <bpmn:incoming>Flow_6</bpmn:incoming>
-      <bpmn:outgoing>Flow_Judge</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="Compare" name="Comparar obtido e esperado">
-      <bpmn:incoming>Flow_Judge</bpmn:incoming>
       <bpmn:outgoing>Flow_7</bpmn:outgoing>
     </bpmn:task>
     <bpmn:exclusiveGateway id="GatewayNext" name="Há próxima atividade?">
@@ -78,35 +64,29 @@
     <bpmn:endEvent id="End" name="Concepção concluída">
       <bpmn:incoming>Flow_End</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="Activity_0t20leh" name="Criar versão individual">
-      <bpmn:incoming>Flow_08h8afn</bpmn:incoming>
-      <bpmn:outgoing>Flow_0wucdi5</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:parallelGateway id="Gateway_1s8nybr">
-      <bpmn:incoming>Flow_147eyu5</bpmn:incoming>
-      <bpmn:outgoing>Flow_08h8afn</bpmn:outgoing>
-    </bpmn:parallelGateway>
-    <bpmn:task id="Prepare" name="Preparar prompt para os agentes">
-      <bpmn:incoming>Flow_1</bpmn:incoming>
-      <bpmn:incoming>Flow_Next</bpmn:incoming>
-      <bpmn:outgoing>Flow_2</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="Activity_1i9xf61" name="Preparar documento com expectativas de resultados">
-      <bpmn:incoming>Flow_2</bpmn:incoming>
-      <bpmn:outgoing>Flow_147eyu5</bpmn:outgoing>
-    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Prepare" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Prepare" targetRef="Activity_0t20leh" />
+    <bpmn:sequenceFlow id="Flow_0wucdi5" sourceRef="Activity_0t20leh" targetRef="Activity_1x4qhi9" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_1x4qhi9" targetRef="Facilitate" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Facilitate" targetRef="GatewayRounds" />
+    <bpmn:sequenceFlow id="Flow_MoreRounds" name="não" sourceRef="GatewayRounds" targetRef="Activity_1x4qhi9" />
+    <bpmn:sequenceFlow id="Flow_Done" name="sim" sourceRef="GatewayRounds" targetRef="Conclude" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Conclude" targetRef="Judge" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Judge" targetRef="GatewayNext" />
+    <bpmn:sequenceFlow id="Flow_Next" name="sim: o resultado alimenta a próxima atividade" sourceRef="GatewayNext" targetRef="Prepare" />
+    <bpmn:sequenceFlow id="Flow_End" name="não" sourceRef="GatewayNext" targetRef="End" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_1">
     <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
       <bpmndi:BPMNShape id="Participant_1_di" bpmnElement="Participant_1" isHorizontal="true">
-        <dc:Bounds x="0" y="0" width="600" height="450" />
+        <dc:Bounds x="0" y="0" width="504" height="450" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Pesquisador_di" bpmnElement="Lane_Pesquisador" isHorizontal="true">
-        <dc:Bounds x="30" y="0" width="570" height="300" />
+        <dc:Bounds x="30" y="0" width="474" height="300" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Personas_di" bpmnElement="Lane_Personas" isHorizontal="true">
-        <dc:Bounds x="30" y="300" width="570" height="150" />
+        <dc:Bounds x="30" y="300" width="474" height="150" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
@@ -117,16 +97,9 @@
         <dc:Bounds x="152" y="95" width="76" height="70" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1i9xf61_di" bpmnElement="Activity_1i9xf61">
-        <dc:Bounds x="240" y="85" width="76" height="90" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_1s8nybr_di" bpmnElement="Gateway_1s8nybr">
-        <dc:Bounds x="341" y="105" width="50" height="50" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_di" bpmnElement="End">
-        <dc:Bounds x="535" y="115" width="30" height="30" />
-        <bpmndi:BPMNLabel><dc:Bounds x="517" y="82" width="66" height="27" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="439" y="115" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="421" y="82" width="66" height="27" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Facilitate_di" bpmnElement="Facilitate">
         <dc:Bounds x="152" y="213" width="76" height="70" />
@@ -136,14 +109,11 @@
         <bpmndi:BPMNLabel><dc:Bounds x="248" y="196" width="60" height="27" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Judge_di" bpmnElement="Judge">
-        <dc:Bounds x="328" y="208" width="76" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Compare_di" bpmnElement="Compare">
-        <dc:Bounds x="424" y="213" width="76" height="70" />
+        <dc:Bounds x="328" y="208" width="86" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GatewayNext_di" bpmnElement="GatewayNext" isMarkerVisible="true">
-        <dc:Bounds x="530" y="228" width="40" height="40" />
-        <bpmndi:BPMNLabel><dc:Bounds x="519" y="272" width="62" height="27" /></bpmndi:BPMNLabel>
+        <dc:Bounds x="434" y="228" width="40" height="40" />
+        <bpmndi:BPMNLabel><dc:Bounds x="424" y="272" width="62" height="27" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0t20leh_di" bpmnElement="Activity_0t20leh">
         <dc:Bounds x="64" y="340" width="76" height="70" />
@@ -154,27 +124,15 @@
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Conclude_di" bpmnElement="Conclude">
-        <dc:Bounds x="328" y="340" width="76" height="70" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="TextAnnotation_0cqj01p_di" bpmnElement="TextAnnotation_0cqj01p">
-        <dc:Bounds x="223" y="34" width="110" height="44" />
-        <bpmndi:BPMNLabel />
+        <dc:Bounds x="328" y="340" width="86" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
         <di:waypoint x="117" y="130" />
         <di:waypoint x="152" y="130" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
-        <di:waypoint x="228" y="130" />
-        <di:waypoint x="240" y="130" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_147eyu5_di" bpmnElement="Flow_147eyu5">
-        <di:waypoint x="316" y="130" />
-        <di:waypoint x="341" y="130" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_08h8afn_di" bpmnElement="Flow_08h8afn">
-        <di:waypoint x="366" y="155" />
-        <di:waypoint x="366" y="190" />
+        <di:waypoint x="190" y="165" />
+        <di:waypoint x="190" y="190" />
         <di:waypoint x="102" y="190" />
         <di:waypoint x="102" y="340" />
       </bpmndi:BPMNEdge>
@@ -201,36 +159,28 @@
         <di:waypoint x="314" y="248" />
         <di:waypoint x="314" y="375" />
         <di:waypoint x="328" y="375" />
-        <bpmndi:BPMNLabel><dc:Bounds x="318" y="256" width="22" height="14" /></bpmndi:BPMNLabel>
+        <bpmndi:BPMNLabel><dc:Bounds x="318" y="300" width="22" height="14" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
-        <di:waypoint x="366" y="340" />
-        <di:waypoint x="366" y="288" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_Judge_di" bpmnElement="Flow_Judge">
-        <di:waypoint x="404" y="248" />
-        <di:waypoint x="424" y="248" />
+        <di:waypoint x="371" y="340" />
+        <di:waypoint x="371" y="288" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
-        <di:waypoint x="500" y="248" />
-        <di:waypoint x="530" y="248" />
+        <di:waypoint x="414" y="248" />
+        <di:waypoint x="434" y="248" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_End_di" bpmnElement="Flow_End">
-        <di:waypoint x="550" y="228" />
-        <di:waypoint x="550" y="145" />
-        <bpmndi:BPMNLabel><dc:Bounds x="556" y="170" width="22" height="14" /></bpmndi:BPMNLabel>
+        <di:waypoint x="454" y="228" />
+        <di:waypoint x="454" y="145" />
+        <bpmndi:BPMNLabel><dc:Bounds x="460" y="170" width="22" height="14" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Next_di" bpmnElement="Flow_Next">
-        <di:waypoint x="570" y="248" />
-        <di:waypoint x="585" y="248" />
-        <di:waypoint x="585" y="24" />
+        <di:waypoint x="474" y="248" />
+        <di:waypoint x="489" y="248" />
+        <di:waypoint x="489" y="24" />
         <di:waypoint x="190" y="24" />
         <di:waypoint x="190" y="95" />
         <bpmndi:BPMNLabel><dc:Bounds x="202" y="4" width="296" height="16" /></bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_0sa6q1y_di" bpmnElement="Association_0sa6q1y">
-        <di:waypoint x="278" y="85" />
-        <di:waypoint x="278" y="79" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
