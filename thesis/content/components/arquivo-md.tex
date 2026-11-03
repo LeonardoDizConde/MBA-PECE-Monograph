@@ -36,8 +36,7 @@
     \IfFileExists{#2}{%
         \VerbatimInput[breaklines=true, breakafter={/-}, breaksymbolleft={},
             fontsize=\normalsize, fontfamily=phv,
-            frame=leftline, rulecolor=\color{black!35}, framesep=3mm,
-            bgcolor=black!4]{#2}%
+            frame=leftline, rulecolor=\color{black!35}, framesep=3mm]{#2}%
     }{%
         \PackageWarning{arquivomd}{Arquivo #2 nao encontrado}%
         \fbox{\parbox{0.9\linewidth}{\centering
