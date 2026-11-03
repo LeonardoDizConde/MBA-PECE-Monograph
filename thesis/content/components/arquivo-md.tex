@@ -16,6 +16,12 @@
 
 \providecommand{\repositoriobase}{}
 
+% O bloco literal escreve a crase (`) pela codificação TS1. No TeX Live 2023 (Ubuntu
+% 24.04, usado no CI) essa forma cai numa fonte bitmap (Type3, sem nome, não embutida),
+% que reprova nos testes de fontes e de margem. Aponta-a para o Latin Modern, que é Type1.
+\DeclareFontFamily{TS1}{cmss}{}
+\DeclareFontShape{TS1}{cmss}{m}{n}{<->ssub * lmss/m/n}{}
+
 % Cada linha ganha um \strut: dá profundidade à linha e mantém a última linha da
 % página acima da margem inferior (a linha sem descendente chegava até a margem).
 \renewcommand{\FancyVerbFormatLine}[1]{\strut #1}
