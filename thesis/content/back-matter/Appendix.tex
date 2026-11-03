@@ -1,21 +1,53 @@
-% ============================================================================
-% Apêndice(s) - Seção 3.1.2.3.3 do "Diretrizes USP 5ª ed."
-%
-% Elemento opcional: texto/documento elaborado pelo próprio autor para
-% complementar a argumentação. Identificado por letras maiúsculas
-% consecutivas seguidas de hífen e do título (ex.: "APÊNDICE A - ...").
-% Paginação contínua ao texto principal.
-%
-% Dentro do ambiente apendicesenv (ver thesis/main.tex), cada \chapter vira um novo
-% apêndice rotulado automaticamente pelo abntex2.
-% ============================================================================
-\chapter{[TÍTULO DO APÊNDICE A]}
+\chapter{\emph{Prompts} das atividades do \emph{Lean Inception}}
 
- [Conteúdo do apêndice A.]
+Este apêndice reúne os \emph{prompts} de geração individual de cada atividade,
+na ordem em que as atividades são executadas e na forma como estão nos arquivos
+do projeto. Os campos entre chaves duplas são trocados antes do uso pelo
+caminho da personalidade do agente, dos resultados das atividades anteriores e
+do arquivo de saída. O passo a passo de cada atividade segue o livro de
+\citeonline{caroli2018}, adaptado para um agente que produz a sua versão
+individual. Cada \emph{prompt} traz um exemplo do livro, de outro produto, e as
+referências do site do Caroli. O \emph{kick-off} e o \emph{showcase} não têm
+\emph{prompt}, porque dependem de pessoas.
 
-% Mais um \chapter aqui vira "APÊNDICE B" automaticamente - sem precisar
-% editar thesis/main.tex nem numerar/rotular nada na mão. Apague este segundo se
-% só precisar de um apêndice.
-\chapter{[TÍTULO DO APÊNDICE B]}
+\section{Instruções gerais}
 
- [Conteúdo do apêndice B.]
+\arquivomd{src/lean-inception-steps-template/shared/instrucoes-gerais.md}
+
+\section{Visão de produto}
+
+\arquivomd{src/lean-inception-steps-template/01-visao-de-produto.md}
+
+\section{O produto é, não é, faz e não faz}
+
+\arquivomd{src/lean-inception-steps-template/02-produto-e-nao-e-faz-nao-faz.md}
+
+\section{Descrição de personas}
+
+\arquivomd{src/lean-inception-steps-template/03-descricao-de-personas.md}
+
+\section{Jornadas dos usuários}
+
+\arquivomd{src/lean-inception-steps-template/04-jornadas-dos-usuarios.md}
+
+\section{\emph{Brainstorming} de funcionalidades}
+
+\arquivomd{src/lean-inception-steps-template/%
+    05-brainstorming-de-funcionalidades.md}
+
+\section{Revisão técnica, de negócio e de UX}
+
+\arquivomd{src/lean-inception-steps-template/06-revisao-tecnica-negocio-ux.md}
+
+\section{Funcionalidades nas jornadas}
+
+\arquivomd{src/lean-inception-steps-template/07-funcionalidades-nas-jornadas.md}
+
+\section{Sequenciador de funcionalidades}
+
+\arquivomd{src/lean-inception-steps-template/%
+    08-sequenciador-de-funcionalidades.md}
+
+\section{\emph{Canvas} MVP}
+
+\arquivomd{src/lean-inception-steps-template/09-canvas-mvp.md}

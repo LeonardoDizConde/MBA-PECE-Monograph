@@ -1,43 +1,46 @@
-\chapter{Revisão Bibliográfica}
+\chapter{Revisão Bibliográfica}\label{cap:revisao}
 
 Para fundamentar o experimento proposto nesta monografia, este capítulo
 apresenta o \emph{Lean Inception}, \emph{framework} cuja execução é apoiada por
-uma LLM nos capítulos seguintes. Primeiro, são apresentadas sua origem e
-finalidade e o conceito de Produto Mínimo Viável (MVP). Em seguida, são
-descritas as preparações para o \emph{workshop} e, por fim, as atividades da
-agenda, na ordem em que são executadas.
+uma LLM, e o funcionamento de agentes baseados em LLM, em que o método proposto
+se apoia. Primeiro, são apresentadas a origem e a finalidade do \emph{Lean
+    Inception} e o conceito de Produto Mínimo Viável (MVP). Em seguida, são
+descritas as preparações para o \emph{workshop} e as atividades da agenda, na
+ordem em que são executadas. Por fim, são apresentados os agentes com LLM, a
+divisão do trabalho em subagentes e a interação entre eles.
 
-\section{Lean Inception}
+\section{Lean Inception}\label{sec:lean-inception}
 
-O Lean Inception, é um workshop colaborativo, descrito no livro de Paulo
-\citeonline{caroli2018}, que reúne as pessoas envolvidas com um produto digital
-para alinhar a concepção total ou de novas adições, definindo objetivos, perfil
-de usuários esperados, escopo entregável e planejamento de entregas
-incrementais por meio de um Produto Mínimo Viável (MVP). Esse processo tende a
-durar uma semana e foi influenciado pelo livro \emph{Lean Startup}, de Eric
-\citeonline{ries2011}. Para além, conceitos do \emph{design thinking} e dos
-trabalhos de Jonathan Rasmusson e Jeff Patton sobre \emph{inceptions},
-praticada na ThoughtWorks na época em que o autor trabalhava lá.
+O \emph{Lean Inception} é um \emph{workshop} colaborativo que reúne as pessoas
+envolvidas com um produto digital para alinhar a concepção total ou de novas
+adições, definindo objetivos, perfil de usuários esperados, escopo entregável e
+planejamento de entregas incrementais por meio de um Produto Mínimo Viável
+(MVP)~\cite{caroli2018}. Esse processo tende a durar uma semana e foi
+influenciado pelo livro \emph{Lean Startup}, de Eric \citeonline{ries2011}.
+Além disso, o \emph{Lean Inception} considera conceitos do \emph{design
+    thinking} e dos trabalhos de Jonathan Rasmusson e Jeff Patton sobre
+\emph{inceptions}, praticadas na ThoughtWorks na época em que o autor
+trabalhava lá.
 
-De acordo com \citeonline{caroli2018}, a pratica das \emph{inceptions} dentro
-da ThoughtWorks tinham em média uma duração de duas a quatro semanas. Com a
-introdução do Lean Inception, o autor conseguiu reduzir o tempo de concepção,
-por ter eliminado os processos técnicos ou que não tinham relação direta com o
-produto. Além disso, começou a considerar entregas mais simples, visando o MVP,
-no lugar de entregas mais complexas. Essas duas mudanças foram os motivos de
-tornar o processo enxuto.
+De acordo com \citeonline{caroli2018}, a prática das \emph{inceptions} dentro
+da ThoughtWorks tinha em média uma duração de duas a quatro semanas. Com a
+introdução do \emph{Lean Inception}, o autor conseguiu reduzir o tempo de
+concepção, por ter eliminado os processos técnicos ou que não tinham relação
+direta com o produto. Além disso, começou a considerar entregas mais simples,
+visando o MVP, no lugar de entregas mais complexas. Essas duas mudanças foram
+os motivos de tornar o processo enxuto.
 
 De acordo com Caroli, o workshop é útil em situações em que se quer trabalhar
 de maneira sucinta ou em organização e times menores. Atividades como sessões
 de idealização, pesquisa de mercado, revisão de arquitetura, entrevistas com
 usuários ou análise da concorrência são consideradas importantes para o
-entendimento necessário pra construir o produto para o autor. A abordagem
-permite usar MVP's anteriores já estudados e testados em produtos, o que acaba
+entendimento necessário para construir o produto, segundo o autor. A abordagem
+permite usar MVPs anteriores já estudados e testados em produtos, o que acaba
 gerando um ciclo de construção, coleta de opinião dos usuários e aprendizado.
 
 \subsection{O Produto Mínimo Viável}
 
-O MVP é a versão simplificada e entregável de parte de um produto afim de
+O MVP é a versão simplificada e entregável de parte de um produto a fim de
 validar uma ou mais hipóteses de negócio. Isto, somado à coleta de opinião dos
 clientes e ao aprendizado feito com os dados, permite com que se evite o
 investimento desnecessário de dinheiro, tempo e esforço com algo que talvez não
@@ -47,27 +50,24 @@ incrementalmente a cada MVP que é validado e incorporado nele.
 Ainda, Caroli defende que um MVP precisa encontrar o equilíbrio entre pilares:
 Valor (interesse do negócio), executável (que é possível de se fazer) e usável
 (agrada o usuário), mas que também possua um diferencial que faça com que o
-usuário divulgue gratuitamente. O autor também recomenda que o MVP valide todas
-as etapas do funil de métricas AARRR (aquisição, ativação, retenção, receita e
-recomendação), para evitar insistir em algo que começa bem, mas que não se
-converte.
+usuário divulgue gratuitamente.
 
 \subsection{Preparações para o workshop}
 
-A Lean Inception foi idealizada para que ocorra presencialmente.
-\citeonline{caroli2018} recomenda manter uma mesma sala, chamada de sala de
-guerra, com um constante uso de materiais como bloco de cavalete, cartões,
-\emph{post-its} coloridos e canetas, visando manter sempre as informações
-visíveis a todos. Além desses itens, também é necessária a presença de uma
-pessoa facilitadora experiente e da seleção dos participantes para o
-\emph{workshop}.
+O \emph{Lean Inception} foi idealizado para que ocorra presencialmente.
+\citeonline{caroli2018} recomenda reservar uma sala exclusiva para o
+\emph{workshop}, chamada de sala de guerra, com um constante uso de materiais
+como bloco de cavalete, cartões, \emph{post-its} coloridos e canetas, visando
+manter sempre as informações visíveis a todos. Além desses itens, também é
+necessária a presença de uma pessoa facilitadora experiente e da seleção dos
+participantes para o \emph{workshop}.
 
-Pode-se considerar que existem dois grupos de participantes: os membros ativos
-e os \emph{stakeholders}. Os membros ativos são as pessoas diretamente
-envolvidos na compreensão e na implantação do produto (desenvolvedores, QA's,
-\emph{product owners}, \emph{designers}), enquanto que os \emph{stakeholders}
-são os participantes que, no mínimo, devem participar das atividades de
-\emph{kick-off} e do \emph{showcase}.
+Além do facilitador, apresentado a seguir, pode-se considerar que existem dois
+grupos de participantes: os membros ativos e os \emph{stakeholders}. Os membros
+ativos são as pessoas diretamente envolvidas na compreensão e na implantação do
+produto (desenvolvedores, QA's, \emph{product owners}, \emph{designers}),
+enquanto que os \emph{stakeholders} são os participantes que, no mínimo, devem
+participar das atividades de \emph{kick-off} e do \emph{showcase}.
 
 O facilitador é um participante que atua como mediador, sem assumir um papel de
 líder ou de participante principal, atuando de maneira neutra. Seu papel é de
@@ -75,7 +75,7 @@ garantir o fluxo das conversas e coordenar as atividades, usando como apoio
 ferramentas como agenda \emph{burn-up} e estacionamento de ideias.
 
 A agenda \emph{burn-up} serve para identificar atrasos, para que se ajuste o
-fluxo ou cronograma das atividades. Ela consiste de um quadro onde é disposto
+fluxo ou cronograma das atividades. Ela consiste de um quadro em que é disposto
 os blocos de tempo da semana e as atividades escritas em \emph{post-its}, que
 são movidas conforme o avanço das atividades. Já o estacionamento de ideias
 baseia-se em um espaço onde é registrado tópicos e temas que não são o foco do
@@ -84,8 +84,8 @@ ainda não começadas.
 
 \subsection{A agenda}
 
-O workshop é composto de uma ordem de atividades, onde o resultado de uma serve
-como ponto de início da próxima. A Figura~\ref{fig:agenda-lean-inception}
+O workshop é composto de uma ordem de atividades, em que o resultado de uma
+serve como ponto de início da próxima. A Figura~\ref{fig:agenda-lean-inception}
 apresenta a agenda, com as atividades distribuídas ao longo da semana, e cada
 uma delas é descrita a seguir.
 
@@ -97,11 +97,11 @@ uma delas é descrita a seguir.
 
 \subsubsection{Kick-off}
 
-O \emph{kick-off} é a atividade de abertura do Lean Inception e tem como
+O \emph{kick-off} é a atividade de abertura do \emph{Lean Inception} e tem como
 objetivo apresentar as expectativas de resultados da semana. Além disso, os
 participantes se introduzem por meio de atividades em grupo (quebra-gelos) para
 que haja uma familiarização entre os integrantes. Em seguida, é feita uma breve
-apresentação sobre o Lean Inception e o MVP, e os \emph{stakeholders}
+apresentação sobre o \emph{Lean Inception} e o MVP, e os \emph{stakeholders}
 apresentam o produto ou a ideia a ser concebida~\cite{caroli2018}.
 
 \subsubsection{Visão de produto}
@@ -129,9 +129,10 @@ como o que o produto nunca fará e o que ainda não deve fazer.
 Após isso, partimos para o esclarecimento dos objetivos, em que cada
 participante escreve individualmente três objetivos de negócio, respondendo à
 pergunta ``se você tiver que resumir o produto em três objetivos, quais
-seriam?''.As respostas são compartilhadas em um \emph{canvas} comum, onde são
+seriam?'' % chktex 38
+As respostas são compartilhadas em um \emph{canvas} comum, em que são
 agrupadas por similaridade e reescritas coletivamente, e os itens que não são
-objetivos são descartados, deixando o foco do projeto nítido.% chktex 38
+objetivos são descartados, deixando o foco do projeto nítido.
 
 Por fim, partimos para o entendimento dos \emph{trade-offs}, em que as
 categorias relevantes para o produto são escritas como linhas de um quadro, e
@@ -165,8 +166,8 @@ Para cada persona e objetivo, a equipe descreve o passo a passo até o objetivo
 ser alcançado: escreve a persona e o objetivo em um \emph{post-it} no canto
 superior esquerdo de um \emph{canvas}, define o ponto de partida e descreve
 cada passo seguinte em um \emph{post-it}. O nível de detalhe deve ser
-intermediário, e podem surgir variações da jornada, como a otimista, a
-principal ou a excepcional~\cite{caroli2018}.
+intermediário e podem surgir variações da jornada, como a otimista, a principal
+ou a excepcional~\cite{caroli2018}.
 
 \subsubsection{\emph{Brainstorming} de funcionalidades}
 
@@ -175,8 +176,9 @@ produto. Objetivos (colunas) e personas (linhas), ambos em ordem de prioridade,
 da esquerda para a direita e de cima para baixo, formam uma matriz. Para cada
 combinação, começando pelas de maior prioridade, a equipe levanta as
 funcionalidades necessárias, guiada por perguntas como ``o que deve ter no
-produto para atender às necessidades da persona?''e ``quais funcionalidades
-devemos construir para atingir esse objetivo?''.% chktex 38% chktex 38
+produto para atender às necessidades da persona?'' % chktex 38
+e ``quais funcionalidades devemos construir para atingir esse
+objetivo?''. % chktex 38
 
 Recomenda-se limitar a três ou quatro objetivos e personas, que podem ser
 priorizados distribuindo cinco \emph{post-its} com ``\$'' por grupo, e
@@ -281,127 +283,74 @@ Figura~\ref{fig:canvas-mvp-lean-inception} apresenta o modelo do canvas.
 
 \subsubsection{Showcase}
 
-O \emph{showcase} é a última atividade do Lean Inception e serve para
+O \emph{showcase} é a última atividade do \emph{Lean Inception} e serve para
 apresentar a todos os resultados obtidos durante todo o workshop, com a
 presença dos \emph{stakeholders}~\cite{caroli2018}.
 
-\subsection{Considerações da seção}
-
-O Lean Inception constitui um framework colaborativo que aproveita as
-diferentes visões, papéis e vivências de cada participante para gerar, por meio
-de atividades de \emph{brainstorming}, um conjunto amplo de ideias sobre o
-produto. Essa diversidade de perspectivas contribui diretamente para o
-posicionamento do produto no mercado, ajudando os membros ativos na priorização
-de tarefas, na definição das personas e na identificação de diferenciais frente
-aos concorrentes.
-
-\section{Trabalhos relacionados}
-
-\citeonline{leao2024} propõem um processo baseado em engenharia de \emph{prompt}
-para construir proto-personas durante o Lean Inception. Segundo os autores, essa
-atividade ocupa cerca de quatro das quarenta horas da semana, e o tempo curto
-pode resultar em personas imprecisas. O processo usa o ChatGPT 3.5 e é
-composto por cinco atividades e três artefatos (a visão do produto, a matriz
-``é, não é, faz e não faz'' e as proto-personas), modelado em BPMN e refinado em
-quatro versões durante estudos-piloto.
-
-As três primeiras atividades apresentam ao modelo, em sequência, a ideia da
-conversa, a visão do produto e a matriz ``é, não é, faz e não faz'', usando o
-padrão \emph{Context Manager}, que restringe a análise ao contexto de
-descoberta de produto e reduz respostas fora do tema. Na quarta, fornece-se o
-modelo de proto-persona, com o padrão \emph{Template}, que define o formato da
-saída. Na quinta, pede-se que o modelo atue como \emph{designer} de UI/UX
-experiente e gere as proto-personas, com o padrão \emph{Persona}.
-
-As atividades de contexto podem mudar de ordem entre si, mas a primeira e a
-última devem permanecer nas extremidades. Nos testes, uma etapa de validação
-das personas por \emph{prompt}, com o padrão \emph{Reflexion}, foi descartada
-por não trazer melhorias, e o uso de \emph{Chain of Thought} fez o modelo
-devolver apenas uma persona.
-
-O estudo de caso envolveu um aplicativo móvel de economia solidária e seis
-participantes, com diferentes perfis de experiência. A eficácia foi medida pela
-similaridade de cosseno, complementada por verificação manual, entre as
-proto-personas geradas, as do Lean Inception e as personas validadas do
-projeto. A aceitação foi medida com o questionário do Modelo de Aceitação de
-Tecnologia (TAM). Foram geradas 20 proto-personas, em cinco categorias, e duas
-delas coincidiram com as do Lean Inception.
-
-A similaridade com as personas validadas variou de 42,02\% a 54,76\%, com média
-de 49,66\%, e os autores concluem que as personas geradas ficaram mais próximas
-das validadas do que as do Lean Inception. A execução levou, em média, 11
-minutos, contra as quatro horas da atividade tradicional. Os participantes
-aprovaram o processo, mas apontaram inconsistências nas respostas do modelo e a
-necessidade de revisão humana, vendo-o mais como apoio do que como substituto
-da atividade.
-
-Os autores destacam como limitações o uso de um único caso, o número reduzido
-de participantes e os dados autorrelatados, e sugerem como trabalhos futuros a
-aplicação da abordagem a outras atividades do Lean Inception, como as jornadas
-dos usuários. Este trabalho segue nessa direção, ao conduzir o Lean Inception
-inteiro com o apoio de uma LLM, e não apenas a atividade de proto-personas.
-
-\section{Como funciona um agente com LLM}
+\section{Agente com LLM}\label{sec:agente-llm}
 
 Um agente baseado em LLM é um sistema em que o modelo conduz a execução de uma
 tarefa, decidindo como realizá-la e quais ferramentas usar, ao contrário dos
-fluxos de trabalho em que a sequência de passos é predefinida em
-código~\cite{anthropic2024}.
+fluxos de trabalho em que a sequência de passos é predefinida em código. Vários
+agentes podem ser combinados para executar uma mesma tarefa, e este trabalho se
+apoia em dois referenciais: o sistema multiagente da Anthropic, que organiza a
+divisão do trabalho, e o debate multiagente, que organiza a interação entre os
+agentes.
 
-Vários agentes podem ser combinados para executar uma mesma tarefa. Um dos
-arranjos descritos pela Anthropic é o de orquestrador e subagentes: um agente
-líder analisa a demanda, planeja a abordagem e dispara subagentes, que atuam em
-paralelo, cada um em sua própria janela de contexto, e devolvem ao líder o que
-encontraram para que ele sintetize o resultado~\cite{anthropic2025}. Como cada
-subagente trabalha com um contexto separado, ele explora uma parte da tarefa
-sem ser influenciado pelo trabalho dos demais~\cite{anthropic2025}.
+\subsection{Orquestrador e subagentes}
 
-\subsection{Etapas de execução}
+No sistema multiagente descrito pela Anthropic~(\citeyear{anthropic2025}), um
+agente líder analisa a demanda, planeja a abordagem e registra o plano em uma
+memória externa, pois o contexto do agente pode ser truncado quando atinge
+determinado tamanho. Em seguida, cria subagentes que atuam em paralelo, cada um
+em sua própria janela de contexto e, por isso, sem ser influenciado pelo
+trabalho dos demais. Cada subagente recebe uma descrição de tarefa com o
+objetivo, o formato esperado da saída, a orientação sobre ferramentas e fontes
+e os limites da tarefa, pois, sem descrições detalhadas, os agentes duplicam o
+trabalho e deixam lacunas. Os resultados retornam ao líder, que os sintetiza e
+decide se é necessária mais pesquisa. A avaliação do sistema foi feita com
+cerca de 20 consultas representativas, julgadas por um LLM a partir de
+critérios como precisão, completude e qualidade das fontes, e complementada por
+testes com pessoas, que identificaram falhas que a avaliação automática não
+captou~\cite{anthropic2025}.
 
-O sistema multiagente descrito pela Anthropic~\cite{anthropic2025} segue o
-padrão de orquestrador e trabalhadores e opera em etapas. Na primeira, o agente
-líder recebe a demanda do usuário e a analisa, avaliando a complexidade da
-tarefa, escolhendo as ferramentas e definindo quantos subagentes serão
-necessários e qual será o papel de cada um. Em seguida, o líder registra o
-plano em uma memória externa, pois o contexto do agente pode ser truncado
-quando atinge determinado tamanho e o plano precisa ser preservado.
+\subsection{Interação entre agentes}
 
-Na terceira etapa, o líder cria os subagentes, de três a cinco simultaneamente,
-em vez de um após o outro. Cada subagente recebe uma descrição de tarefa com
-quatro elementos: o objetivo, o formato esperado da saída, a orientação sobre
-as ferramentas e fontes a utilizar e os limites da tarefa. Segundo os autores,
-sem descrições detalhadas os agentes duplicam o trabalho e deixam lacunas. Em
-um dos exemplos relatados, um subagente investigou a crise de chips de 2021
-enquanto outros dois repetiam a mesma pesquisa sobre as cadeias de suprimento
-de 2025.
-
-Na quarta etapa, cada subagente executa a sua parte de forma independente, em
-uma janela de contexto própria. Ele planeja, realiza buscas e, a cada resultado
-obtido, avalia a qualidade das informações, identifica lacunas e refina a
-consulta seguinte. Os subagentes atuam, assim, como filtros: condensam o que
-encontram antes de devolver ao líder.
-
-Na quinta etapa, os resultados retornam ao líder, que os sintetiza e decide se
-é necessária mais pesquisa. Se for, ele cria novos subagentes ou muda a
-estratégia; caso contrário, encerra o ciclo. Por fim, o relatório é entregue a
-um agente de citações, que identifica onde cada fonte deve ser atribuída, e a
-resposta final é devolvida ao usuário.
-
-Os autores também descrevem princípios usados nas instruções dos agentes:
-ajustar o esforço à complexidade da tarefa, com regras explícitas sobre quantos
-agentes e chamadas de ferramenta usar em cada caso; ensinar o líder a delegar
-com descrições detalhadas; começar com consultas amplas e depois restringi-las;
-e definir limites para evitar que os agentes percam o controle da execução. A
-avaliação foi feita com cerca de 20 consultas representativas, julgadas por um
-LLM a partir de critérios como precisão, completude e qualidade das fontes,
-complementada por testes com pessoas, que identificaram falhas que a avaliação
-automática não captou~\cite{anthropic2025}.
+\citeonline{du2023} propõem que várias instâncias de um modelo respondam de
+forma independente a uma mesma pergunta e, em seguida, cada uma leia e critique
+as respostas das demais e atualize a sua. O processo se repete por várias
+rodadas, até os agentes convergirem para uma resposta comum. Nos testes de
+raciocínio e de fatos, medidos pela acurácia das respostas e, nas biografias,
+pela conferência de cada fato gerado com fatos de referência, o debate superou
+o uso de um único modelo e reduziu respostas incorretas e alucinações, pois os
+agentes tendem a discordar de fatos incertos e a omiti-los da resposta. Os
+autores também observaram que atribuir uma persona diferente a cada agente
+melhorou o desempenho em um dos testes, e que a partir de quatro rodadas o
+resultado deixou de melhorar na tarefa de aritmética.
 
 \subsection{Limitações}
 
-A própria Anthropic aponta limitações desse arranjo. Os agentes não são
-determinísticos, de modo que a execução pode variar mesmo com o mesmo
-\emph{prompt}, e os subagentes não se coordenam entre si durante a execução, o
-que torna o arranjo menos adequado a tarefas com muita dependência entre as
-partes. O uso de vários agentes também consome mais recursos do que uma
-conversa com um único agente~\cite{anthropic2025}.
+A própria Anthropic aponta que os agentes não são determinísticos, de modo que
+a execução pode variar mesmo com o mesmo \emph{prompt}, e que os subagentes não
+se coordenam entre si durante a execução, o que torna o arranjo menos adequado
+a tarefas com muita dependência entre as partes. O uso de vários agentes também
+consome mais recursos do que uma conversa com um único
+agente~\cite{anthropic2025}. No debate, o consenso não é necessariamente
+correto: os agentes podem afirmar com confiança uma resposta errada, e debates
+longos fazem o modelo focar nas respostas mais recentes~\cite{du2023}.
+
+\section{Considerações do Capítulo}
+
+O \emph{Lean Inception} constitui um \emph{framework} colaborativo que
+aproveita as diferentes visões, papéis e vivências de cada participante para
+gerar, por meio de atividades de \emph{brainstorming}, um conjunto amplo de
+ideias sobre o produto. Essa diversidade de perspectivas contribui diretamente
+para o posicionamento do produto no mercado, ajudando os membros ativos na
+priorização de tarefas, na definição das personas e na identificação de
+diferenciais frente aos concorrentes.
+
+Já os agentes com LLM podem dividir o trabalho em subagentes com contextos
+isolados, como no sistema da Anthropic, e interagir por meio de críticas em
+rodadas, como no debate multiagente, com limitações como o não determinismo e o
+consenso que não garante acerto. Esses referenciais sustentam o método proposto
+no Capítulo~\ref{cap:metodo}.

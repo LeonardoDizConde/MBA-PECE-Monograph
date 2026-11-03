@@ -24,7 +24,7 @@
       <bpmn:incoming>Flow_1</bpmn:incoming>
       <bpmn:outgoing>Flow_2</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Propose" name="Propor equipe diversa com ramo de atuação e especialidades">
+    <bpmn:task id="Propose" name="Propor equipe diversa com ramo, especialidades e os conhecimentos que faltam à equipe">
       <bpmn:incoming>Flow_2</bpmn:incoming>
       <bpmn:outgoing>Flow_3</bpmn:outgoing>
     </bpmn:task>
@@ -53,14 +53,14 @@
   <bpmndi:BPMNDiagram id="Diagram_Prep">
     <bpmndi:BPMNPlane id="Plane_Prep" bpmnElement="Collaboration_Prep">
       <bpmndi:BPMNShape id="Participant_Prep_di" bpmnElement="Participant_Prep" isHorizontal="true">
-        <dc:Bounds x="0" y="0" width="860" height="300" />
+        <dc:Bounds x="0" y="0" width="910" height="300" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Autor_di" bpmnElement="Lane_Autor" isHorizontal="true">
-        <dc:Bounds x="30" y="0" width="830" height="160" />
+        <dc:Bounds x="30" y="0" width="880" height="160" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_LLM_di" bpmnElement="Lane_LLM" isHorizontal="true">
-        <dc:Bounds x="30" y="160" width="830" height="140" />
+        <dc:Bounds x="30" y="160" width="880" height="140" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
@@ -72,7 +72,7 @@
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Propose_di" bpmnElement="Propose">
-        <dc:Bounds x="255" y="190" width="120" height="80" />
+        <dc:Bounds x="245" y="185" width="140" height="90" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Review_di" bpmnElement="Review">
@@ -98,10 +98,10 @@
       <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
         <di:waypoint x="175" y="130" />
         <di:waypoint x="175" y="230" />
-        <di:waypoint x="255" y="230" />
+        <di:waypoint x="245" y="230" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
-        <di:waypoint x="375" y="230" />
+        <di:waypoint x="385" y="230" />
         <di:waypoint x="450" y="230" />
         <di:waypoint x="450" y="125" />
       </bpmndi:BPMNEdge>
