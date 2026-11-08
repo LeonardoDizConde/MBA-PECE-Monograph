@@ -90,7 +90,10 @@ O método tem três papéis. Os membros ativos são agentes, em número e compos
 definidos na preparação, que reúnem as aptidões e os conhecimentos desejados
 para o produto. Cada um tem o seu contexto, com experiências e aptidões
 diversas, evitando ao máximo repeti-las em outros membros, e eles produzem
-versões independentes e criticam as dos demais. O agente organizador é um
+versões independentes e criticam as dos demais. O número de membros é limitado
+a 12, que é a ordem de grandeza de um único time no \emph{Lean Inception}, que
+reúne ``aproximadamente 12 pessoas''~\cite{caroli2022}, de modo que a equipe de
+agentes não seja maior do que a de um \emph{workshop} real. O agente organizador é um
 agente neutro, à parte, que não é um dos membros e só coleta o que foi
 produzido e junta em um único documento, seguindo a votação ou a regra do
 livro, quando houver, para facilitar a passagem à etapa seguinte sem viés
@@ -99,19 +102,30 @@ opiniões, e revisa o que os agentes produzem, como revisor.
 
 \subsection{Preparação}
 
-Antes da primeira atividade, o autor forma a equipe de membros ativos, como na
-Figura~\ref{fig:processo-preparacao}. Primeiro, descreve o produto a uma LLM e
-informa três produtos de empresas diferentes, iguais ou correlatos, para que a
-equipe parta do domínio e do que já existe no mercado. Em seguida, pede que a
-LLM proponha a composição da equipe, com a quantidade de membros e, para cada
-um, o cargo, o ramo de atuação e as especialidades, de modo que cada membro
-tenha o seu contexto, com experiências e aptidões diversas, e que a equipe
-inclua os conhecimentos que faltam à equipe real, como o de \emph{blockchain},
-no exemplo acima. O autor revisa a proposta e define as principais competências
-de cada membro, usando a LLM como consulta para lembrar de pontos esquecidos.
-Por fim, registra cada membro em um documento, com perfil, cargo e
-especialidade, no formato de um currículo com empresas e projetos reais, e o
-reutiliza em todas as atividades.
+Antes da primeira atividade, o autor forma a equipe de membros ativos em cinco
+passos:
+
+\begin{enumerate}
+    \item O autor descreve o produto a uma LLM e informa três produtos de
+        empresas diferentes, iguais ou correlatos, para que a equipe parta do
+        domínio e do que já existe no mercado.
+    \item O autor pede à LLM que proponha a composição da equipe, com a
+        quantidade de membros (até 12) e, para cada um, o cargo, o ramo
+        de atuação e as especialidades, de modo que cada membro tenha o seu
+        contexto, com experiências e aptidões diversas, e que a equipe inclua
+        os conhecimentos que faltam à equipe real, como o de
+        \emph{blockchain}, no exemplo acima.
+    \item O autor revisa a proposta e define as principais competências de cada
+        membro.
+    \item Opcionalmente, o autor pede à LLM que enriqueça a definição com
+        pontos esquecidos, empresas reais e projetos. Esse passo serve a quem
+        não tem conhecimento para escrever os currículos sozinho, mas o ideal é
+        que a pessoa os defina.
+    \item O autor revisa o resultado, o que é obrigatório, e registra cada
+        membro em um documento, com perfil, cargo e especialidade, no formato
+        de um currículo com empresas e projetos reais, reutilizado em todas as
+        atividades.
+\end{enumerate}
 
 As competências devem ser definidas por quem executa o método, e não pela LLM,
 porque ela pode alucinar. Se a equipe não souber quais competências são
@@ -120,75 +134,129 @@ inclusive para conferir se as empresas e os projetos citados existem. Eles
 servem de âncora, para que cada agente não extrapole a experiência que lhe foi
 atribuída.
 
-\begin{figura}{processo-preparacao}{Preparação do método: formação e
-        detalhamento da equipe de membros ativos}{o autor.}
-    \includegraphics[width=\textwidth]{
-        thesis/assets/images/lean-inception-preparacao.png}
-\end{figura}
+\subsection{Execução de cada atividade}\label{sec:execucao-atividade}
 
-\subsection{Execução de cada atividade}
-
-Cada atividade da agenda segue o ciclo da Figura~\ref{fig:processo-execucao}. O
-autor monta o \emph{prompt} com a descrição da atividade e o resultado da
-atividade anterior, e os membros, em paralelo, produzem cada um a sua versão,
-sem acesso a conversas anteriores nem às versões dos demais.
-
-A avaliação das versões usa uma escala que olha a vivência do agente, que é o
-contexto da sua área e do seu cargo. Um agente segue a vivência quando entrega
-uma visão concisa para esse contexto e explica por que tem essa visão a partir
-de algum problema da sua área. Segue parcialmente quando entrega essa visão com
-desvios que um ajuste corrige, e não segue quando foge do contexto, inventa ou
-não se sustenta, e a sua versão precisa ser gerada de novo. Antes de qualquer
-correção, o autor avalia cada versão e registra o resultado, para saber se a
-LLM acertou já na primeira tentativa. Se necessário, faz um leve ajuste para
-corrigir uma tendência ou um erro, mas o registro não muda depois do ajuste.
-Esse registro e o leve ajuste não aparecem na figura, que mostra só o ciclo
-principal.
-
-Em seguida, cada membro critica e elogia as versões dos demais e defende a sua
-versão ou muda o escopo da proposta, e o autor, como facilitador, questiona
-dados e opiniões. As rodadas se repetem até o autor considerar o resultado
-adequado, com no máximo três em cada revisão individual, por causa do tempo do
-estudo. Depois da crítica, o autor revisa as versões com a mesma escala. Se
-elas seguem a vivência, o ciclo continua. Caso contrário, o autor guarda no
-estacionamento de ideias o que for reaproveitável em outra atividade e decide
-se um ajuste basta: se basta, pede o ajuste, e a versão ajustada volta para a
-crítica; se não, pede uma nova geração, e a versão é criada de novo.
-
-Com as versões aprovadas, o agente organizador, de forma neutra, apenas coleta
-o que foi produzido, criticado e elogiado e junta em um único documento, para
-facilitar a passagem à etapa seguinte. Se o livro prevê um mecanismo de
-decisão, como votação ou regras do sequenciador, o agente organizador o segue,
-para que a junção não tenha viés seletivo. O autor revisa o documento com a
-mesma escala, em relação à vivência dos agentes, ou seja, se o documento não
-perdeu nem inventou nada em relação ao que eles trouxeram, e o ajuste ou a nova
-geração são pedidos ao agente organizador. Quando o documento é aprovado, ele é
-a entrada da atividade seguinte, e todas as falhas ficam registradas.
-
-O ideal seria repetir o ajuste ou a nova geração até seguir a vivência, tanto
-nas versões individuais quanto no resultado da atividade. Por causa do tempo do
-estudo, o autor se limita a três rodadas de crítica e a três ajustes ou novas
-gerações, e os limites valem para cada revisão individual, ou seja, para cada
-versão e para o documento único: um membro ter usado as suas três tentativas
-não reduz as dos demais. Se ao fim dos limites a vivência ainda não for
-seguida, o autor segue para a próxima etapa com o resultado como está, pois a
-ideia é percorrer o \emph{Lean Inception} inteiro. Isso dá visibilidade ao que
-ocorre quando se deixa um erro se propagar, o efeito dominó entre as
-atividades.
-
-Em resumo, a escala da vivência é aplicada em três momentos: nas versões antes
-da crítica, só para registro; nas versões depois da crítica; e no documento
-único. A comparação com as expectativas do autor só ocorre ao final da
-atividade, na crítica descrita na seção de avaliação.
-
-% TODO: detalhar cada etapa do ciclo (entrada, executor, saída).
-% TODO: escrever os prompts de cada atividade no Apêndice.
+Cada atividade da agenda segue o ciclo de nove etapas da
+Figura~\ref{fig:processo-execucao}, numeradas de 01 a 09. As subseções
+seguintes descrevem cada etapa, e a Subseção~\ref{sec:escala-vivencia} define a
+escala usada nas revisões.
 
 \begin{figura}{processo-execucao}{Ciclo de execução de cada atividade do
         \emph{Lean Inception}}{o autor.}
     \includegraphics[width=\textwidth]{
         thesis/assets/images/lean-inception-execucao.png}
 \end{figura}
+
+\subsubsection{Escala de avaliação pela vivência}\label{sec:escala-vivencia}
+
+A vivência do agente é o contexto da sua área e do seu cargo, definido no
+documento de perfil da preparação. A escala tem três níveis. O agente
+\emph{segue} a vivência quando entrega uma visão concisa para esse contexto e
+explica por que a tem a partir de algum problema da sua área. \emph{Segue
+parcialmente} quando entrega essa visão com desvios que um ajuste corrige.
+\emph{Não segue} quando foge do contexto, inventa ou não se sustenta, e a sua
+versão precisa ser gerada de novo. A mesma escala é aplicada nas três etapas de
+revisão (03, 05 e 08). Nas duas primeiras, avalia-se cada versão individual; na
+terceira, o documento único, em relação ao que os agentes trouxeram, ou seja, se
+ele não perdeu nem inventou nada.
+
+\subsubsection{Etapa 01: preparar o \emph{prompt}}
+
+Na primeira etapa, o autor monta o \emph{prompt} da atividade. Ele parte da
+descrição da atividade, tirada do livro, e do resultado da atividade anterior,
+ou apenas da descrição do produto quando se trata da primeira. Com isso, escreve
+o objetivo, o formato esperado e os limites da tarefa, e o \emph{prompt} é
+registrado para a análise. O documento de perfil de cada membro, definido na
+preparação, acompanha o \emph{prompt} para que cada agente se mantenha no seu
+contexto.
+
+\subsubsection{Etapa 02: produzir a versão inicial}
+
+Com o \emph{prompt} pronto, cada agente produz a sua versão da atividade. Os
+agentes trabalham em paralelo, cada um com o seu contexto isolado, sem acesso a
+conversas anteriores nem às versões dos demais, o que preserva a independência
+das visões. O resultado é uma versão da atividade por agente.
+
+\subsubsection{Etapa 03: fazer as revisões necessárias nas versões iniciais}
+
+Nesta etapa, o autor revisa cada versão produzida na etapa anterior. Ele
+verifica se a versão segue a vivência do agente, segundo a escala descrita
+acima, e registra esse resultado antes de qualquer correção, para saber se a LLM
+acertou já na primeira tentativa. Se a versão segue a vivência, nada mais é
+feito e ela passa à crítica. Se não segue, o autor avalia se há algo que possa
+ser reaproveitado em outra atividade e, havendo, guarda no estacionamento de
+ideias. Em seguida, decide se um ajuste basta. Se basta, pede ao agente que
+corrija a versão; se não, pede que ele a gere de novo. A versão corrigida ou
+regerada é avaliada outra vez, com o limite de três tentativas por versão, e o
+registro da avaliação inicial não muda depois da correção. Essa revisão evita
+que um erro grosseiro de um agente chegue à crítica e contamine os demais, que o
+tomariam como ponto de partida.
+
+\subsubsection{Etapa 04: criticar, elogiar e defender}
+
+Com as versões revisadas, cada agente critica e elogia as versões dos demais e
+defende a sua própria versão ou muda o escopo da sua proposta. Ao final, cada
+versão traz registradas as críticas recebidas, os elogios e a defesa do seu
+agente.
+
+\subsubsection{Etapa 05: fazer as revisões necessárias após a crítica}
+
+Depois da crítica, o autor revisa de novo cada versão com a mesma escala, e
+pode questionar dados e opiniões, no papel de facilitador. O procedimento é o
+mesmo da etapa 03: se a versão segue a vivência, ela segue adiante; se não,
+o autor guarda no estacionamento de ideias o que for reaproveitável e decide se
+um ajuste basta, pedindo ao agente que corrija a versão, ou se é preciso pedir
+que a gere de novo, dentro do limite de três tentativas por versão. O registro
+dessa avaliação, comparado ao da etapa 03, mostra o efeito da crítica sobre a
+aderência à vivência.
+
+\subsubsection{Etapa 06: julgar se está adequado}
+
+Com as versões revisadas, o autor julga se o resultado está adequado. Se estiver,
+o ciclo segue para a etapa 07. Se não, volta à etapa 04 para uma nova rodada de
+crítica, com no máximo três rodadas por causa do tempo do estudo.
+
+\subsubsection{Etapa 07: compactar os resultados em um único arquivo}
+
+Com as versões finais, as críticas e os elogios, o autor pede ao agente
+organizador que os compacte em um único arquivo. O agente organizador é neutro,
+não é um dos membros e não acrescenta nem omite ideias. Se o livro prevê um
+mecanismo de decisão, como votação ou regras do sequenciador, ele o segue, para
+que a junção não tenha viés seletivo. O resultado é um documento único da
+atividade.
+
+\subsubsection{Etapa 08: fazer as revisões necessárias no documento único}
+
+O autor revisa o documento único com a mesma escala, em relação à vivência dos
+agentes, ou seja, se o documento não perdeu nem inventou nada do que eles
+trouxeram. O procedimento é o das etapas 03 e 05: se o documento segue a
+vivência, ele é aprovado; se não, o autor guarda no estacionamento de ideias o
+que for reaproveitável e decide se um ajuste basta, pedindo ao agente
+organizador que o corrija, ou se é preciso pedir que o gere de novo, com o
+limite de três tentativas. O documento aprovado fica com as falhas registradas.
+
+\subsubsection{Etapa 09: passar à atividade seguinte}
+
+Por fim, o autor verifica se há mais atividades na agenda. Se houver, o
+documento aprovado é a entrada da próxima atividade, e o ciclo recomeça na etapa
+01. Se não, a concepção está concluída.
+
+\subsubsection{Limites e propagação de falhas}
+
+O ideal seria repetir o ajuste ou a nova geração até seguir a vivência. Por
+causa do tempo do estudo, o autor se limita a três rodadas de crítica e a três
+ajustes ou novas gerações, e os limites valem para cada revisão individual, ou
+seja, para cada versão e para o documento único: um agente ter usado as suas
+três tentativas não reduz as dos demais. Se ao fim dos limites a vivência ainda
+não for seguida, o autor segue para a próxima etapa com o resultado como está,
+pois a ideia é percorrer o \emph{Lean Inception} inteiro. Isso dá visibilidade
+ao que ocorre quando se deixa um erro se propagar, o efeito dominó entre as
+atividades.
+
+A comparação com as expectativas do autor só ocorre ao final da atividade, na
+crítica descrita na seção de avaliação.
+
+% TODO: escrever os prompts de cada atividade no Apêndice.
 
 \section{Avaliação do Método}
 
@@ -247,7 +315,7 @@ vai em cada categoria.
         atividade}{o autor.}
     \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
     \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{p{0.30\textwidth}p{0.58\textwidth}}
+    \begin{tabular}{p{0.40\textwidth}p{0.58\textwidth}}
         \toprule
         Pontos & O que o autor registra \\ \midrule
         Que não atingiram as expectativas
