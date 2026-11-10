@@ -12,7 +12,7 @@ command_format_tex() {
         find thesis-toolkit/latex thesis-toolkit/latex/components thesis-toolkit/templates thesis/content thesis-toolkit/docs/examples -type f -name '*.tex' | sort
     )
     # shellcheck disable=SC2086  # os caminhos do repositório não têm espaços
-    run_tool "$TOOL_TEXLIVE_IMAGE" latexindent -wd -l=thesis-toolkit/tools/config/latexindent.yaml \
+    run_tool "$TOOL_TEXLIVE_IMAGE" latexindent -m -wd -l=thesis-toolkit/tools/config/latexindent.yaml \
         -c "$CACHE_DIRECTORY/latexindent-backups" -s $tex_files
     format_status=$?
     remove_build_cache
@@ -28,7 +28,7 @@ command_lint_tex() {
     standard_output_file=$(mktemp)
     error_output_file=$(mktemp)
     # shellcheck disable=SC2086
-    run_tool "$TOOL_TEXLIVE_IMAGE" chktex -q $CHKTEX_MUTED $files_to_check >"$standard_output_file" 2>"$error_output_file"
+    run_tool "$TOOL_TEXLIVE_IMAGE" chktex -q -l thesis-toolkit/tools/config/chktexrc $CHKTEX_MUTED $files_to_check >"$standard_output_file" 2>"$error_output_file"
     remove_build_cache
     cat "$standard_output_file"
     grep -v -E "Unable to open the TeX file .(#3|.*templatefile.*)." "$error_output_file" >&2

@@ -1,0 +1,61 @@
+\chapter{Trabalhos Relacionados}\label{cap:trabalhos-relacionados}
+
+Este capítulo apresenta o trabalho relacionado identificado, que aplica uma LLM
+a uma atividade do \emph{Lean Inception}, e o compara com a proposta desta
+monografia.
+
+\section{A Prompt Engineering-based Process to Build Proto-personas
+    during Lean Inception}
+
+\citeonline{leao2024} propõem um processo baseado em engenharia de
+\emph{prompt} para construir proto-personas durante o \emph{Lean Inception}.
+Segundo os autores, essa atividade ocupa cerca de quatro das quarenta horas da
+semana, e o tempo curto pode resultar em personas imprecisas. O processo usa o
+ChatGPT 3.5 e é composto por cinco atividades e três artefatos (a visão do
+produto, a matriz ``é, não é, faz e não faz'' e as proto-personas), modelado em
+BPMN e refinado em quatro versões durante estudos-piloto.
+
+As três primeiras atividades apresentam ao modelo, em sequência, a ideia da
+conversa, a visão do produto e a matriz ``é, não é, faz e não faz'', usando o
+padrão \emph{Context Manager}, que restringe a análise ao contexto de
+descoberta de produto e reduz respostas fora do tema. Na quarta, fornece-se o
+modelo de proto-persona, com o padrão \emph{Template}, que define o formato da
+saída. Na quinta, pede-se que o modelo atue como \emph{designer} de UI/UX
+experiente e gere as proto-personas, com o padrão \emph{Persona}.
+
+As atividades de contexto podem mudar de ordem entre si, mas a primeira e a
+última devem permanecer nas extremidades. Nos testes, uma etapa de validação
+das personas por \emph{prompt}, com o padrão \emph{Reflexion}, foi descartada
+por não trazer melhorias, e o uso de \emph{Chain of Thought} fez o modelo
+devolver apenas uma persona.
+
+O estudo de caso envolveu um aplicativo móvel de economia solidária e seis
+participantes, com diferentes perfis de experiência. A eficácia foi medida pela
+similaridade de cosseno, complementada por verificação manual, entre as
+proto-personas geradas, as do \emph{Lean Inception} e as personas validadas do
+projeto. A aceitação foi medida com o questionário do Modelo de Aceitação de
+Tecnologia (TAM). Foram geradas 20 proto-personas, em cinco categorias, e duas
+delas coincidiram com as do \emph{Lean Inception}.
+
+A similaridade com as personas validadas variou de 42,02\% a 54,76\%, com média
+de 49,66\%, e os autores concluem que as personas geradas ficaram mais próximas
+das validadas do que as do \emph{Lean Inception}. A execução levou, em média,
+11 minutos, contra as quatro horas da atividade tradicional. Os participantes
+aprovaram o processo, mas apontaram inconsistências nas respostas do modelo e a
+necessidade de revisão humana, vendo-o mais como apoio do que como substituto
+da atividade.
+
+Os autores destacam como limitações o uso de um único caso, o número reduzido
+de participantes e os dados autorrelatados, e sugerem como trabalhos futuros a
+aplicação da abordagem a outras atividades do \emph{Lean Inception}, como as
+jornadas dos usuários. Este trabalho segue nessa direção, ao conduzir o
+\emph{Lean Inception} inteiro com o apoio de uma LLM, e não apenas a atividade
+de proto-personas.
+
+\section{Considerações do Capítulo}
+
+O trabalho de \citeonline{leao2024} é o único trabalho relacionado identificado
+e restringe o uso da LLM à atividade de proto-personas. Seus resultados, as
+inconsistências apontadas e a necessidade de revisão humana orientam o método
+proposto no Capítulo~\ref{cap:metodo}, que percorre toda a agenda do \emph{Lean
+    Inception}.

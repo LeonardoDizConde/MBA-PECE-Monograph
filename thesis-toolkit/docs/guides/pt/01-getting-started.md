@@ -127,6 +127,7 @@ Para quem já tem um repositório (código, outros documentos, talvez `Makefile`
    ```bash
    sh thesis-toolkit/tools/scripts/setup-root.sh --dry-run     # Windows: setup-root.ps1 -DryRun
    ```
+
 3. **Rode sem `--dry-run`.** Nada do que você já tem é sobrescrito:
 
    | O que já existe na raiz | O que o `setup-root` faz |

@@ -126,7 +126,7 @@ prepare_latex_environment() {
         echo '% Gerado por thesis-toolkit/tools/scripts/ a partir do .env - não edite.'
         for key in $REQUIRED_KEYS $OPTIONAL_KEYS; do
             macro_name=env$(printf '%s' "$key" | awk '{ print substr($0, 1, 1) tolower(substr($0, 2)) }')
-            printf '\\newcommand{\\%s}{%s}\n' "$macro_name" "$(escape_latex "$(get_value "$key")")"
+            printf '\\newcommand{\\%s}{%s}%% chktex 44\n' "$macro_name" "$(escape_latex "$(get_value "$key")")"
         done
     } >"$CACHE_DIRECTORY/env.tex"
 }

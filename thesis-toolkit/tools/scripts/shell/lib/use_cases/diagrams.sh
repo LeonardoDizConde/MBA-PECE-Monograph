@@ -71,6 +71,9 @@ render_diagrams() {
     # shellcheck disable=SC2086  # nomes sem espaços (conferido acima)
     check_unique_diagram_names $all_sources
     mkdir -p "$DIAGRAMS_DIRECTORY"
+    # No Linux com Docker comum, o container do Mermaid roda com outro usuário e não grava numa pasta
+    # criada pelo usuário do computador (EACCES). Sem efeito no Windows e no macOS.
+    chmod a+rwx "$DIAGRAMS_DIRECTORY" 2>/dev/null || true
     is_dry_run || ensure_log_file
     if [ -n "$mermaid_sources" ]; then
         echo "==> Rendering Mermaid diagrams"

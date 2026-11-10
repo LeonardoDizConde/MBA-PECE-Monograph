@@ -26,8 +26,8 @@
 \newcommand{\templatekeywords}{abnt, monografia}
 \newcommand{\templatework}{Monografia}
 \newcommand{\templatepreamble}{\templatework\ apresentada à \envSchool\ da
-    \envUniversity\ como requisito parcial para a obtenção do título referente ao
-    \envProgram.}
+    \envUniversity\ como requisito parcial para a obtenção do título referente
+    ao \envProgram.}
 \newcommand{\templatecover}{\imprimircapa}
 \newcommand{\templatetitlepage}{\imprimirfolhaderosto*}
 \newif\iftplcatalog \tplcatalogtrue
@@ -39,6 +39,10 @@
     \input{\templatefile}%
 }{%
     \PackageError{template}{%
-        Template \templatename\space nao encontrado: esperado thesis-toolkit/templates/\templatename/tex/template.tex%
-    }{Use abnt/generic, pucsp/computer-science ou poli-usp/pece/mba-software-engineering, ou crie thesis-toolkit/templates/<instituicao>/[<sub>/]<curso>/tex/template.tex.}%
+        Template \templatename\space nao encontrado:
+        esperado thesis-toolkit/templates/\templatename/tex/template.tex%
+    }{Use abnt/generic, pucsp/computer-science ou
+        poli-usp/pece/mba-software-engineering, ou crie
+        thesis-toolkit/templates/<instituicao>/%
+        [<sub>/]<curso>/tex/template.tex.}%
 }

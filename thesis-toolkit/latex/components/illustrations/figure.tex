@@ -9,6 +9,8 @@
     \begin{figure}[H]\centering\caption{#2}\label{fig:#1}%
 }{%
     \def\ABNTEXvazio{}%
-    \ifx\ABNTEXfiguranota\ABNTEXvazio\else\legend{\ABNTEXfontereduzida Legenda: \ABNTEXfiguranota}\fi
+    \ifx\ABNTEXfiguranota\ABNTEXvazio\else
+        \legend{\ABNTEXfontereduzida Legenda: \ABNTEXfiguranota}%
+    \fi
     \legend{\ABNTEXfontereduzida Fonte: #3}\end{figure}%
 }

@@ -14,13 +14,20 @@
 \NewDocumentCommand{\figuradiagrama}{ m m m m O{} }{%
     \begin{figura}{#1}{#2}{#3}[#5]%
         \IfFileExists{thesis/.cache/diagrams/#4.pdf}{%
-            \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]%
-                {thesis/.cache/diagrams/#4.pdf}%
+            \includegraphics[width=\linewidth,%
+                height=0.6\textheight,keepaspectratio]%
+            {thesis/.cache/diagrams/#4.pdf}%
         }{%
             \PackageWarning{components}{Diagrama #4 nao encontrado; rode make}%
-            \fbox{\parbox{0.8\linewidth}{\centering Diagrama \texttt{#4} ainda n\~ao gerado: compile com \texttt{make}.}}%
+            \fbox{\parbox{0.8\linewidth}{\centering
+                    Diagrama \texttt{#4} ainda n\~ao gerado:
+                    compile com \texttt{make}.}}%
         }%
     \end{figura}%
 }
-\NewDocumentCommand{\figuramermaid}{ m m m m O{} }{\figuradiagrama{#1}{#2}{#3}{#4}[#5]}
-\NewDocumentCommand{\figurabpmn}{ m m m m O{} }{\figuradiagrama{#1}{#2}{#3}{#4}[#5]}
+\NewDocumentCommand{\figuramermaid}{ m m m m O{} }{%
+    \figuradiagrama{#1}{#2}{#3}{#4}[#5]%
+}
+\NewDocumentCommand{\figurabpmn}{ m m m m O{} }{%
+    \figuradiagrama{#1}{#2}{#3}{#4}[#5]%
+}

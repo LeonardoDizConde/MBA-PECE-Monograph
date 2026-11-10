@@ -36,6 +36,32 @@
 \setlength{\parindent}{1.3cm}
 \setlength{\parskip}{0pt}
 
+% Folga de 2 mm na altura do texto: a última linha de um bloco com quebra automática
+% (apêndice com os prompts) chegava perto demais da margem inferior de 2 cm.
+\setlength{\textheight}{\dimexpr\textheight-2mm\relax}
+
+% Componente do projeto: mostra arquivos (como os prompts em src/) no texto.
+% \repositoriobase: URL base do repositório até "blob/<ramo>", para o link de cada
+% arquivo. Deixe vazia para não mostrar o link.
+\newcommand{\repositoriobase}{%
+    https://github.com/LeonardoDizConde/MBA-PECE-Monograph/blob/main}
+\input{thesis/content/components/arquivo-md}
+
+% Referências sem a nota de rodapé da norma (orientação do orientador): mesmo
+% \bibsection do toolkit, sem o \footnotemark/\footnotetext.
+\makeatletter
+\renewcommand{\bibsection}{%
+    \chapter*{\bibname}%
+    \bibmark
+    \ifnobibintoc\else
+        \phantomsection
+        \addcontentsline{toc}{chapter}{%
+            \texorpdfstring{\MakeTextUppercase{\bibname}}{\bibname}}%
+    \fi
+    \prebibhook
+}
+\makeatother
+
 % Metadados do PDF: depois dos metadados do trabalho e do template.
 \makeatletter
 \hypersetup{
@@ -102,9 +128,9 @@
 
 % --- Listas (Seção 3.1.2.1.10) - opcionais ---
 % Lista de ilustrações: descomente se tiver 5 ou mais figuras.
-%\pdfbookmark[0]{\listfigurename}{lof}
-%\listoffigures*
-%\cleardoublepage
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
 
 % Lista de tabelas: idem.
 %\pdfbookmark[0]{\listtablename}{lot}
@@ -119,9 +145,24 @@
 % Lista de abreviaturas e siglas: edite os itens conforme o texto.
 \pdfbookmark[0]{Lista de abreviaturas e siglas}{siglas}
 \begin{siglas}
-    \item[ABNT] Associação Brasileira de Normas Técnicas
-    \item[NBR] Norma Brasileira
-    \item[SIGLA] [Significado: acrescente as suas, em ordem alfabética]
+    \item[API] Interface de Programação de Aplicações
+        (\emph{Application Programming Interface})
+    \item[BPMN] Modelo e Notação de Processos de Negócio
+        (\emph{Business Process Model and Notation})
+    \item[CEO] Diretor Executivo (\emph{Chief Executive Officer})
+    \item[IA] Inteligência Artificial
+    \item[IEEE] \emph{Institute of Electrical and Electronics Engineers}
+    \item[LLM] Modelo de Linguagem de Larga Escala (\emph{Large Language Model})
+    \item[MBA] \emph{Master of Business Administration}
+    \item[MVP] Produto Mínimo Viável (\emph{Minimum Viable Product})
+    \item[PECE] Programa de Educação Continuada em Engenharia
+    \item[QA] Garantia de Qualidade (\emph{Quality Assurance})
+    \item[TAM] Modelo de Aceitação de Tecnologia
+        (\emph{Technology Acceptance Model})
+    \item[TI] Tecnologia da Informação
+    \item[UI] Interface do Usuário (\emph{User Interface})
+    \item[USP] Universidade de São Paulo
+    \item[UX] Experiência do Usuário (\emph{User Experience})
 \end{siglas}
 \cleardoublepage
 
@@ -150,9 +191,11 @@
 
 \input{thesis/content/chapters/01-introduction/Introduction}
 \input{thesis/content/chapters/02-literature-review/LiteratureReview}
-\input{thesis/content/chapters/03-development/Development}
-\input{thesis/content/chapters/04-results/Results}
-\input{thesis/content/chapters/05-final-considerations/FinalConsiderations}
+\input{thesis/content/chapters/03-related-work/RelatedWork}
+\input{thesis/content/chapters/04-method/Methodology}
+\input{thesis/content/chapters/05-method-application/MethodApplication}
+\input{thesis/content/chapters/06-results/Results}
+\input{thesis/content/chapters/07-final-considerations/FinalConsiderations}
 
 % Exemplos de formatação: thesis-toolkit/docs/examples/ (make thesis:build:examples). Notas: thesis-toolkit/docs/guides/pt/15-architecture-and-extending.md
 

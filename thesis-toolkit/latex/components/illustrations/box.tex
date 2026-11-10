@@ -26,6 +26,8 @@
     \begin{quadrofloat}[H]\centering\caption{#2}\label{qua:#1}%
 }{%
     \def\ABNTEXvazio{}%
-    \ifx\ABNTEXquadronota\ABNTEXvazio\else\legend{\ABNTEXfontereduzida Legenda: \ABNTEXquadronota}\fi
+    \ifx\ABNTEXquadronota\ABNTEXvazio\else
+        \legend{\ABNTEXfontereduzida Legenda: \ABNTEXquadronota}%
+    \fi
     \legend{\ABNTEXfontereduzida Fonte: #3}\end{quadrofloat}%
 }

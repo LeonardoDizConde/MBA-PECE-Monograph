@@ -14,7 +14,7 @@ latexmk_command() {
 }
 
 ghostscript_command() {
-    printf "%s -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=%s -dEmbedAllFonts=true -dSubsetFonts=true -dDetectDuplicateImages=true -sOutputFile='%s' '%s'" \
+    printf "%s -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=%s -dEmbedAllFonts=true -dSubsetFonts=true -dDetectDuplicateImages=true -sOutputFile='%s' -c '<</NeverEmbed []>> setdistillerparams' -f '%s'" \
         "$GHOSTSCRIPT_EXECUTABLE" "$GHOSTSCRIPT_PRESET" "$1" "$2"
 }
 

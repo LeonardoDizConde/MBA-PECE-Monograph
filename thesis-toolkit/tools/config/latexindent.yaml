@@ -5,3 +5,9 @@
 # a tabulação é desenhada com a largura que o leitor de PDF usar e pode ficar
 # inconsistente. Usamos espaços, como na convenção de 4 espaços do repositório.
 defaultIndent: "    "
+
+# Limite de 80 caracteres por linha (o `lint:tex` avisa acima disso). Só vale
+# com a opção -m, que o `make thesis:format:tex` passa ao latexindent.
+modifyLineBreaks:
+  textWrapOptions:
+    columns: 80

@@ -16,6 +16,7 @@ entre Mermaid e BPMN, porque os dois geram ``thesis/.cache/diagrams/<nome>.pdf``
 
 from __future__ import annotations
 
+import contextlib
 import os
 
 from devtools.adapters.bpmn_render import render_files
@@ -102,7 +103,12 @@ def render_diagrams() -> int:
     bpmn_paths = find_sources(BPMN_SOURCE_GLOBS)
     check_unique_names([*mermaid_paths, *bpmn_paths])
     if mermaid_paths or bpmn_paths:
-        (REPOSITORY_ROOT / DIAGRAM_OUTPUT_PREFIX).mkdir(parents=True, exist_ok=True)
+        output_directory = REPOSITORY_ROOT / DIAGRAM_OUTPUT_PREFIX
+        output_directory.mkdir(parents=True, exist_ok=True)
+        # No Linux com Docker comum, o container do Mermaid roda com outro usuário e não grava numa
+        # pasta criada pelo usuário do computador (EACCES). Sem efeito no Windows e no macOS.
+        with contextlib.suppress(OSError):
+            output_directory.chmod(0o777)
     for source_path in mermaid_paths:
         print(f"==> Rendering Mermaid diagram {source_path}")
         exit_code = render_mermaid_diagram(source_path)

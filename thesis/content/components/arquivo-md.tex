@@ -1,0 +1,53 @@
+% Componente do projeto: mostra um arquivo de texto (por exemplo, um .md) em um
+% bloco com o caminho no topo e o conteúdo logo abaixo, sem mudar a configuração
+% do Docker. O build compila a partir da raiz do projeto, então basta dar o
+% caminho relativo a partir dela.
+%
+%   \arquivomd{src/lean-inception-steps-template/01-visao-de-produto.md}
+%   \arquivomd[https://github.com/usuario/repo/blob/main]{src/.../arquivo.md}
+%
+% O argumento opcional é a URL base do repositório (até a pasta "blob/<ramo>"):
+% o link do arquivo no repositório é a base mais o caminho. Sem o argumento, vale
+% \repositoriobase, definida no main.tex. Se estiver vazia, o link não aparece.
+% Requer o pacote fvextra (quebra automática de linhas longas).
+\RequirePackage{fvextra}
+\RequirePackage{xcolor}
+\RequirePackage{needspace}
+
+\providecommand{\repositoriobase}{}
+
+% O bloco literal escreve a crase (`) pela codificação TS1. No TeX Live 2023 (Ubuntu
+% 24.04, usado no CI) essa forma cai numa fonte bitmap (Type3, sem nome, não embutida),
+% que reprova nos testes de fontes e de margem. Aponta-a para o Latin Modern, que é Type1.
+\DeclareFontFamily{TS1}{cmss}{}
+\DeclareFontShape{TS1}{cmss}{m}{n}{<->ssub * lmss/m/n}{}
+
+% Cada linha ganha um \strut: dá profundidade à linha e mantém a última linha da
+% página acima da margem inferior (a linha sem descendente chegava até a margem).
+\renewcommand{\FancyVerbFormatLine}[1]{\strut #1}
+
+% URL sem os colchetes angulares do estilo ABNT e com quebra de linha.
+\newcommand{\urlpuro}[1]{{\urlstyle{tt}\def\UrlLeft{}\def\UrlRight{}\url{#1}}}
+
+\NewDocumentCommand{\arquivomd}{ O{\repositoriobase} m }{%
+    \begingroup
+    \linespread{1.2}\selectfont
+    \Needspace*{8\baselineskip}\par\medskip\noindent
+    \colorbox{black!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+            \raggedright\small\textbf{Arquivo:} \texttt{\detokenize{#2}}%
+            \IfBlankF{#1}{\\[2pt]\footnotesize\textbf{Repositório:}
+                \href{#1/#2}{\urlpuro{#1/#2}}}%
+        }}%
+    \par\nopagebreak\nointerlineskip
+    \IfFileExists{#2}{%
+        \VerbatimInput[breaklines=true, breakafter={/-}, breaksymbolleft={},
+            fontsize=\normalsize, fontfamily=phv,
+            frame=leftline, rulecolor=\color{black!35}, framesep=3mm]{#2}%
+    }{%
+        \PackageWarning{arquivomd}{Arquivo #2 nao encontrado}%
+        \fbox{\parbox{0.9\linewidth}{\centering
+                Arquivo \texttt{\detokenize{#2}} n\~ao encontrado.}}%
+    }%
+    \par\medskip
+    \endgroup
+}

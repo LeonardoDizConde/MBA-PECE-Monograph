@@ -129,6 +129,8 @@ CONTINUOUS_INTEGRATION_VARIABLE_NAME = "CI"
 # Avisos do chktex silenciados (motivo de cada um:
 # thesis-toolkit/docs/guides/pt/15-architecture-and-extending.md).
 CHKTEX_MUTED_WARNING_NUMBERS = (1, 6, 8, 12, 26, 27, 36)
+# Regras extras do chktex: limite de 80 caracteres por linha (aviso 44).
+CHKTEX_CONFIG_PATH = "thesis-toolkit/tools/config/chktexrc"
 # Mensagens do chktex ignoradas: macros que ele não expande (\input{#3} e a do arquivo de template).
 CHKTEX_IGNORED_ERROR_PATTERN = re.compile(
     r"Unable to open the TeX file .(#3|.*templatefile.*).",

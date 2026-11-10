@@ -97,6 +97,7 @@ For people who already have a repository (code, other documents, maybe their own
    ```bash
    sh thesis-toolkit/tools/scripts/setup-root.sh --dry-run     # Windows: setup-root.ps1 -DryRun
    ```
+
 3. **Run it without `--dry-run`.** Nothing you already have is overwritten:
 
    | What already exists at the root | What `setup-root` does |

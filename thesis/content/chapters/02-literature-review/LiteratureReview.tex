@@ -1,201 +1,356 @@
-% ============================================================================
-% 2 REVISÃO BIBLIOGRÁFICA - Modelo de Monografia PECE.
-% Estudos relevantes realizados para o tema escolhido; pode ser dividido em
-% seções e subseções. Termina com "Considerações do Capítulo".
-% Convertido de "Modelo de Monografia PECE.doc".
-% ============================================================================
-\chapter{Revisão Bibliográfica}
+\chapter{Revisão Bibliográfica}\label{cap:revisao}
 
- Este capitulo irá apresentar todo o conceito base que será utilizado nos
- próximos capítulos.
+Para fundamentar o experimento proposto nesta monografia, este capítulo
+apresenta o \emph{Lean Inception}, \emph{framework} cuja execução é apoiada por
+uma LLM, e o funcionamento de agentes baseados em LLM, em que o método proposto
+se apoia. Primeiro, são apresentadas a origem e a finalidade do \emph{Lean
+    Inception} e o conceito de Produto Mínimo Viável (MVP). Em seguida, são
+descritas as preparações para o \emph{workshop} e as atividades da agenda, na
+ordem em que são executadas. Por fim, são apresentados os agentes com LLM, a
+divisão do trabalho em subagentes e a interação entre eles.
 
-\section{Lean Inception}
+\section{Lean Inception}\label{sec:lean-inception}
 
- O Lean Inception, é um workshop colaborativo, descrito no livro de Paulo
- \citeonline{caroli2018}, que reúne as pessoas envolvidas com um produto digital
- para alinhar a concepção total ou de novas adições, definindo objetivos, perfil
- de usuários esperados, escopo entregável e planejamento de entregas
- incrementais por meio de um Produto Mínimo Viável (MVP). Esse processo tende a
- durar uma semana e foi influenciado pelo livro \emph{Lean Startup}, de Eric
- \citeonline{ries2011}. Para além, conceitos do \emph{design thinking} e dos
- trabalhos de Jonathan Rasmusson e Jeff Patton sobre \emph{inceptions},
- praticada na ThoughtWorks na época em que o autor trabalhava lá.
+O \emph{Lean Inception} é um \emph{workshop} colaborativo que reúne as pessoas
+envolvidas com um produto digital para alinhar a concepção total ou de novas
+adições, definindo objetivos, perfil de usuários esperados, escopo entregável e
+planejamento de entregas incrementais por meio de um Produto Mínimo Viável
+(MVP)~\cite{caroli2018}. Esse processo tende a durar uma semana e foi
+influenciado pelo livro \emph{Lean Startup}, de Eric \citeonline{ries2011}.
+Além disso, o \emph{Lean Inception} considera conceitos do \emph{design
+    thinking} e dos trabalhos de Jonathan Rasmusson e Jeff Patton sobre
+\emph{inceptions}, praticadas na ThoughtWorks na época em que o autor
+trabalhava lá.
 
-\subsection{Origem e finalidade}
+De acordo com \citeonline{caroli2018}, a prática das \emph{inceptions} dentro
+da ThoughtWorks tinha em média uma duração de duas a quatro semanas. Com a
+introdução do \emph{Lean Inception}, o autor conseguiu reduzir o tempo de
+concepção, por ter eliminado os processos técnicos ou que não tinham relação
+direta com o produto. Além disso, começou a considerar entregas mais simples,
+visando o MVP, no lugar de entregas mais complexas. Essas duas mudanças foram
+os motivos de tornar o processo enxuto.
 
- De acordo com \citeonline{caroli2018}, a pratica das \emph{inceptions} dentro
- da ThoughtWorks tinham em média uma duração de duas a quatro semanas. Com a
- introdução do Lean Inception, o autor conseguiu reduzir o tempo de concepção,
- por ter eliminado os processos técnicos ou que não tinham relação direta com o
- produto. Além disso, começou a considerar entregas mais simples, visando o MVP,
- no lugar de entregas mais complexas. Essas duas mudanças foram os motivos de
- tornar o processo enxuto.
-
- De acordo com Caroli, o workshop é útil em situações em que se quer trabalhar
- de maneira sucinta ou em organização e times menores. Atividades como sessões
- de idealização, pesquisa de mercado, revisão de arquitetura, entrevistas com
- usuários ou análise da concorrência são consideradas importantes para o
- entendimento necessário pra construir o produto para o autor. A abordagem
- permite usar MVP's anteriores já estudados e testados em produtos, o que acaba
- gerando um ciclo de construção, coleta de opinião dos usuários e aprendizado.
+De acordo com Caroli, o workshop é útil em situações em que se quer trabalhar
+de maneira sucinta ou em organização e times menores. Atividades como sessões
+de idealização, pesquisa de mercado, revisão de arquitetura, entrevistas com
+usuários ou análise da concorrência são consideradas importantes para o
+entendimento necessário para construir o produto, segundo o autor. A abordagem
+permite usar MVPs anteriores já estudados e testados em produtos, o que acaba
+gerando um ciclo de construção, coleta de opinião dos usuários e aprendizado.
 
 \subsection{O Produto Mínimo Viável}
 
- O MVP é a versão simplificada e entregável de parte de um produto afim de
- validar uma ou mais hipóteses de negócio. Isto, somado à coleta de opinião dos
- clientes e ao aprendizado feito com os dados, permite com que se evite o
- investimento desnecessário de dinheiro, tempo e esforço com algo que talvez não
- atenda as necessidades do cliente. O produto evolui ciclicamente e
- incrementalmente a cada MVP que é validado e incorporado nele.
+O MVP é a versão simplificada e entregável de parte de um produto a fim de
+validar uma ou mais hipóteses de negócio. Isto, somado à coleta de opinião dos
+clientes e ao aprendizado feito com os dados, permite com que se evite o
+investimento desnecessário de dinheiro, tempo e esforço com algo que talvez não
+atenda as necessidades do cliente. O produto evolui ciclicamente e
+incrementalmente a cada MVP que é validado e incorporado nele.
 
- Ainda, Caroli defende que um MVP precisa encontrar o equilíbrio entre pilares:
- Valor (interesse do negócio), executável (que é possível de se fazer) e usável
- (agrada o usuário), mas que também possua um diferencial que faça com que o
- usuário divulgue gratuitamente. O autor também recomenda que o MVP valide todas
- as etapas do funil de métricas AARRR (aquisição, ativação, retenção, receita e
- recomendação), para evitar insistir em algo que começa bem, mas que não se
- converte.
+Ainda, Caroli defende que um MVP precisa encontrar o equilíbrio entre pilares:
+Valor (interesse do negócio), executável (que é possível de se fazer) e usável
+(agrada o usuário), mas que também possua um diferencial que faça com que o
+usuário divulgue gratuitamente.
 
 \subsection{Preparações para o workshop}
 
- A Lean Inception foi idealizada para que ocorra presencialmente.
- \citeonline{caroli2018} recomenda manter uma mesma sala, chamada de sala de
- guerra, com um constante uso de materiais como bloco de cavalete, cartões,
- \emph{post-its} coloridos e canetas, visando manter sempre as informações
- visíveis a todos. Além desses itens, também é necessária a presença de uma
- pessoa facilitadora experiente e da seleção dos participantes para a dinâmica.
+O \emph{Lean Inception} foi idealizado para que ocorra presencialmente.
+\citeonline{caroli2018} recomenda reservar uma sala exclusiva para o
+\emph{workshop}, chamada de sala de guerra, com um constante uso de materiais
+como bloco de cavalete, cartões, \emph{post-its} coloridos e canetas, visando
+manter sempre as informações visíveis a todos. Além desses itens, também é
+necessária a presença de uma pessoa facilitadora experiente e da seleção dos
+participantes para o \emph{workshop}.
 
- Pode-se considerar que existem dois grupos de participantes: os membros ativos
- e os \emph{stakeholders}. Os membros ativos são as pessoas diretamente
- envolvidos na compreensão e na implantação do produto (desenvolvedores, QA's,
- \emph{product owners}, \emph{designers}), enquanto que os \emph{stakeholders}
- são os participantes que, no mínimo, devem participar das atividades de
- \emph{kick-off} e do \emph{showcase}.
+Além do facilitador, apresentado a seguir, pode-se considerar que existem dois
+grupos de participantes: os membros ativos e os \emph{stakeholders}. Os membros
+ativos são as pessoas diretamente envolvidas na compreensão e na implantação do
+produto (desenvolvedores, QA's, \emph{product owners}, \emph{designers}),
+enquanto que os \emph{stakeholders} são os participantes que, no mínimo, devem
+participar das atividades de \emph{kick-off} e do \emph{showcase}.
 
- O facilitador é um participante que atua como mediador, sem assumir um papel de
- líder ou de participante principal, atuando de maneira neutra. Seu papel é de
- garantir o fluxo das conversas e coordenar as atividades, usando como apoio
- ferramentas como agenda \emph{burn-up} e estacionamento de ideias.
+O facilitador é um participante que atua como mediador, sem assumir um papel de
+líder ou de participante principal, atuando de maneira neutra. Seu papel é de
+garantir o fluxo das conversas e coordenar as atividades, usando como apoio
+ferramentas como agenda \emph{burn-up} e estacionamento de ideias.
 
- A agenda \emph{burn-up} serve para identificar atrasos, para que se ajuste o
- fluxo ou cronograma das atividades. Ela consiste de um quadro onde é disposto
- os blocos de tempo da semana e as atividades escritas em \emph{post-its}, que
- são movidas conforme o avanço das atividades. Já o estacionamento de ideias
- consiste em um espaço onde se é registrado tópicos e temas que não são o foco
- do momento, mas que devem ser revisitados no final da atividade atual ou de
- outras ainda não começadas.
+A agenda \emph{burn-up} serve para identificar atrasos, para que se ajuste o
+fluxo ou cronograma das atividades. Ela consiste de um quadro em que é disposto
+os blocos de tempo da semana e as atividades escritas em \emph{post-its}, que
+são movidas conforme o avanço das atividades. Já o estacionamento de ideias
+baseia-se em um espaço onde é registrado tópicos e temas que não são o foco do
+momento, mas que devem ser revisitados no final da atividade atual ou de outras
+ainda não começadas.
 
 \subsection{A agenda}
 
- O workshop é composto de uma ordem de atividades, onde o resultado de uma serve
- como ponto de início da próxima.
+O workshop é composto de uma ordem de atividades, em que o resultado de uma
+serve como ponto de início da próxima. A Figura~\ref{fig:agenda-lean-inception}
+apresenta a agenda, com as atividades distribuídas ao longo da semana, e cada
+uma delas é descrita a seguir.
 
-\begin{figura}{agenda-lean-inception}{Agenda de um Lean Inception}{\url{https://caroli.org/livro/lean-inception-como-alinhar-pessoas-e-construir-o-produto-certo/}.}
-    \includegraphics[width=0.9\textwidth]{thesis/assets/images/lean-inception-agenda.png}
+\begin{figura}{agenda-lean-inception}{Agenda de um Lean Inception}{%
+        \url{https://caroli.org/livro/lean-inception-como-alinhar-pessoas-e-construir-o-produto-certo/}.}  % chktex 44
+    \includegraphics[width=0.9\textwidth]{
+        thesis/assets/images/lean-inception-agenda.png}
 \end{figura}
 
 \subsubsection{Kick-off}
 
- O \emph{kick-off} é a atividade de abertura do Lean Inception e tem como
- objetivo apresentar as expectativas de resultados da semana. Além disso, os
- participantes se introduzem por meio de dinâmicas em grupo para que haja uma
- familiarização entre os integrantes.
+O \emph{kick-off} é a atividade de abertura do \emph{Lean Inception} e tem como
+objetivo apresentar as expectativas de resultados da semana. Além disso, os
+participantes se introduzem por meio de atividades em grupo (quebra-gelos) para
+que haja uma familiarização entre os integrantes. Em seguida, é feita uma breve
+apresentação sobre o \emph{Lean Inception} e o MVP, e os \emph{stakeholders}
+apresentam o produto ou a ideia a ser concebida~\cite{caroli2018}.
 
 \subsubsection{Visão de produto}
 
- A visão do produto estabelece uma referência central para as demais
- atividades. A equipe preenche, em grupos, as lacunas de um modelo de frase
- (para quem, qual problema, nome, categoria, benefício-chave, alternativa
- concorrente e diferencial) e depois une as partes em uma única frase coerente.
+A visão do produto estabelece uma referência central para as demais atividades.
+O modelo de frase é escrito em um quadro visível a todos, e a equipe é dividida
+em grupos menores. A equipe preenche, em grupos, as lacunas de um modelo de
+frase (para quem, qual problema, nome, categoria, benefício-chave, alternativa
+concorrente e diferencial), cada grupo preenchendo uma lacuna separadamente, e
+depois une as partes em uma única frase coerente. Como o resultado costuma ser
+uma frase desconexa, a equipe a reescreve em conjunto até torná-la
+homogênea~\cite{caroli2018}.
 
 \subsubsection{O produto é, não é, faz e não faz}
 
- Um quadro é dividido em quatro quadrantes, nos quais os participantes colam
- \emph{post-its} com características do produto. Substantivos e adjetivos vão em
- ``é'' e verbos em ``faz''. A atividade alinha o entendimento e esclarece
- decisões estratégicas, como o que o produto nunca fará e o que ainda não deve
- fazer.
+Essa atividade é dividida em três subatividades: o quadro de é, não é, faz e
+não faz, o esclarecimento dos objetivos e o entendimento dos
+\emph{trade-offs}~\cite{caroli2018}. Na primeira, um quadro é dividido em
+quatro quadrantes, com o nome do produto em destaque acima deles, nos quais os
+participantes colam \emph{post-its} com características do produto. As notas
+afins são lidas e agrupadas. Substantivos e adjetivos vão em ``é'' e verbos em
+``faz''. A atividade alinha o entendimento e esclarece decisões estratégicas,
+como o que o produto nunca fará e o que ainda não deve fazer.
 
-\subsubsection{Esclarecendo de objetivos e \emph{trade-off}}
+Após isso, partimos para o esclarecimento dos objetivos, em que cada
+participante escreve individualmente três objetivos de negócio, respondendo à
+pergunta ``se você tiver que resumir o produto em três objetivos, quais
+seriam?'' % chktex 38
+As respostas são compartilhadas em um \emph{canvas} comum, em que são
+agrupadas por similaridade e reescritas coletivamente, e os itens que não são
+objetivos são descartados, deixando o foco do projeto nítido.
 
- Cada participante escreve três objetivos de negócio, que são agrupados e
- reescritos coletivamente, e os itens que não são objetivos são descartados,
- deixando o foco do projeto nítido. Em seguida, a equipe vota na importância
- relativa de critérios como segurança, usabilidade e escalabilidade, e o
- resultado é equalizado em uma ordem única, com o propósito de evitar
- desentendimentos e acelerar decisões futuras.
+Por fim, partimos para o entendimento dos \emph{trade-offs}, em que as
+categorias relevantes para o produto são escritas como linhas de um quadro, e
+as colunas representam níveis de importância (1 é o menos importante). A equipe
+vota na importância relativa de critérios como segurança, usabilidade e
+escalabilidade: cada participante marca suas iniciais em um \emph{post-it} por
+linha, e cada coluna só pode receber um deles. O resultado é equalizado em uma
+ordem única, marcada com um \emph{post-it} de outra cor, com o propósito de
+evitar desentendimentos e acelerar decisões futuras.
 
 \subsubsection{Descrição de personas}
 
- Em pequenos grupos, os participantes criam personas e podem aprofundá-las com o
- mapa de empatia. As personas fornecem o ponto de vista do usuário e devem ser
- revisadas sempre que surgirem novos aprendizados.
+Em pequenos grupos, de duas ou três pessoas, os participantes criam personas a
+partir de um modelo, apresentam-nas ao time, trocam de grupo e repetem o
+processo. As personas podem ser aprofundadas com o mapa de empatia, que coloca
+a persona ao centro e descreve o que ela vê, ouve, pensa e fala, podendo
+incluir dores e ganhos~\cite{caroli2018}. As personas fornecem o ponto de vista
+do usuário e devem ser revisadas sempre que surgirem novos aprendizados. A
+Figura~\ref{fig:personas-lean-inception} mostra um exemplo de personas criadas
+nessa atividade.
 
-\subsubsection{\emph{Brainstorming} de funcionalidades}
-
- Objetivos (colunas) e personas (linhas), ambos em ordem de prioridade, formam
- uma matriz. Para cada combinação, a equipe levanta as funcionalidades
- necessárias. Recomenda-se limitar a três ou quatro objetivos e personas, e
- funcionalidades que não atendam a nenhuma persona devem ser descartadas ou
- repensadas.
-
-\subsubsection{Revisão técnica, de negócio e de UX}
-
- Cada funcionalidade é posicionada no gráfico do semáforo, que cruza a confiança
- em como fazer (técnica) e em o que fazer (negócio e UX), recebendo as cores
- verde, amarela ou vermelha. Em seguida, recebe marcações de esforço (E), valor
- de negócio (\$) e valor de UX (corações), em escala de um a três.
- Funcionalidades de alto risco devem ser divididas, esclarecidas ou descartadas.
+\begin{figura}{personas-lean-inception}{Exemplo de personas criadas na atividade}{%
+        \url{https://caroli.org/atividade-identificando-personas/}.}  % chktex 44
+    \includegraphics[width=0.8\textwidth]{
+        thesis/assets/images/lean-inception-personas.jpg}
+\end{figura}
 
 \subsubsection{Jornadas dos usuários}
 
- Para cada persona e objetivo, a equipe descreve o passo a passo até o objetivo
- ser alcançado. Depois, as funcionalidades são associadas aos passos das
- jornadas, o que revela funcionalidades ausentes e funcionalidades sem relação
- com as jornadas principais.
+Para cada persona e objetivo, a equipe descreve o passo a passo até o objetivo
+ser alcançado: escreve a persona e o objetivo em um \emph{post-it} no canto
+superior esquerdo de um \emph{canvas}, define o ponto de partida e descreve
+cada passo seguinte em um \emph{post-it}. O nível de detalhe deve ser
+intermediário e podem surgir variações da jornada, como a otimista, a principal
+ou a excepcional~\cite{caroli2018}.
+
+\subsubsection{\emph{Brainstorming} de funcionalidades}
+
+Uma funcionalidade é a descrição de uma ação ou interação do usuário com o
+produto. Objetivos (colunas) e personas (linhas), ambos em ordem de prioridade,
+da esquerda para a direita e de cima para baixo, formam uma matriz. Para cada
+combinação, começando pelas de maior prioridade, a equipe levanta as
+funcionalidades necessárias, guiada por perguntas como ``o que deve ter no
+produto para atender às necessidades da persona?'' % chktex 38
+e ``quais funcionalidades devemos construir para atingir esse
+objetivo?''. % chktex 38
+
+Recomenda-se limitar a três ou quatro objetivos e personas, que podem ser
+priorizados distribuindo cinco \emph{post-its} com ``\$'' por grupo, e
+funcionalidades que não atendam a nenhuma persona devem ser descartadas ou
+repensadas~\cite{caroli2018}.
+
+\subsubsection{Revisão técnica, de negócio e de UX}
+
+Cada funcionalidade é lida em voz alta por um membro da equipe e posicionada no
+gráfico do semáforo, que cruza a confiança em como fazer (técnica, eixo X) e em
+o que fazer (negócio e UX, eixo Y), recebendo as cores verde, amarela ou
+vermelha. Em seguida, recebe marcações de esforço (E), valor de negócio (\$) e
+valor de UX (corações), em escala de um a três.
+
+Quando há divergência, a equipe discute até chegar a um consenso, e as
+anotações são coladas atrás do cartão. Funcionalidades de alto risco, em
+vermelho com um ``X'', devem ser divididas, esclarecidas ou
+descartadas~\cite{caroli2018}. A Figura~\ref{fig:revisao-lean-inception}
+exemplifica funcionalidades com as cores e as marcações de esforço e valor.
+
+\begin{figura}{revisao-lean-inception}{%
+        Funcionalidades com cores e marcações de esforço e valor}{%
+        \url{https://caroli.org/sequenciador-de-features/}.}  % chktex 44
+    \includegraphics[width=0.7\textwidth]{
+        thesis/assets/images/lean-inception-revisao.jpg}
+\end{figura}
+
+\subsubsection{Funcionalidades nas jornadas}
+
+A equipe é dividida em dois grupos: um lê a jornada passo a passo, e o outro
+procura os cartões de funcionalidades que atendam ou melhorem cada passo.
+Quando há correspondência, a jornada e a funcionalidade recebem identificadores
+(por exemplo, J1 e F1), anotados um no cartão do outro.
+
+Depois, as funcionalidades são associadas aos passos das jornadas, o que revela
+funcionalidades ausentes e funcionalidades sem relação com as jornadas
+principais. As ausentes ganham novos cartões, e as sem relação são
+documentadas, mas não seguem adiante~\cite{caroli2018}.
 
 \subsubsection{Sequenciador de funcionalidades}
 
- As funcionalidades são distribuídas em ondas numeradas, a partir da jornada
- mais prioritária, respeitando seis regras \cite{caroli2018}: cada onda deve ter
- no máximo três cartões e, no máximo, um cartão vermelho; não pode haver três
- cartões apenas amarelos ou vermelhos; a soma do esforço não pode passar de
- cinco ``E''; a soma de valor deve ser de, no mínimo, quatro ``\$'' e quatro
- corações; e as dependências devem estar em ondas anteriores. Ao final,
- identificam-se o MVP e seus incrementos.
+Essa atividade é dividida em duas subatividades: a construção do sequenciador e
+o cálculo de esforço, tempo e custo. Na primeira, o sequenciador é um quadro de
+ondas numeradas de tamanho semelhante, onde cada linha comporta até três
+cartões. As funcionalidades são distribuídas em ondas numeradas, a partir da
+jornada mais prioritária, mais precisamente da primeira funcionalidade dela,
+respeitando seis regras~\cite{caroli2018}: cada onda deve ter no máximo três
+cartões e, no máximo, um cartão vermelho; não pode haver três cartões apenas
+amarelos ou vermelhos; a soma do esforço não pode passar de cinco ``E''; a soma
+de valor deve ser de, no mínimo, quatro ``\$'' e quatro corações; e as
+dependências devem estar em ondas anteriores.
 
-\subsubsection{Cálculo de esforço, tempo e custo}
+Em caso de dúvida entre duas funcionalidades, pergunta-se qual delas é mais
+prioritária para o MVP. Ao final, identificam-se o MVP e seus incrementos,
+nomeando como MVP a combinação mínima de funcionalidades capaz de validar uma
+hipótese do negócio. A Figura~\ref{fig:sequenciador-lean-inception} ilustra o
+sequenciador com as funcionalidades distribuídas em ondas.
 
- Como as ondas têm tamanho semelhante, escolhem-se duas ou três como amostra,
- detalham-se suas funcionalidades em tarefas, dimensiona-se o tamanho relativo
- delas (P, M e G) e estima-se o tempo de cada tamanho. A média resultante é
- projetada para o sequenciador inteiro, respondendo à pergunta ``quando estará
- pronto?''.
+\begin{figura}{sequenciador-lean-inception}{%
+        Sequenciador de funcionalidades em ondas}{%
+        \url{https://caroli.org/sequenciador-de-features/}.}  % chktex 44
+    \includegraphics[width=0.5\textwidth]{
+        thesis/assets/images/lean-inception-sequenciador.jpg}
+\end{figura}
+
+Após isso, partimos para o cálculo de esforço, tempo e custo. Como as ondas têm
+tamanho semelhante, escolhem-se duas ou três como amostra. Essa subatividade é,
+por sua vez, dividida em quatro: o detalhamento da amostra em tarefas, o
+dimensionamento das tarefas, a estimativa de custo e tempo e o cálculo da
+média~\cite{caroli2018}.
+
+Na primeira, detalham-se as funcionalidades das ondas de amostra em tarefas,
+descrevendo cada uma em pedaços menores e marcando-os com o identificador da
+funcionalidade (F1, F2). Em seguida, dimensiona-se o tamanho relativo das
+tarefas (P, M e G), comparando-as em esforço, duas a duas, e posicionando-as em
+um \emph{canvas}.
+
+Na sequência, estima-se o tempo de cada tamanho, perguntando quanto tempo uma
+dupla de desenvolvedores leva para completar uma tarefa e fazendo a média entre
+tarefas do mesmo tamanho. Por fim, o tempo das tarefas é somado por
+funcionalidade e por onda, e a média resultante é projetada para o sequenciador
+inteiro, respondendo à pergunta ``quando estará pronto?''. % chktex 38
 
 \subsubsection{Canvas MVP}
 
- Atividade final do workshop, em que a equipe preenche sete blocos: proposta do
- MVP, personas segmentadas, jornadas, funcionalidades, resultado esperado,
- métricas para validar as hipóteses e custo e cronograma. O canvas reúne o ciclo
- construir--medir--aprender, do \emph{Lean Startup}, e o ciclo
- usuário--jornada--ação, do \emph{design thinking}, e o autor sugere
- elaborá-lo apenas para os primeiros MVPs \cite{caroli2018}.
+Atividade final do workshop, em que a equipe escolhe um MVP do sequenciador e
+preenche, em grupo, sete blocos: proposta do MVP, personas segmentadas,
+jornadas, funcionalidades, resultado esperado, métricas para validar as
+hipóteses e custo e cronograma, nessa ordem. O preenchimento leva em torno de
+uma hora quando as atividades anteriores foram realizadas~\cite{caroli2018}.
+
+O canvas reúne o ciclo construir--medir--aprender, do \emph{Lean Startup}, e o
+ciclo usuário--jornada--ação, do \emph{design thinking}, e o autor sugere
+elaborá-lo apenas para os primeiros MVPs~\cite{caroli2018}. A
+Figura~\ref{fig:canvas-mvp-lean-inception} apresenta o modelo do canvas.
+
+\begin{figura}{canvas-mvp-lean-inception}{Modelo do Canvas MVP}{%
+        \url{https://caroli.org/updated-canvas-mvp/}.}  % chktex 44
+    \includegraphics[width=0.8\textwidth]{
+        thesis/assets/images/lean-inception-canvas-mvp.jpg}
+\end{figura}
 
 \subsubsection{Showcase}
 
- O \emph{showcase} é a última atividade do Lean Inception e serve para
- apresentar a todos os resultados obtidos durante toda a dinâmica.
+O \emph{showcase} é a última atividade do \emph{Lean Inception} e serve para
+apresentar a todos os resultados obtidos durante todo o workshop, com a
+presença dos \emph{stakeholders}~\cite{caroli2018}.
 
-\subsection{Considerações da seção}
+\section{Agente com LLM}\label{sec:agente-llm}
 
- O Lean Inception constitui um framework colaborativo que aproveita as
- diferentes visões, papéis e vivências de cada participante para gerar, por meio
- de dinâmicas de \emph{brainstorming}, um conjunto amplo de ideias sobre o
- produto. Essa diversidade de perspectivas contribui diretamente para o
- posicionamento do produto no mercado, ajudando os membros ativos na priorização
- de tarefas, na definição das personas e na identificação de diferenciais frente
- aos concorrentes.
+Um agente baseado em LLM é um sistema em que o modelo conduz a execução de uma
+tarefa, decidindo como realizá-la e quais ferramentas usar, ao contrário dos
+fluxos de trabalho em que a sequência de passos é predefinida em código. Vários
+agentes podem ser combinados para executar uma mesma tarefa, e este trabalho se
+apoia em dois referenciais: o sistema multiagente da Anthropic, que organiza a
+divisão do trabalho, e o debate multiagente, que organiza a interação entre os
+agentes.
+
+\subsection{Orquestrador e subagentes}
+
+No sistema multiagente descrito pela Anthropic~(\citeyear{anthropic2025}), um
+agente líder analisa a demanda, planeja a abordagem e registra o plano em uma
+memória externa, pois o contexto do agente pode ser truncado quando atinge
+determinado tamanho. Em seguida, cria subagentes que atuam em paralelo, cada um
+em sua própria janela de contexto e, por isso, sem ser influenciado pelo
+trabalho dos demais. Cada subagente recebe uma descrição de tarefa com o
+objetivo, o formato esperado da saída, a orientação sobre ferramentas e fontes
+e os limites da tarefa, pois, sem descrições detalhadas, os agentes duplicam o
+trabalho e deixam lacunas. Os resultados retornam ao líder, que os sintetiza e
+decide se é necessária mais pesquisa. A avaliação do sistema foi feita com
+cerca de 20 consultas representativas, julgadas por um LLM a partir de
+critérios como precisão, completude e qualidade das fontes, e complementada por
+testes com pessoas, que identificaram falhas que a avaliação automática não
+captou~\cite{anthropic2025}.
+
+\subsection{Interação entre agentes}
+
+\citeonline{du2023} propõem que várias instâncias de um modelo respondam de
+forma independente a uma mesma pergunta e, em seguida, cada uma leia e critique
+as respostas das demais e atualize a sua. O processo se repete por várias
+rodadas, até os agentes convergirem para uma resposta comum. Nos testes de
+raciocínio e de fatos, medidos pela acurácia das respostas e, nas biografias,
+pela conferência de cada fato gerado com fatos de referência, o debate superou
+o uso de um único modelo e reduziu respostas incorretas e alucinações, pois os
+agentes tendem a discordar de fatos incertos e a omiti-los da resposta. Os
+autores também observaram que atribuir uma persona diferente a cada agente
+melhorou o desempenho em um dos testes, e que a partir de quatro rodadas o
+resultado deixou de melhorar na tarefa de aritmética.
+
+\subsection{Limitações}
+
+A própria Anthropic aponta que os agentes não são determinísticos, de modo que
+a execução pode variar mesmo com o mesmo \emph{prompt}, e que os subagentes não
+se coordenam entre si durante a execução, o que torna o arranjo menos adequado
+a tarefas com muita dependência entre as partes. O uso de vários agentes também
+consome mais recursos do que uma conversa com um único
+agente~\cite{anthropic2025}. No debate, o consenso não é necessariamente
+correto: os agentes podem afirmar com confiança uma resposta errada, e debates
+longos fazem o modelo focar nas respostas mais recentes~\cite{du2023}.
 
 \section{Considerações do Capítulo}
 
- [Texto.]
+O \emph{Lean Inception} constitui um \emph{framework} colaborativo que
+aproveita as diferentes visões, papéis e vivências de cada participante para
+gerar, por meio de atividades de \emph{brainstorming}, um conjunto amplo de
+ideias sobre o produto. Essa diversidade de perspectivas contribui diretamente
+para o posicionamento do produto no mercado, ajudando os membros ativos na
+priorização de tarefas, na definição das personas e na identificação de
+diferenciais frente aos concorrentes.
+
+Já os agentes com LLM podem dividir o trabalho em subagentes com contextos
+isolados, como no sistema da Anthropic, e interagir por meio de críticas em
+rodadas, como no debate multiagente, com limitações como o não determinismo e o
+consenso que não garante acerto. Esses referenciais sustentam o método proposto
+no Capítulo~\ref{cap:metodo}.

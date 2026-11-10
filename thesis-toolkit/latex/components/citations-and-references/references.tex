@@ -2,7 +2,11 @@
 
 % Referências separadas entre si por um espaço simples em branco (2.2.1).
 \makeatletter
-\renewcommand{\ABCIthebiblihook}{\setlength{\itemsep}{\f@baselineskip}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}}
+\renewcommand{\ABCIthebiblihook}{%
+    \setlength{\itemsep}{\f@baselineskip}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\parskip}{0pt}%
+}
 \makeatother
 
 % ---------------------------------------------------------------------------
@@ -18,7 +22,8 @@
     \bibmark
     \ifnobibintoc\else
         \phantomsection
-        \addcontentsline{toc}{chapter}{\texorpdfstring{\MakeTextUppercase{\bibname}}{\bibname}}%
+        \addcontentsline{toc}{chapter}{%
+            \texorpdfstring{\MakeTextUppercase{\bibname}}{\bibname}}%
     \fi
     \prebibhook
 }

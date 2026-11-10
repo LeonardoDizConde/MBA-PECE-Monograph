@@ -150,7 +150,8 @@ def prepare_latex_environment() -> dict[str, str]:
     for key in (*REQUIRED_ENVIRONMENT_KEYS, *OPTIONAL_ENVIRONMENT_KEY_DEFAULTS):
         macro_name = "env" + key.capitalize()
         escaped_value = escape_latex_text(environment_values[key])
-        macro_lines.append(f"\\newcommand{{\\{macro_name}}}{{{escaped_value}}}")
+        # O título pode passar de 80 colunas; o aviso 44 do chktex não vale para o arquivo gerado.
+        macro_lines.append(f"\\newcommand{{\\{macro_name}}}{{{escaped_value}}}% chktex 44")
 
     build_cache_directory = REPOSITORY_ROOT / BUILD_CACHE_DIRECTORY_NAME
     build_cache_directory.mkdir(parents=True, exist_ok=True)

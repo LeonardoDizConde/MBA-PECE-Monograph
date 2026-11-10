@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from devtools.ports.runner import is_dry_run, remove_build_cache, run_tool
 from devtools.settings import (
     BUILD_CACHE_DIRECTORY_NAME,
+    CHKTEX_CONFIG_PATH,
     CHKTEX_FINDING_PATTERN,
     CHKTEX_IGNORED_ERROR_PATTERN,
     CHKTEX_MUTED_WARNING_NUMBERS,
@@ -63,6 +64,7 @@ def command_format_tex() -> int:
     exit_code = run_tool(
         [
             "latexindent",
+            "-m",
             "-wd",
             "-l=thesis-toolkit/tools/config/latexindent.yaml",
             "-c",
@@ -92,7 +94,7 @@ def command_lint_tex() -> int:
     ]
     muted_warning_arguments = [f"-n{number}" for number in CHKTEX_MUTED_WARNING_NUMBERS]
     completed_process = run_tool(
-        ["chktex", "-q", *muted_warning_arguments, *files_to_check],
+        ["chktex", "-q", "-l", CHKTEX_CONFIG_PATH, *muted_warning_arguments, *files_to_check],
         capture_output=True,
     )
     remove_build_cache()

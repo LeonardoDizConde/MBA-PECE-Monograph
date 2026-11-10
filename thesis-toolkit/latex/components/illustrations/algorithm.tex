@@ -6,6 +6,8 @@
 }{%
     \end{algorithm}%
     \def\ABNTEXvazio{}%
-    \ifx\ABNTEXalgoritmonota\ABNTEXvazio\else\legend{\ABNTEXfontereduzida Legenda: \ABNTEXalgoritmonota}\fi
+    \ifx\ABNTEXalgoritmonota\ABNTEXvazio\else
+        \legend{\ABNTEXfontereduzida Legenda: \ABNTEXalgoritmonota}%
+    \fi
     \legend{\ABNTEXfontereduzida Fonte: #3}%
 }

@@ -15,10 +15,18 @@
 \renewcommand{\ABNTEXsectionfontsize}{\normalsize}
 \renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
 \renewcommand{\chaptitlefont}{\ABNTEXchapterfont\bfseries\ABNTEXchapterfontsize}
-\setsecheadstyle{\ABNTEXsectionfont\bfseries\ABNTEXsectionfontsize\ABNTEXsectionupperifneeded}
-\setsubsecheadstyle{\ABNTEXsubsectionfont\bfseries\itshape\ABNTEXsubsectionfontsize\ABNTEXsubsectionupperifneeded}
-\setsubsubsecheadstyle{\ABNTEXsubsubsectionfont\normalfont\ABNTEXsubsubsectionfontsize\ABNTEXsubsubsectionupperifneeded}
-\setsubsubsubsecheadstyle{\ABNTEXsubsubsubsectionfont\normalfont\itshape\ABNTEXsubsubsubsectionfontsize\ABNTEXsubsubsubsectionupperifneeded}
+\setsecheadstyle{%
+    \ABNTEXsectionfont\bfseries\ABNTEXsectionfontsize
+    \ABNTEXsectionupperifneeded}
+\setsubsecheadstyle{%
+    \ABNTEXsubsectionfont\bfseries\itshape\ABNTEXsubsectionfontsize
+    \ABNTEXsubsectionupperifneeded}
+\setsubsubsecheadstyle{%
+    \ABNTEXsubsubsectionfont\normalfont\ABNTEXsubsubsectionfontsize
+    \ABNTEXsubsubsectionupperifneeded}
+\setsubsubsubsecheadstyle{%
+    \ABNTEXsubsubsubsectionfont\normalfont\itshape
+    \ABNTEXsubsubsubsectionfontsize\ABNTEXsubsubsubsectionupperifneeded}
 
 % Destaque hierárquico, da primária à quinária (2.3, NBR 6024):
 %   1 PRIMÁRIA (negrito, caixa alta)   1.1 Secundária (negrito)
@@ -39,7 +47,8 @@
 % dos títulos de seção primária, centralizado.
 \renewcommand{\cftpartfont}{\normalsize\bfseries}
 \renewcommand{\cftpartpagefont}{\normalsize\bfseries}
-\renewcommand{\printparttitle}[1]{\centering\chaptitlefont\ABNTEXchapterupperifneeded{#1}}
+\renewcommand{\printparttitle}[1]{%
+    \centering\chaptitlefont\ABNTEXchapterupperifneeded{#1}}
 
 % Espaço fixo (memoir) de 40 pt entre título e texto ficaria exagerado com o
 % título menor; coluna do número no Sumário estreitada (cabe "10.10").
