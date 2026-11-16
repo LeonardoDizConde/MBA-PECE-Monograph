@@ -1,10 +1,10 @@
 # Atividade 1: Visão de produto
 
-Antes de começar, leia as [instruções gerais](shared/instrucoes-gerais.md).
+Antes de começar, leia as [instruções gerais](shared/general-instructions.md).
 
 ## Quem é você
 
-Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro dela.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
@@ -20,7 +20,7 @@ Na oficina, a equipe escreve o modelo de frase em um quadro, divide-se em grupos
 
 Você faz o papel de todos os grupos e depois da equipe:
 
-1. Preencha cada lacuna do modelo de frase abaixo, a partir da sua vivência e da descrição do produto.
+1. Preencha cada lacuna do modelo de frase abaixo, a partir da sua visão e da descrição do produto.
 2. Reúna as lacunas em uma única frase.
 3. Reescreva a frase, usando e alterando o que preencheu, até ela ficar homogênea e coerente, sem parecer uma colagem de partes.
 
@@ -53,7 +53,7 @@ O nosso produto: [diferença-chave].
 
 ## Exemplo
 
-Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e a sua personalidade trazem.
+Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e o seu perfil trazem.
 
 ```text
 Para os peladeiros
@@ -75,9 +75,9 @@ Grave em `{{CAMINHO_SAIDA}}` um arquivo com duas seções:
 ## Limites
 
 - A frase da visão deve ser um único parágrafo, curto.
-- Use só o que for coerente com a sua personalidade e com a descrição do produto.
+- Use só o que for coerente com o seu perfil e com a descrição do produto.
 
-## Referências (para consulta do autor)
+## Referências (para consulta do facilitador)
 
 - [Atividade: escrevendo colaborativamente a visão do produto](https://caroli.org/atividade-escrevendo-colaborativamente-a-visao-do-produto/)
 - [Exemplo de Lean Inception: Easy-bola](https://caroli.org/easy-bola/)

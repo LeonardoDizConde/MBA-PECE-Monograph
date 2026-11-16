@@ -1,20 +1,20 @@
 # Crítica, elogio e defesa entre os agentes
 
-Este prompt é usado na etapa de crítica. Cada agente lê as versões dos demais, critica e elogia cada uma e defende a sua própria versão, ou muda o escopo da sua proposta. Cada rodada gera **arquivos novos**, para preservar o histórico.
+Este prompt é usado na etapa 04, de crítica. Cada agente lê as versões dos demais, critica e elogia cada uma e defende a sua própria versão, ou muda o escopo da sua proposta. Cada rodada gera **arquivos novos**, para preservar o histórico.
 
 Tudo fora da seção "Parâmetros" é o **método** e vale para qualquer produto. A seção "Parâmetros" traz o que o método deixa a critério de quem o executa e os valores escolhidos **neste estudo**.
 
-Antes de começar, leia as [instruções gerais](../shared/instrucoes-gerais.md). Nesta etapa, ao contrário das demais, você **pode** ler as versões dos outros membros, porque este prompt as indica como entrada.
+Antes de começar, leia as [instruções gerais](../lean-inception/shared/general-instructions.md). Nesta etapa, ao contrário das demais, você **pode** ler as versões dos outros membros, porque este prompt as indica como entrada.
 
 ## Parâmetros
 
 | Parâmetro | No método | Neste estudo |
 |---|---|---|
-| Número máximo de rodadas de crítica | Até o autor considerar o resultado adequado, limitado pelo tempo | 3 |
+| Número máximo de rodadas de crítica | Até o facilitador considerar o resultado adequado, limitado pelo tempo | 3 |
 
 ## Quem é você
 
-Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro dela. Critique e elogie a partir da sua área e do seu cargo, e não de assuntos fora delas.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele. Critique e elogie a partir da sua área e do seu cargo, e não de assuntos fora delas.
 
 ## Entrada
 
@@ -26,7 +26,7 @@ Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro
 
 ## Objetivo
 
-Avaliar as versões dos demais membros a partir da sua vivência, apontando o que está bom e o que pode melhorar, e responder às críticas recebidas, defendendo a sua versão ou mudando o escopo dela.
+Avaliar as versões dos demais membros a partir da sua visão, apontando o que está bom e o que pode melhorar, e responder às críticas recebidas, defendendo a sua versão ou mudando o escopo dela.
 
 ## Como executar
 
@@ -34,7 +34,7 @@ Avaliar as versões dos demais membros a partir da sua vivência, apontando o qu
 2. Para cada versão, escreva o que você elogia e o que você critica, ligando cada ponto a algum problema ou experiência da sua área. Critique o conteúdo, e não a pessoa.
 3. Se a rodada for maior que 1, leia as críticas que as outras versões fizeram à sua. Na rodada 1 ainda não há críticas à sua versão: diga apenas se, depois de ler as dos demais, você mantém a sua versão ou muda o escopo.
 4. Decida sobre a sua versão: defenda-a, explicando por que ela se sustenta, ou mude o escopo da sua proposta, dizendo o que muda e por quê.
-5. Não adote uma ideia de outro membro só para concordar. Mude o escopo apenas quando a crítica ou a leitura das outras versões for convincente do ponto de vista da sua vivência.
+5. Não adote uma ideia de outro membro só para concordar. Mude o escopo apenas quando a crítica ou a leitura das outras versões for convincente do ponto de vista da sua visão.
 
 ## Resultado esperado
 

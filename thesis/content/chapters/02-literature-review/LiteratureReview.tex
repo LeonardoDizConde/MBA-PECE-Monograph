@@ -52,7 +52,7 @@ Valor (interesse do negócio), executável (que é possível de se fazer) e usá
 (agrada o usuário), mas que também possua um diferencial que faça com que o
 usuário divulgue gratuitamente.
 
-\subsection{Preparações para o workshop}
+\subsection{Preparações para o workshop}\label{sec:preparacoes-workshop}
 
 O \emph{Lean Inception} foi idealizado para que ocorra presencialmente.
 \citeonline{caroli2018} recomenda reservar uma sala exclusiva para o
@@ -68,6 +68,8 @@ ativos são as pessoas diretamente envolvidas na compreensão e na implantação
 produto (desenvolvedores, QA's, \emph{product owners}, \emph{designers}),
 enquanto que os \emph{stakeholders} são os participantes que, no mínimo, devem
 participar das atividades de \emph{kick-off} e do \emph{showcase}.
+\citeonline{caroli2022} descreve o \emph{Lean Inception} como um
+\emph{workshop} planejado para um time de cerca de 12 pessoas.
 
 O facilitador é um participante que atua como mediador, sem assumir um papel de
 líder ou de participante principal, atuando de maneira neutra. Seu papel é de
@@ -129,10 +131,9 @@ como o que o produto nunca fará e o que ainda não deve fazer.
 Após isso, partimos para o esclarecimento dos objetivos, em que cada
 participante escreve individualmente três objetivos de negócio, respondendo à
 pergunta ``se você tiver que resumir o produto em três objetivos, quais
-seriam?'' % chktex 38
-As respostas são compartilhadas em um \emph{canvas} comum, em que são
+seriam?'' As respostas são compartilhadas em um \emph{canvas} comum, em que são
 agrupadas por similaridade e reescritas coletivamente, e os itens que não são
-objetivos são descartados, deixando o foco do projeto nítido.
+objetivos são descartados, deixando o foco do projeto nítido.% chktex 38
 
 Por fim, partimos para o entendimento dos \emph{trade-offs}, em que as
 categorias relevantes para o produto são escritas como linhas de um quadro, e
@@ -176,9 +177,8 @@ produto. Objetivos (colunas) e personas (linhas), ambos em ordem de prioridade,
 da esquerda para a direita e de cima para baixo, formam uma matriz. Para cada
 combinação, começando pelas de maior prioridade, a equipe levanta as
 funcionalidades necessárias, guiada por perguntas como ``o que deve ter no
-produto para atender às necessidades da persona?'' % chktex 38
-e ``quais funcionalidades devemos construir para atingir esse
-objetivo?''. % chktex 38
+produto para atender às necessidades da persona?'' e ``quais funcionalidades
+devemos construir para atingir esse objetivo?''. % chktex 38% chktex 38
 
 Recomenda-se limitar a três ou quatro objetivos e personas, que podem ser
 priorizados distribuindo cinco \emph{post-its} com ``\$'' por grupo, e
@@ -289,15 +289,15 @@ presença dos \emph{stakeholders}~\cite{caroli2018}.
 
 \section{Agente com LLM}\label{sec:agente-llm}
 
-Um agente baseado em LLM é um sistema em que o modelo conduz a execução de uma
-tarefa, decidindo como realizá-la e quais ferramentas usar, ao contrário dos
-fluxos de trabalho em que a sequência de passos é predefinida em código. Vários
+Um agente baseado em LLM é um sistema em que o modelo decide como executar uma
+tarefa e quais ferramentas usar. Isso o diferencia dos fluxos de trabalho, em
+que os passos são definidos antes, em código~\cite{anthropic2024}. Vários
 agentes podem ser combinados para executar uma mesma tarefa, e este trabalho se
 apoia em dois referenciais: o sistema multiagente da Anthropic, que organiza a
 divisão do trabalho, e o debate multiagente, que organiza a interação entre os
 agentes.
 
-\subsection{Orquestrador e subagentes}
+\subsection{Orquestrador e subagentes}\label{sec:orquestrador-subagentes}
 
 No sistema multiagente descrito pela Anthropic~(\citeyear{anthropic2025}), um
 agente líder analisa a demanda, planeja a abordagem e registra o plano em uma
@@ -314,7 +314,7 @@ critérios como precisão, completude e qualidade das fontes, e complementada po
 testes com pessoas, que identificaram falhas que a avaliação automática não
 captou~\cite{anthropic2025}.
 
-\subsection{Interação entre agentes}
+\subsection{Interação entre agentes}\label{sec:interacao-agentes}
 
 \citeonline{du2023} propõem que várias instâncias de um modelo respondam de
 forma independente a uma mesma pergunta e, em seguida, cada uma leia e critique

@@ -1,10 +1,10 @@
 # Atividade 7: Funcionalidades nas jornadas
 
-Antes de começar, leia as [instruções gerais](shared/instrucoes-gerais.md).
+Antes de começar, leia as [instruções gerais](shared/general-instructions.md).
 
 ## Quem é você
 
-Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro dela.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
@@ -44,7 +44,7 @@ Quando surgir uma funcionalidade nova, marque-a como na revisão anterior (cor, 
 
 ## Exemplo
 
-Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e a sua personalidade trazem.
+Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e o seu perfil trazem.
 
 Jornada "Amigo do trabalho: aceita convite para uma partida", com as funcionalidades:
 
@@ -73,7 +73,7 @@ Grave em `{{CAMINHO_SAIDA}}` um arquivo com a tabela acima e as seções `## Fun
 - Não leve adiante as funcionalidades sem jornada.
 - Dê cor e marcações a todo novo cartão, justificando cada uma.
 
-## Referências (para consulta do autor)
+## Referências (para consulta do facilitador)
 
 - [Novas funcionalidades nas jornadas](https://caroli.org/novas-funcionalidades-nas-jornadas/)
 - [Exemplo de Lean Inception: Easy-bola](https://caroli.org/easy-bola/)

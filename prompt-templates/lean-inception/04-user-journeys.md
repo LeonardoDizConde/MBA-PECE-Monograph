@@ -1,10 +1,10 @@
 # Atividade 4: Jornadas dos usuários
 
-Antes de começar, leia as [instruções gerais](shared/instrucoes-gerais.md).
+Antes de começar, leia as [instruções gerais](shared/general-instructions.md).
 
 ## Quem é você
 
-Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro dela.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
@@ -45,7 +45,7 @@ Uma jornada para cada combinação relevante de persona e objetivo, com o ponto 
 
 ## Exemplo
 
-Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e a sua personalidade trazem.
+Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e o seu perfil trazem.
 
 Jornada "Joãozinho bom de bola: cadastra uma partida":
 
@@ -74,7 +74,7 @@ Grave em `{{CAMINHO_SAIDA}}` um arquivo com uma seção `## Jornada: <persona> e
 - Mantenha o nível de detalhe intermediário.
 - Escreva só as jornadas das personas e dos objetivos priorizados.
 
-## Referências (para consulta do autor)
+## Referências (para consulta do facilitador)
 
 - [Objetivos do produto, do negócio e dos usuários na Lean Inception](https://caroli.org/objetivos-produto-negocio-usuario/)
 - [Exemplo de Lean Inception: Easy-bola](https://caroli.org/easy-bola/)

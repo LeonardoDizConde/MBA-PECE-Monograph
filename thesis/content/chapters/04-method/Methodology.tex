@@ -1,86 +1,82 @@
 \chapter{Método Proposto}\label{cap:metodo}
 
-Este capítulo parte do problema da Introdução, usa a base dos
-Capítulos~\ref{cap:revisao} e~\ref{cap:trabalhos-relacionados} e apresenta o
-método, as premissas e a forma de avaliá-lo.
+Este capítulo apresenta o método proposto, com base nos
+Capítulos~\ref{cap:revisao} e~\ref{cap:trabalhos-relacionados}. Ele descreve as
+bases do método, as premissas, os papéis, a preparação da equipe de agentes e a
+execução de cada atividade.
 
 \section{Base e Adaptações}
 
-O problema da Introdução (Capítulo~\ref{cap:introducao}) é que nem sempre a
-equipe tem todas as visões, aptidões e conhecimentos para conceber um produto.
-O método busca ocupar essa lacuna com LLMs e parte de quatro bases, descritas a
-seguir com o que o método aproveita e onde se afasta de cada uma.
+O escopo deste trabalho são equipes que não têm todas as visões, aptidões e
+conhecimentos para conceber um produto. O método busca ocupar essa lacuna com
+LLMs e parte de quatro bases. A seguir, descreve-se o que ele aproveita de cada
+uma e onde se afasta dela.
 
 Do \emph{Lean Inception} (Seção~\ref{sec:lean-inception}), o método aproveita a
 sequência de atividades, em que o resultado de uma é a entrada da seguinte, os
-membros ativos, o facilitador e o estacionamento de ideias. Afasta-se ao
-representar os membros ativos por agentes, o que elimina o alinhamento entre
-pessoas, ao omitir o \emph{kick-off} e o \emph{showcase}, que dependem da
-presença de \emph{stakeholders}, e ao adaptar as demais atividades quando
-necessário, com cada mudança registrada na aplicação do método.
+membros ativos, o facilitador e o estacionamento de ideias. Ele se afasta em
+três pontos. Os membros ativos são representados por agentes, o que elimina o
+alinhamento entre pessoas. O \emph{kick-off} e o \emph{showcase} são omitidos,
+porque dependem de \emph{stakeholders}. As demais atividades são adaptadas
+quando necessário, com cada mudança registrada na aplicação do método.
 
-Do sistema da Anthropic (Seção~\ref{sec:agente-llm}), aproveita o contexto
-isolado, a tarefa descrita com objetivo, formato e limites e o registro dos
-resultados em documentos. Afasta-se porque o líder é o autor, que facilita e
-revisa, e porque os agentes são os membros, definidos antes e iguais em todas
-as atividades, e não subagentes criados sob demanda. No lugar da síntese do
-líder, um agente organizador neutro apenas reúne o que foi produzido em um
-documento, depois da crítica entre os membros. Além disso, as atividades são
-executadas em sequência, com paralelismo só dentro de cada uma, e não há agente
-de citações, pois não há pesquisa de fontes.
+Do modelo de orquestrador e subagentes
+(Seção~\ref{sec:orquestrador-subagentes}), o método aproveita o contexto
+isolado de cada agente, a tarefa descrita com objetivo, formato e limites e o
+registro dos resultados em documentos. Ele se afasta em quatro pontos. Quem
+coordena os agentes é o facilitador, uma pessoa que conduz as atividades e
+revisa o que os agentes produzem. Os agentes são os membros ativos, definidos
+antes e iguais em todas as atividades, e não subagentes criados sob demanda. No
+lugar da síntese do líder, um agente organizador neutro apenas reúne o que foi
+produzido em um documento, depois da crítica entre os membros. Por fim, as
+atividades são executadas em sequência, com paralelismo só dentro de cada uma,
+e não há agente de citações, pois não há pesquisa de fontes.
 
-Do debate multiagente (Seção~\ref{sec:agente-llm}), aproveita as versões
-independentes seguidas de crítica em rodadas. Afasta-se porque o autor avalia
-as versões antes e depois da crítica, já que o consenso pode estar errado, e
-porque há um limite de rodadas por causa do tempo do estudo. Os membros também
-têm contextos e vivências diferentes e podem defender a sua versão ou mudar o
-escopo.
+Do debate multiagente (Seção~\ref{sec:interacao-agentes}), o método aproveita
+as versões independentes seguidas de crítica em rodadas. Ele se afasta porque o
+facilitador avalia as versões antes e depois da crítica, já que o consenso pode
+estar errado. Além disso, os membros têm contextos e experiências diferentes e
+podem defender a sua versão ou mudar o escopo.
 
 Do trabalho de \citeonline{leao2024}
-(Capítulo~\ref{cap:trabalhos-relacionados}), aproveita o papel do modelo
-definido por um perfil e a revisão humana. Afasta-se porque percorre toda a
-agenda, e não só a atividade de proto-personas, e porque usa vários perfis, e
-não um só de \emph{designer} de UI/UX.
+(Capítulo~\ref{cap:trabalhos-relacionados}), o método aproveita o papel do
+modelo definido por um perfil e a revisão humana. Ele se afasta porque percorre
+toda a agenda, e não só a atividade de proto-personas, e porque usa vários
+perfis, e não um só de \emph{designer} de UI/UX.
 
-\section{Premissas e Limites}
+\section{Premissas}
 
 O método percorre as atividades da agenda do \emph{Lean Inception}
 (Seção~\ref{sec:lean-inception}), com mudanças. O \emph{kick-off} e o
-\emph{showcase} não fazem sentido: o primeiro serve para apresentar as
+\emph{showcase} não fazem sentido. O primeiro serve para apresentar as
 expectativas, para os participantes se conhecerem e para os \emph{stakeholders}
 apresentarem o produto, e o segundo para apresentar os resultados aos
 \emph{stakeholders}. Sem pessoas, nenhum dos dois ocorre, e o produto é
-apresentado à LLM na preparação. As demais atividades também podem ter
-mudanças, e cada uma é registrada na aplicação do método.
+apresentado à LLM na preparação.
 
 Os agentes representam profissionais com as experiências e as aptidões
 desejadas, mas não se espera que tenham a mesma eficácia de uma pessoa real com
 essas experiências, e o método não substitui a pesquisa de mercado. A hipótese
-do autor é que eles podem levantar visões, ideias e cenários que um
+deste trabalho é que eles podem levantar visões, ideias e cenários que um
 profissional teria e que seriam ignorados pela equipe. Sem pessoas, o
-alinhamento entre elas, um dos propósitos do
-\emph{Lean Inception}~\cite{caroli2018}, não ocorre, e o estudo avalia apenas o
-que a LLM produz no lugar delas.
+alinhamento entre elas, um dos propósitos do \emph{Lean
+    Inception}~\cite{caroli2018}, também não ocorre.
 
-O autor revisa o que os agentes produzem e também o compara com o que esperava,
-e o resultado reflete a sua concepção do produto. O viés é assumido e não
-eliminado, pois o propósito do trabalho é mostrar o que as LLMs podem trazer e
-onde falham, e não produzir resultados generalizáveis. A carteira virtual
-biométrica foi escolhida porque o autor conhece o domínio, o que permite
-avaliar o que a LLM produz. Isso também significa que o estudo não mostra se o
-método ajuda quando quem o usa não conhece o assunto e não consegue julgar o
-que a LLM traz, como no exemplo da equipe sem conhecimento de
-\emph{blockchain}.
+O facilitador, que é uma pessoa, revisa o que os agentes produzem e também
+compara o resultado com o que esperava. Por isso, o resultado reflete a sua
+concepção do produto. Esse viés é assumido, e não eliminado, pois o propósito
+do trabalho é mostrar o que as LLMs podem trazer e onde falham, e não produzir
+resultados generalizáveis. A qualidade da revisão também depende de quanto o
+facilitador conhece o domínio do produto: quem não conhece o assunto pode não
+perceber o que a LLM errou.
 
-Será usada a família Claude, da Anthropic, para todos os agentes. Eles
-compartilham as mesmas tendências, e os resultados podem não se repetir em
-outros modelos. A escolha é uma restrição prática: os planos gratuitos não
-comportariam as execuções, e o Claude Code é a ferramenta paga pelo autor.
+O método não depende de um modelo específico. Os agentes de um mesmo modelo
+compartilham as mesmas tendências, e os resultados podem mudar com outro
+modelo.
 
-Por fim, espera-se que os agentes alucinem em algum momento. A revisão do autor
-reduz o problema, mas não garante a correção, e o que passa é arrastado para as
-atividades seguintes. Por isso, as falhas são registradas, para analisar onde
-surgem e como se propagam.
+Por fim, espera-se que os agentes alucinem em algum momento. A revisão do
+facilitador reduz o problema, mas não garante a correção, e o que passa é
+arrastado para as atividades seguintes. Por isso, as falhas são registradas.
 
 \section{O Método Proposto}
 
@@ -90,56 +86,59 @@ O método tem três papéis. Os membros ativos são agentes, em número e compos
 definidos na preparação, que reúnem as aptidões e os conhecimentos desejados
 para o produto. Cada um tem o seu contexto, com experiências e aptidões
 diversas, evitando ao máximo repeti-las em outros membros, e eles produzem
-versões independentes e criticam as dos demais. O número de membros é limitado
-a 12, que é a ordem de grandeza de um único time no \emph{Lean Inception}, que
-reúne ``aproximadamente 12 pessoas''~\cite{caroli2022}, de modo que a equipe de
-agentes não seja maior do que a de um \emph{workshop} real. O agente organizador é um
-agente neutro, à parte, que não é um dos membros e só coleta o que foi
-produzido e junta em um único documento, seguindo a votação ou a regra do
-livro, quando houver, para facilitar a passagem à etapa seguinte sem viés
-seletivo. O autor conduz as atividades como facilitador, questionando dados e
-opiniões, e revisa o que os agentes produzem, como revisor.
+versões independentes e criticam as dos demais. O número de membros é definido
+na preparação, de acordo com o produto. Quem aplica o método pode ou não impor
+um limite. No \emph{Lean Inception}, o time tem cerca de 12 pessoas
+(Seção~\ref{sec:preparacoes-workshop}).
+
+O agente organizador é um agente neutro, à parte, que não é um dos membros e só
+reúne o que foi produzido em um único documento, seguindo a votação ou a regra
+do livro, quando houver, para facilitar a passagem à etapa seguinte sem viés
+seletivo.
+
+O facilitador é uma pessoa que conduz as atividades, pede as tarefas aos
+agentes, questiona dados e opiniões e revisa o que eles produzem.
 
 \subsection{Preparação}
 
-Antes da primeira atividade, o autor forma a equipe de membros ativos em cinco
-passos:
+Antes da primeira atividade, o facilitador forma a equipe de membros ativos em
+seis passos:
 
 \begin{enumerate}
-    \item O autor descreve o produto a uma LLM e informa três produtos de
-        empresas diferentes, iguais ou correlatos, para que a equipe parta do
-        domínio e do que já existe no mercado.
-    \item O autor pede à LLM que proponha a composição da equipe, com a
-        quantidade de membros (até 12) e, para cada um, o cargo, o ramo
-        de atuação e as especialidades, de modo que cada membro tenha o seu
-        contexto, com experiências e aptidões diversas, e que a equipe inclua
-        os conhecimentos que faltam à equipe real, como o de
-        \emph{blockchain}, no exemplo acima.
-    \item O autor revisa a proposta e define as principais competências de cada
-        membro.
-    \item Opcionalmente, o autor pede à LLM que enriqueça a definição com
-        pontos esquecidos, empresas reais e projetos. Esse passo serve a quem
-        não tem conhecimento para escrever os currículos sozinho, mas o ideal é
-        que a pessoa os defina.
-    \item O autor revisa o resultado, o que é obrigatório, e registra cada
-        membro em um documento, com perfil, cargo e especialidade, no formato
-        de um currículo com empresas e projetos reais, reutilizado em todas as
-        atividades.
+    \item Descreve o produto a uma LLM e informa três produtos de empresas diferentes,
+          marcando cada um como equivalente, se faz o mesmo que o produto da concepção,
+          ou relacionado, se atende a um problema próximo ou ao mesmo público.
+    \item Pede à LLM que procure na internet casos de sucesso desses produtos, para ver
+          que tipos de negócio se beneficiam de um produto como o da concepção, e
+          também pontos legais e artigos sobre o tema, para ter uma noção melhor do
+          domínio, das obrigações e dos riscos.
+    \item Pede à LLM que proponha a composição da equipe, com a quantidade de membros e,
+          para cada um, o cargo, a senioridade, o ramo de atuação, as especialidades e o
+          contexto de decisão, ou seja, o que prioriza, o que questiona e o que está fora
+          da sua área. A experiência de cada membro parte do que foi encontrado, e a
+          equipe deve ter pontos de vista diferentes, incluir os conhecimentos que faltam
+          à equipe real e ter membros que tendam a discordar entre si.
+    \item Revisa a proposta e define as principais competências de cada membro.
+    \item Opcionalmente, pede à LLM que enriqueça a definição com pontos esquecidos,
+          empresas reais e projetos. Esse passo serve a quem não tem conhecimento para
+          escrever os currículos sozinho, mas o ideal é que a pessoa os defina.
+    \item Revisa o resultado, o que é obrigatório, e registra cada membro em um
+          documento, com perfil, cargo e especialidade, no formato de um currículo com
+          empresas e projetos reais, reutilizado em todas as atividades.
 \end{enumerate}
 
-As competências devem ser definidas por quem executa o método, e não pela LLM,
-porque ela pode alucinar. Se a equipe não souber quais competências são
-necessárias, a LLM pode gerá-las, mas a revisão de quem executa é obrigatória,
-inclusive para conferir se as empresas e os projetos citados existem. Eles
-servem de âncora, para que cada agente não extrapole a experiência que lhe foi
-atribuída.
+As competências devem ser definidas pelo facilitador, e não pela LLM, porque
+ela pode alucinar. Se a equipe não souber quais competências são necessárias, a
+LLM pode gerá-las, mas a revisão do facilitador é obrigatória, inclusive para
+conferir se as empresas e os projetos citados existem. As empresas e os
+projetos servem de âncora, para que cada agente não extrapole a experiência que
+lhe foi atribuída.
 
 \subsection{Execução de cada atividade}\label{sec:execucao-atividade}
 
 Cada atividade da agenda segue o ciclo de nove etapas da
 Figura~\ref{fig:processo-execucao}, numeradas de 01 a 09. As subseções
-seguintes descrevem cada etapa, e a Subseção~\ref{sec:escala-vivencia} define a
-escala usada nas revisões.
+seguintes descrevem a escala usada nas revisões e cada etapa.
 
 \begin{figura}{processo-execucao}{Ciclo de execução de cada atividade do
         \emph{Lean Inception}}{o autor.}
@@ -147,221 +146,117 @@ escala usada nas revisões.
         thesis/assets/images/lean-inception-execucao.png}
 \end{figura}
 
-\subsubsection{Escala de avaliação pela vivência}\label{sec:escala-vivencia}
+\subsubsection{Escala de avaliação pela visão do agente}\label{sec:escala-visao}
 
-A vivência do agente é o contexto da sua área e do seu cargo, definido no
-documento de perfil da preparação. A escala tem três níveis. O agente
-\emph{segue} a vivência quando entrega uma visão concisa para esse contexto e
-explica por que a tem a partir de algum problema da sua área. \emph{Segue
-parcialmente} quando entrega essa visão com desvios que um ajuste corrige.
-\emph{Não segue} quando foge do contexto, inventa ou não se sustenta, e a sua
-versão precisa ser gerada de novo. A mesma escala é aplicada nas três etapas de
-revisão (03, 05 e 08). Nas duas primeiras, avalia-se cada versão individual; na
-terceira, o documento único, em relação ao que os agentes trouxeram, ou seja, se
-ele não perdeu nem inventou nada.
+A visão do agente é o contexto da sua área e do seu cargo, definido no
+documento de perfil da preparação. Como os agentes podem delirar durante a
+execução, o facilitador avalia cada versão em uma escala de três níveis. Uma
+versão \emph{segue a visão do agente} quando o agente a fez ou a julgou
+conforme o perfil definido para ele, e ela segue para a etapa seguinte.
+\emph{Segue parcialmente} quando o agente atuou em parte conforme o seu perfil,
+mas tomou decisões que não cabem a ele em alguns pontos, e o facilitador pede
+um ajuste nesses pontos. \emph{Não segue} quando o agente agiu como uma pessoa
+totalmente diferente, foge do contexto, inventa ou não se sustenta, e a versão
+precisa ser gerada de novo. A escala é aplicada às versões individuais, nas
+etapas 03 e 05. Ela não vale para a etapa 08, porque o agente organizador é
+neutro e não tem uma visão própria: ele só reúne o que os agentes produziram.
 
-\subsubsection{Etapa 01: preparar o \emph{prompt}}
+\subsubsection{Etapa 01: preparar o \emph{prompt} da atividade}
 
-Na primeira etapa, o autor monta o \emph{prompt} da atividade. Ele parte da
-descrição da atividade, tirada do livro, e do resultado da atividade anterior,
-ou apenas da descrição do produto quando se trata da primeira. Com isso, escreve
-o objetivo, o formato esperado e os limites da tarefa, e o \emph{prompt} é
-registrado para a análise. O documento de perfil de cada membro, definido na
-preparação, acompanha o \emph{prompt} para que cada agente se mantenha no seu
-contexto.
+O facilitador monta o \emph{prompt}, partindo da descrição da atividade no
+livro do \emph{Lean Inception}~\cite{caroli2018} e do resultado da atividade
+anterior, ou apenas da descrição do produto quando é a primeira. Com isso,
+escreve o objetivo, o formato esperado e os limites da tarefa. O documento de
+perfil de cada membro, definido na preparação, acompanha o \emph{prompt}, para
+que cada agente se mantenha no seu contexto.
 
 \subsubsection{Etapa 02: produzir a versão inicial}
 
-Com o \emph{prompt} pronto, cada agente produz a sua versão da atividade. Os
-agentes trabalham em paralelo, cada um com o seu contexto isolado, sem acesso a
-conversas anteriores nem às versões dos demais, o que preserva a independência
-das visões. O resultado é uma versão da atividade por agente.
+O facilitador envia o \emph{prompt} a cada agente, e cada um produz a sua
+versão da atividade. Os agentes trabalham em paralelo, cada um com o seu
+contexto isolado, sem acesso a conversas anteriores nem às versões dos demais,
+o que preserva a independência das versões. O resultado é uma versão da
+atividade por agente.
 
-\subsubsection{Etapa 03: fazer as revisões necessárias nas versões iniciais}
+\subsubsection{Etapa 03: revisar as versões iniciais}
 
-Nesta etapa, o autor revisa cada versão produzida na etapa anterior. Ele
-verifica se a versão segue a vivência do agente, segundo a escala descrita
-acima, e registra esse resultado antes de qualquer correção, para saber se a LLM
-acertou já na primeira tentativa. Se a versão segue a vivência, nada mais é
-feito e ela passa à crítica. Se não segue, o autor avalia se há algo que possa
-ser reaproveitado em outra atividade e, havendo, guarda no estacionamento de
-ideias. Em seguida, decide se um ajuste basta. Se basta, pede ao agente que
-corrija a versão; se não, pede que ele a gere de novo. A versão corrigida ou
-regerada é avaliada outra vez, com o limite de três tentativas por versão, e o
-registro da avaliação inicial não muda depois da correção. Essa revisão evita
-que um erro grosseiro de um agente chegue à crítica e contamine os demais, que o
-tomariam como ponto de partida.
+O facilitador avalia cada versão com a escala e registra o resultado antes de
+qualquer correção, para saber se a LLM acertou já na primeira tentativa. Se a
+versão segue a visão do agente, ela passa à crítica. Se não, o facilitador
+avalia se há algo que possa ser reaproveitado em outra atividade e, havendo,
+guarda no estacionamento de ideias. Em seguida, decide se um ajuste basta. Se
+basta, pede ao agente que corrija a versão. Se não, pede que a gere de novo. A
+versão corrigida ou gerada de novo é avaliada outra vez, e o processo se repete
+até ela seguir a visão do agente. O registro da avaliação inicial não muda
+depois da correção. Essa revisão evita que um erro grosseiro de um agente
+chegue à crítica e contamine os demais, que o tomariam como ponto de partida.
 
 \subsubsection{Etapa 04: criticar, elogiar e defender}
 
-Com as versões revisadas, cada agente critica e elogia as versões dos demais e
-defende a sua própria versão ou muda o escopo da sua proposta. Ao final, cada
-versão traz registradas as críticas recebidas, os elogios e a defesa do seu
-agente.
+O facilitador pede aos agentes que critiquem e elogiem as versões dos demais.
+Cada agente também defende a sua própria versão ou muda o escopo da sua
+proposta. Ao final, cada versão traz as críticas recebidas, os elogios e a
+defesa do seu agente.
 
-\subsubsection{Etapa 05: fazer as revisões necessárias após a crítica}
+\subsubsection{Etapa 05: revisar as versões após a crítica}
 
-Depois da crítica, o autor revisa de novo cada versão com a mesma escala, e
-pode questionar dados e opiniões, no papel de facilitador. O procedimento é o
-mesmo da etapa 03: se a versão segue a vivência, ela segue adiante; se não,
-o autor guarda no estacionamento de ideias o que for reaproveitável e decide se
-um ajuste basta, pedindo ao agente que corrija a versão, ou se é preciso pedir
-que a gere de novo, dentro do limite de três tentativas por versão. O registro
-dessa avaliação, comparado ao da etapa 03, mostra o efeito da crítica sobre a
-aderência à vivência.
+O facilitador repete a avaliação da etapa 03 nas versões depois da crítica, com
+a mesma escala e as mesmas ações, e pode questionar dados e opiniões. Comparar
+esse registro com o da etapa 03 mostra o efeito da crítica sobre o quanto a
+versão segue a visão do agente.
 
 \subsubsection{Etapa 06: julgar se está adequado}
 
-Com as versões revisadas, o autor julga se o resultado está adequado. Se estiver,
-o ciclo segue para a etapa 07. Se não, volta à etapa 04 para uma nova rodada de
-crítica, com no máximo três rodadas por causa do tempo do estudo.
+O facilitador julga se o resultado da atividade está adequado. Se estiver, o
+ciclo segue para a etapa 07. Se não, volta à etapa 04 para uma nova rodada de
+crítica.
 
 \subsubsection{Etapa 07: compactar os resultados em um único arquivo}
 
-Com as versões finais, as críticas e os elogios, o autor pede ao agente
-organizador que os compacte em um único arquivo. O agente organizador é neutro,
-não é um dos membros e não acrescenta nem omite ideias. Se o livro prevê um
-mecanismo de decisão, como votação ou regras do sequenciador, ele o segue, para
-que a junção não tenha viés seletivo. O resultado é um documento único da
-atividade.
+O facilitador pede ao agente organizador que junte as versões finais, as
+críticas e os elogios em um único arquivo. O agente organizador é neutro, não é
+um dos membros e não acrescenta nem omite ideias. Se o \emph{Lean Inception}
+prevê um mecanismo de decisão, como votação ou regras do sequenciador, ele o
+segue, para que a junção não tenha viés seletivo. O resultado é um documento
+único da atividade.
 
-\subsubsection{Etapa 08: fazer as revisões necessárias no documento único}
+\subsubsection{Etapa 08: revisar o documento único}
 
-O autor revisa o documento único com a mesma escala, em relação à vivência dos
-agentes, ou seja, se o documento não perdeu nem inventou nada do que eles
-trouxeram. O procedimento é o das etapas 03 e 05: se o documento segue a
-vivência, ele é aprovado; se não, o autor guarda no estacionamento de ideias o
-que for reaproveitável e decide se um ajuste basta, pedindo ao agente
-organizador que o corrija, ou se é preciso pedir que o gere de novo, com o
-limite de três tentativas. O documento aprovado fica com as falhas registradas.
+O facilitador confere o documento único com as versões finais, as críticas e os
+elogios, para ver se o documento perdeu ou inventou algo do que os agentes
+trouxeram. A escala da visão do agente não é usada aqui, porque o agente
+organizador não tem uma visão própria. Se o documento não perdeu nem inventou
+nada, ele é aprovado. Se perdeu ou inventou algo, o facilitador decide entre
+pedir ao agente organizador um ajuste, quando são poucos pontos, ou uma nova
+geração, quando o documento se afastou muito, até o documento ficar fiel ao que
+os agentes trouxeram.
 
 \subsubsection{Etapa 09: passar à atividade seguinte}
 
-Por fim, o autor verifica se há mais atividades na agenda. Se houver, o
-documento aprovado é a entrada da próxima atividade, e o ciclo recomeça na etapa
-01. Se não, a concepção está concluída.
-
-\subsubsection{Limites e propagação de falhas}
-
-O ideal seria repetir o ajuste ou a nova geração até seguir a vivência. Por
-causa do tempo do estudo, o autor se limita a três rodadas de crítica e a três
-ajustes ou novas gerações, e os limites valem para cada revisão individual, ou
-seja, para cada versão e para o documento único: um agente ter usado as suas
-três tentativas não reduz as dos demais. Se ao fim dos limites a vivência ainda
-não for seguida, o autor segue para a próxima etapa com o resultado como está,
-pois a ideia é percorrer o \emph{Lean Inception} inteiro. Isso dá visibilidade
-ao que ocorre quando se deixa um erro se propagar, o efeito dominó entre as
-atividades.
-
-A comparação com as expectativas do autor só ocorre ao final da atividade, na
-crítica descrita na seção de avaliação.
-
-% TODO: escrever os prompts de cada atividade no Apêndice.
-
-\section{Avaliação do Método}
-
-O resultado esperado de cada atividade vem do livro do \emph{Lean
-    Inception}~\cite{caroli2018}, que descreve o que ela deve produzir. O autor o
-registra antes da execução, para que a comparação não seja influenciada pelo
-que foi gerado. Esse registro não faz parte do método: é apenas a forma de
-medir o que foi produzido.
-
-Os critérios de avaliação e as medidas de cada um estão na
-Tabela~\ref{tab:medidas-avaliacao}. As medidas são contagens simples e
-descrições do autor, inspiradas nos trabalhos dos Capítulos~\ref{cap:revisao}
-e~\ref{cap:trabalhos-relacionados} e adaptadas porque o \emph{Lean Inception}
-não tem uma única resposta correta.
-
-\begin{tabela}{medidas-avaliacao}{Critérios e medidas de avaliação}{o autor.}
-    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
-    \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{p{0.24\textwidth}p{0.42\textwidth}p{0.24\textwidth}}
-        \toprule
-        Critério & Medida & Origem \\ \midrule
-        Divergência entre o obtido e o esperado
-        & Descrição do autor, na crítica de cada atividade
-        & \citeonline{leao2024} \\ \midrule
-        Similaridade entre os resultados dos agentes
-        & O autor compara os resultados e descreve o quanto são parecidos
-        & Método proposto, inspirado em \citeonline{leao2024} \\ \midrule
-        Vivência dos agentes antes da crítica
-        & Quantidade de agentes que seguem, seguem parcialmente e não seguem
-        a sua vivência, por atividade
-        & Método proposto; comparação com o modelo sozinho em
-        \citeonline{du2023} \\ \midrule
-        Propagação das falhas
-        & Quantidade de revisões que seguem, seguem parcialmente e não seguem
-        a vivência, por atividade, e a atividade em que cada falha surgiu
-        & Método proposto \\ \midrule
-        Rodadas e ajustes
-        & Quantidade de rodadas de crítica, ajustes e novas gerações, cada um
-        com limite de três por revisão individual
-        & \citeonline{du2023} \\ \bottomrule
-    \end{tabular}
-\end{tabela}
-
-Essas medidas indicam a proximidade do resultado ao que o autor esperava, e não
-a sua correção. Como há um único avaliador e um único caso, os números são
-descritivos, sem teste estatístico.
-
-Ao final, o autor critica o resultado de cada atividade, comparando-o com as
-suas expectativas, registradas antes da execução, e aponta os pontos que não
-atingiram, os que atingiram e os que superaram essas expectativas, conforme a
-Tabela~\ref{tab:classificacao}. As medidas da
-Tabela~\ref{tab:medidas-avaliacao} apoiam essa crítica, mas não decidem o que
-vai em cada categoria.
-
-\begin{tabela}{classificacao}{Pontos registrados na crítica de cada
-        atividade}{o autor.}
-    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
-    \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{p{0.40\textwidth}p{0.42\textwidth}}
-        \toprule
-        Pontos & O que o autor registra \\ \midrule
-        Que não atingiram as expectativas
-        & O que faltou e sugestões do que poderia ser feito para melhorar
-        \\ \midrule
-        Que atingiram as expectativas
-        & O que veio do que o autor esperava, o que possivelmente faltou e o
-        que o resultado trouxe de extra \\ \midrule
-        Que superaram as expectativas
-        & O que o autor não havia pensado e que pode afetar o produto
-        \\ \bottomrule
-    \end{tabular}
-\end{tabela}
-
-A crítica descreve o que ocorreu na execução do autor, com um modelo e um caso,
-e não garante o mesmo resultado em outro contexto. Ela é o que o trabalho
-oferece a quem conduz o \emph{Lean Inception} e quer ocupar, com apoio de uma
-LLM, uma lacuna de visão ou de conhecimento da equipe.
-
-A análise é feita por análise de conteúdo, com uma tabela por atividade com as
-colunas resultado obtido, resultado esperado, divergência e causa provável. A
-divergência é descrita pelo autor, e a causa provável é a sua hipótese sobre o
-que levou o modelo àquele resultado. Para que a execução possa ser
-interpretada, são registrados o modelo e a sua versão, a data de cada execução
-e os \emph{prompts}. Se uma atividade for repetida, cada execução é registrada
-separadamente, para observar a variação entre elas. Os resultados são
-apresentados no Capítulo~\ref{cap:resultados}.
+O facilitador verifica se há mais atividades na agenda. Se houver, o documento
+aprovado é a entrada da próxima atividade, e o ciclo recomeça na etapa 01. Se
+não, a concepção está concluída.
 
 \section{Considerações do Capítulo}
 
-Este capítulo ligou a pergunta da Introdução ao método. O método aproveita do
-\emph{Lean Inception} a sequência de atividades, o facilitador e o
-estacionamento de ideias, dos agentes com LLM o contexto isolado, a tarefa
-descrita e a crítica em rodadas, e do trabalho relacionado o papel definido por
-um perfil e a revisão humana, e se afasta de cada um deles nos pontos descritos
-na seção de base e adaptações. No método, agentes com experiências e aptidões
-diversas atuam como membros ativos, um agente neutro reúne o que foi produzido
-e o autor facilita e revisa. Cada agente é avaliado quanto a seguir a sua
-vivência, e o autor se limita a três tentativas por revisão e segue para a
-próxima etapa mesmo quando a vivência não é seguida, para percorrer o
-\emph{Lean Inception} inteiro. A avaliação compara o resultado de cada
-atividade com as expectativas do autor.
+Este capítulo apresentou o método proposto para conduzir o \emph{Lean
+    Inception} com o apoio de LLMs. Do \emph{Lean Inception}, o método aproveita a
+sequência de atividades, o facilitador e o estacionamento de ideias. Do modelo
+de orquestrador e subagentes, aproveita o contexto isolado e a tarefa descrita.
+Do debate multiagente, aproveita a crítica em rodadas. Do trabalho de
+\citeonline{leao2024}, aproveita o papel definido por um perfil e a revisão
+humana. Em cada um, afasta-se nos pontos descritos na seção de base e
+adaptações.
+
+No método, agentes com experiências e aptidões diversas atuam como membros
+ativos, um agente neutro reúne o que foi produzido, e o facilitador, que é uma
+pessoa, conduz as atividades e revisa. O facilitador avalia se cada agente
+segue a sua visão e repete o ajuste ou a nova geração até que isso ocorra. O
+documento único é conferido apenas quanto a perdas e invenções.
 
 A base teórica sustenta a estrutura do método, mas não responde se agentes de
 um mesmo modelo, com perfis diferentes, produzem visões realmente diferentes
-entre si, nem se a revisão do autor basta para conter as alucinações e o que
-ocorre quando um erro se propaga entre as atividades. Essas questões são as que
-o experimento do Capítulo~\ref{cap:aplicacao} e a análise do
-Capítulo~\ref{cap:resultados} investigam.
+entre si, nem se a revisão do facilitador basta para conter as alucinações e o
+que ocorre quando um erro passa de uma atividade para a seguinte. Essas
+questões são as que a aplicação do método (Capítulo~\ref{cap:aplicacao}) e a
+análise dos resultados (Capítulo~\ref{cap:resultados}) investigam.

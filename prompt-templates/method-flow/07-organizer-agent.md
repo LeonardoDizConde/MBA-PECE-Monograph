@@ -1,6 +1,6 @@
 # Agente organizador: documento único da atividade
 
-Este prompt é usado na etapa de compactar os resultados em um único arquivo. O agente organizador é neutro: não é um dos membros, não tem personalidade e não dá opinião. Ele só reúne o que os membros produziram. O mesmo prompt vale para o ajuste e a nova geração do documento único, quando o autor pedir (veja [ajuste de versão](02-ajuste-de-versao.md) e [nova geração](04-nova-geracao.md)).
+Este prompt é usado na etapa 07, de compactar os resultados em um único arquivo. O agente organizador é neutro: não é um dos membros, não tem perfil e não dá opinião. Ele só reúne o que os membros produziram. O ajuste e a nova geração do documento único, na etapa 08, têm prompts próprios na pasta [08-review-single-document](08-review-single-document/).
 
 Tudo fora da seção "Parâmetros" é o **método** e vale para qualquer produto. A seção "Parâmetros" traz o que o método deixa a critério de quem o executa e os valores escolhidos **neste estudo**.
 
@@ -47,7 +47,7 @@ Um documento único da atividade e um registro de origem que mostra de qual memb
 
 Grave **dois arquivos novos**, sem apagar nem reescrever as versões e os registros usados:
 
-1. `{{CAMINHO_SAIDA}}`: só o documento único, no formato definido no prompt da atividade, sem nenhuma outra seção. É este arquivo que segue para a revisão do autor e para a atividade seguinte.
+1. `{{CAMINHO_SAIDA}}`: só o documento único, no formato definido no prompt da atividade, sem nenhuma outra seção. É este arquivo que segue para a revisão do facilitador e para a atividade seguinte.
 2. `{{CAMINHO_REGISTRO}}`: o registro, com três seções:
     - `## Origem dos itens`, uma tabela com cada item do documento único e os membros que o trouxeram.
     - `## Divergências mantidas`, com as ideias que divergem e não foram resolvidas por falta de regra de decisão.
@@ -58,4 +58,3 @@ Grave **dois arquivos novos**, sem apagar nem reescrever as versões e os regist
 - Não invente empresas, projetos ou fatos.
 - Não dê opinião nem desempate sem regra de decisão.
 - Não altere o formato pedido pela atividade.
-- Quando for um ajuste ou uma nova geração do documento, siga também o prompt correspondente, com a mesma neutralidade.

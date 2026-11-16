@@ -1,10 +1,10 @@
 # Atividade 5: Brainstorming de funcionalidades
 
-Antes de começar, leia as [instruções gerais](shared/instrucoes-gerais.md).
+Antes de começar, leia as [instruções gerais](shared/general-instructions.md).
 
 ## Quem é você
 
-Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro dela.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
@@ -52,7 +52,7 @@ Se uma funcionalidade não atender às necessidades de nenhuma persona, descarte
 
 ## Exemplo
 
-Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e a sua personalidade trazem.
+Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e o seu perfil trazem.
 
 Funcionalidades levantadas no exemplo:
 
@@ -78,7 +78,7 @@ Grave em `{{CAMINHO_SAIDA}}` um arquivo com três seções: `## Prioridades` (os
 - Descreva cada funcionalidade como uma ação ou interação do usuário, de forma simples.
 - Não repita funcionalidades.
 
-## Referências (para consulta do autor)
+## Referências (para consulta do facilitador)
 
 - [Atividade: descobrindo as features](https://caroli.org/atividade-descobrindo-as-features/)
 - [Modelo de agenda da Lean Inception](https://caroli.org/en/lean-inception-agenda-template/), que mostra as duas ordens possíveis entre jornadas e brainstorming

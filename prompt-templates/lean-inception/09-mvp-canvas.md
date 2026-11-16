@@ -1,10 +1,10 @@
 # Atividade 9: Canvas MVP
 
-Antes de começar, leia as [instruções gerais](shared/instrucoes-gerais.md).
+Antes de começar, leia as [instruções gerais](shared/general-instructions.md).
 
 ## Quem é você
 
-Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro dela.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
@@ -53,7 +53,7 @@ O canvas do MVP escolhido, com os sete blocos preenchidos e coerentes com as ati
 
 ## Exemplo
 
-Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e a sua personalidade trazem.
+Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e o seu perfil trazem.
 
 Canvas MVP preenchido do exemplo:
 
@@ -77,7 +77,7 @@ Grave em `{{CAMINHO_SAIDA}}` um arquivo que diz qual MVP foi escolhido e traz a 
 - Use só informações coerentes com as atividades anteriores.
 - Não invente custos nem datas: se faltar dado, diga o que falta.
 
-## Referências (para consulta do autor)
+## Referências (para consulta do facilitador)
 
 - [O canvas MVP](https://caroli.org/o-canvas-mvp/)
 - [Canvas MVP atualizado](https://caroli.org/updated-canvas-mvp/)

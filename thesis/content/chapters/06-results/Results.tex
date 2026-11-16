@@ -1,45 +1,58 @@
-% ============================================================================
-% 4 ANÁLISE DE RESULTADOS - Modelo de Monografia PECE.
-% Análise crítica do capítulo anterior; pode ser complementado por um estudo
-% de caso ou experimento de aplicação prática.
-% ============================================================================
 \chapter{Análise de Resultados}\label{cap:resultados}
 
-[Este capítulo apresenta uma análise crítica do capítulo anterior.]
+Este capítulo apresenta a forma de avaliar a execução do método e a análise do
+que foi gerado em cada atividade.
 
-\section{[Título da Seção]}
+\section{Forma de Avaliação}\label{sec:avaliacao-aplicacao}
 
- [Texto.]
+A avaliação mede o que a execução produziu e não faz parte do método. Antes da
+execução, é registrado o resultado esperado de cada atividade, com base no
+livro do \emph{Lean Inception}~\cite{caroli2018}, para que a comparação não
+seja influenciada pelo que foi gerado.
 
-% Exemplos de ilustrações com título acima e Fonte abaixo (Seções 2.6 e 2.7).
-% Apague ou troque pelos seus. Guia: thesis-toolkit/docs/guides/pt/08-components.md
-\begin{figura}{exemplo}{Figura de exemplo com o título no lugar certo}{o autor.}
-    \fbox{\parbox[c][4cm][c]{8cm}{\centering
-            [substitua por \texttt{\textbackslash includegraphics\{...\}}]}}  % chktex 11
-\end{figura}
+Ao final de cada atividade, o resultado obtido é comparado com o esperado em
+uma tabela, com as colunas resultado obtido, resultado esperado, divergência e
+causa provável, que é uma hipótese sobre o que levou o modelo àquele resultado.
+Em seguida, são separados os pontos que não atingiram as expectativas (com
+sugestões de melhoria), os que atingiram e os que as superaram. Além disso, são
+feitas as medidas da Tabela~\ref{tab:medidas-avaliacao}, inspiradas nos
+trabalhos dos Capítulos~\ref{cap:revisao} e~\ref{cap:trabalhos-relacionados} e
+adaptadas porque o \emph{Lean Inception} não tem uma única resposta correta.
 
-\begin{tabela}{exemplo}{Tabela de exemplo no estilo IBGE}{dados da pesquisa.}[
-        VA (Valor A: quanto maior, melhor); VB (Valor B: quanto menor, melhor).]
-    \begin{tabular}{lcc}
+\begin{tabela}{medidas-avaliacao}{Medidas de avaliação}{o autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{p{0.24\textwidth}p{0.42\textwidth}p{0.24\textwidth}}
         \toprule
-        Categoria & Valor A & Valor B \\
-        \midrule
-        Item 1    & 10      & 20      \\
-        Item 2    & 30      & 40      \\
-        \bottomrule
+        Critério & Medida                                                                & Origem \\ \midrule
+        Divergência entre o obtido e o esperado
+                 & Descrição feita para cada atividade
+                 & \citeonline{leao2024}                                                          \\ \midrule
+        Similaridade entre os agentes
+                 & Descrição da comparação entre as versões
+                 & \citeonline{leao2024}                                                          \\ \midrule
+        Visão do agente
+                 & Quantidade de agentes que seguem, seguem parcialmente e não seguem a
+        sua visão, antes e depois da crítica
+                 & Método proposto; \citeonline{du2023}                                           \\ \midrule
+        Propagação das falhas
+                 & Documentos únicos que perderam ou inventaram algo e atividade em que
+        cada falha surgiu
+                 & Método proposto                                                                \\ \midrule
+        Rodadas e ajustes
+                 & Quantidade de rodadas de crítica, ajustes e novas gerações
+                 & \citeonline{du2023}                                                            \\ \bottomrule
     \end{tabular}
 \end{tabela}
 
-\begin{quadro}{exemplo}{Quadro comparativo de exemplo}{o autor.}
-    \begin{tabular}{lll}
-        \toprule
-        Abordagem & Vantagem       & Limitação      \\
-        \midrule
-        A         & Simplicidade   & Escalabilidade \\
-        B         & Escalabilidade & Complexidade   \\
-        \bottomrule
-    \end{tabular}
-\end{quadro}
+Para que a execução possa ser interpretada, são registrados o modelo, a sua
+versão, a data e os \emph{prompts} de cada execução. Como há um único avaliador
+e um único caso, os números são descritivos, sem teste estatístico, e valem
+para esta execução, não para outro contexto.
+
+\section{Resultados por Atividade}
+
+ [Texto.]
 
 \section{Considerações do Capítulo}
 

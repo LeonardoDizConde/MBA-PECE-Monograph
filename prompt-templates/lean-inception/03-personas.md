@@ -1,10 +1,10 @@
 # Atividade 3: Descrição de personas
 
-Antes de começar, leia as [instruções gerais](shared/instrucoes-gerais.md).
+Antes de começar, leia as [instruções gerais](shared/general-instructions.md).
 
 ## Quem é você
 
-Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro dela.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
@@ -59,7 +59,7 @@ As personas são uma construção inicial, e não definitiva. Elas devem ser bas
 
 ## Exemplo
 
-Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e a sua personalidade trazem.
+Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e o seu perfil trazem.
 
 Persona "Joãozinho bom de bola":
 
@@ -82,7 +82,7 @@ Grave em `{{CAMINHO_SAIDA}}` um arquivo com uma seção `## Persona: <apelido>` 
 - Seja conciso em cada campo, em itens curtos.
 - Não invente dados de pesquisa: o que não tem fonte é uma hipótese.
 
-## Referências (para consulta do autor)
+## Referências (para consulta do facilitador)
 
 - [Atividade: identificando personas](https://caroli.org/atividade-identificando-personas/)
 - [Atividade de personas: Lean Inception versus Discovery](https://caroli.org/atividade-de-personas-lean-inception-versus-discovery/)

@@ -1,10 +1,10 @@
 # Atividade 8: Sequenciador de funcionalidades
 
-Antes de começar, leia as [instruções gerais](shared/instrucoes-gerais.md).
+Antes de começar, leia as [instruções gerais](shared/general-instructions.md).
 
 ## Quem é você
 
-Leia a sua personalidade em `{{CAMINHO_PERSONALIDADE}}` e responda sempre dentro dela.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
@@ -66,7 +66,7 @@ As ondas têm tamanho parecido, então basta estimar uma amostra de duas ou trê
 1. Para cada tamanho, estime quanto tempo uma dupla de desenvolvedores leva para completar uma tarefa. Considere uma dupla em que um sabe mais do negócio e o outro menos, um é mais sênior e o outro mais júnior, um tem mais experiência na tecnologia e o outro menos.
 2. Estime o tempo de duas ou três tarefas do mesmo tamanho e faça a média.
 3. Repita para os outros tamanhos.
-4. Converta o tempo em custo só se a sua personalidade ou a descrição do produto trouxerem o custo da equipe. Se não trouxerem, diga que esse dado falta.
+4. Converta o tempo em custo só se o seu perfil ou a descrição do produto trouxerem o custo da equipe. Se não trouxerem, diga que esse dado falta.
 
 **Passo 4: tirar a média**
 
@@ -85,7 +85,7 @@ As ondas têm tamanho parecido, então basta estimar uma amostra de duas ou trê
 
 ## Exemplo
 
-Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e a sua personalidade trazem.
+Exemplo do livro de Paulo Caroli, de outro produto (um aplicativo para marcar partidas de futebol). Use-o só para ver o formato e o nível de detalhe. Não copie o conteúdo e não presuma nada além do que o seu produto e o seu perfil trazem.
 
 Sequenciador do exemplo, com os MVPs identificados:
 
@@ -117,7 +117,7 @@ Grave em `{{CAMINHO_SAIDA}}` um arquivo com as seções `## Sequenciador` (a tab
 - Use só os tamanhos P, M e G, e XP ou XG se for realmente necessário.
 - Não invente o custo da equipe: se faltar, diga que falta.
 
-## Referências (para consulta do autor)
+## Referências (para consulta do facilitador)
 
 - [Sequenciador de features](https://caroli.org/sequenciador-de-features/)
 - [Exemplo de Lean Inception: Easy-bola](https://caroli.org/easy-bola/)

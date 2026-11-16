@@ -1,23 +1,23 @@
 \chapter{Trabalhos Relacionados}\label{cap:trabalhos-relacionados}
 
-Este capítulo apresenta o trabalho relacionado identificado, que aplica uma LLM
-a uma atividade do \emph{Lean Inception}, e o compara com a proposta desta
-monografia.
+Este trabalho não é o primeiro a usar uma LLM no \emph{Lean Inception}. Existe
+um estudo semelhante, de \citeonline{leao2024}, que a aplica apenas na
+atividade de proto-personas. Este capítulo descreve esse estudo e o que ele
+traz para o método proposto no Capítulo~\ref{cap:metodo}.
 
-\section{A Prompt Engineering-based Process to Build Proto-personas
-    during Lean Inception}
+\section{O Estudo de Leão et al.}
 
-\citeonline{leao2024} propõem um processo baseado em engenharia de
-\emph{prompt} para construir proto-personas durante o \emph{Lean Inception}.
-Segundo os autores, essa atividade ocupa cerca de quatro das quarenta horas da
-semana, e o tempo curto pode resultar em personas imprecisas. O processo usa o
-ChatGPT 3.5 e é composto por cinco atividades e três artefatos (a visão do
-produto, a matriz ``é, não é, faz e não faz'' e as proto-personas), modelado em
-BPMN e refinado em quatro versões durante estudos-piloto.
+Os autores propõem um processo baseado em engenharia de \emph{prompt} para
+construir proto-personas durante a oficina. Segundo eles, essa atividade ocupa
+cerca de quatro das quarenta horas da semana, e o tempo curto pode resultar em
+personas imprecisas. O processo usa o ChatGPT 3.5 e é composto por cinco
+atividades e três artefatos (a visão do produto, a matriz ``é, não é, faz e não
+faz'' e as proto-personas). Ele foi modelado em BPMN e refinado em quatro
+versões durante estudos-piloto.
 
 As três primeiras atividades apresentam ao modelo, em sequência, a ideia da
-conversa, a visão do produto e a matriz ``é, não é, faz e não faz'', usando o
-padrão \emph{Context Manager}, que restringe a análise ao contexto de
+conversa, a visão do produto e a matriz ``é, não é, faz e não faz''. Para isso
+usam o padrão \emph{Context Manager}, que restringe a análise ao contexto de
 descoberta de produto e reduz respostas fora do tema. Na quarta, fornece-se o
 modelo de proto-persona, com o padrão \emph{Template}, que define o formato da
 saída. Na quinta, pede-se que o modelo atue como \emph{designer} de UI/UX
@@ -45,17 +45,21 @@ aprovaram o processo, mas apontaram inconsistências nas respostas do modelo e a
 necessidade de revisão humana, vendo-o mais como apoio do que como substituto
 da atividade.
 
-Os autores destacam como limitações o uso de um único caso, o número reduzido
-de participantes e os dados autorrelatados, e sugerem como trabalhos futuros a
-aplicação da abordagem a outras atividades do \emph{Lean Inception}, como as
-jornadas dos usuários. Este trabalho segue nessa direção, ao conduzir o
-\emph{Lean Inception} inteiro com o apoio de uma LLM, e não apenas a atividade
-de proto-personas.
+Os autores apontam como limitações o uso de um único caso, o número reduzido de
+participantes e os dados autorrelatados, e sugerem aplicar a abordagem a outras
+atividades do \emph{Lean Inception}, como as jornadas dos usuários. Esse é o
+único trabalho relacionado identificado.
 
-\section{Considerações do Capítulo}
+\section{Contribuições para o Método}
 
-O trabalho de \citeonline{leao2024} é o único trabalho relacionado identificado
-e restringe o uso da LLM à atividade de proto-personas. Seus resultados, as
-inconsistências apontadas e a necessidade de revisão humana orientam o método
-proposto no Capítulo~\ref{cap:metodo}, que percorre toda a agenda do \emph{Lean
-    Inception}.
+O estudo traz três pontos que orientam o método do Capítulo~\ref{cap:metodo}. O
+primeiro é o papel definido por um perfil, com o padrão \emph{Persona}, que
+inspira os perfis dos membros ativos. O segundo é o \emph{prompt} com o
+contexto restrito e o formato da saída definido, com os padrões \emph{Context
+    Manager} e \emph{Template}, que inspira a forma de escrever os \emph{prompts}
+de cada atividade. O terceiro são as inconsistências apontadas e a necessidade
+de revisão humana: como a validação por \emph{prompt} não trouxe melhorias, a
+revisão fica com o facilitador, que é uma pessoa.
+
+O estudo cobre uma única atividade. O método proposto percorre toda a agenda do
+\emph{Lean Inception}, seguindo a direção sugerida pelos autores.

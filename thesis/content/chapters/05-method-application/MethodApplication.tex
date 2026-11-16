@@ -1,71 +1,61 @@
-% ============================================================================
-% 4 APLICAÇÃO DO MÉTODO - Modelo de Monografia PECE.
-% Parte principal do trabalho: propostas, análises comparativas, síntese ou
-% extensões de métodos e técnicas, conforme a revisão do capítulo anterior.
-% Use um título adequado ao tema no lugar de "Desenvolvimento".
-% ============================================================================
 \chapter{Aplicação do Método}\label{cap:aplicacao}
 
-O método admite até 12 membros ativos, a ordem de grandeza de um time no
-\emph{Lean Inception}~\cite{caroli2022}. Nesta aplicação, o autor se limita a 3
-agentes. O motivo é o tempo do estudo: cada membro adicional gera uma versão
-por atividade, critica as versões dos demais e exige do autor uma avaliação a
-cada revisão, com até três ajustes ou novas gerações cada, e a quantidade de
-críticas cresce com o número de membros, pois cada um avalia as versões de todos
-os outros. Como o método percorre todas as atividades da agenda, esse esforço
-se repete a cada uma, e três agentes mantêm a execução e o registro viáveis
-para um único avaliador, ainda com perfis diferentes para observar se as visões
-divergem. Por isso, os resultados do Capítulo~\ref{cap:resultados} não mostram
-o efeito de uma equipe maior.
+Este capítulo apresenta a aplicação do método: a prova de conceito, os limites
+da execução e a estrutura dos \emph{prompts}.
+
+\section{Prova de Conceito}\label{sec:prova-de-conceito}
+
+A prova de conceito é a concepção de uma carteira virtual biométrica, um
+sistema de identidade digital em que a pessoa guarda, em um ambiente seguro sob
+o seu controle, credenciais assinadas por emissores confiáveis e só as libera
+depois de se autenticar por biometria feita no próprio aparelho. Quando um
+serviço pede dados, a carteira mostra o que ele quer coletar, separando o
+obrigatório do opcional, e a pessoa decide o que compartilhar. O dado pode ser
+enviado diretamente ou em forma de prova, como ``maior de 18 anos'', sem que
+fotos ou dados desnecessários saiam da carteira.
+
+Ela foi escolhida por um critério prático: o domínio da identificação é
+conhecido, o que permite avaliar o que a LLM produz e compará-lo com o
+esperado. A identificação está presente no cotidiano, como no reconhecimento
+facial para acesso a instalações (residenciais ou corporativas), em
+dispositivos móveis e em \emph{softwares} de diversos tipos. Essa escolha tem
+um custo: como o domínio é conhecido, o estudo não mostra se o método ajuda
+quando quem o usa não conhece o assunto e não consegue julgar o que a LLM traz.
+
+\section{Limites da Execução}\label{sec:limites-aplicacao}
+
+Por causa do tempo do estudo, a execução tem alguns limites. O método não fixa
+o número de membros nem de tentativas, mas aqui são usados 4 agentes e, em cada
+revisão, 3 rodadas de crítica e 3 ajustes ou novas gerações. Se ao fim do
+limite o agente ainda não seguir a sua visão, o facilitador segue para a
+próxima etapa com o resultado como está, o que mostra o que acontece quando um
+erro se propaga entre as atividades.
 
 \section{Estrutura dos \emph{Prompts}}\label{sec:estrutura-prompts}
 
-Os \emph{prompts} usados na aplicação foram escritos como arquivos Markdown, um
-por atividade e um por etapa do ciclo, e estão reproduzidos no
-Apêndice~\ref{ap:prompts}. Escrevê-los em arquivos, com a mesma estrutura, faz
-com que cada agente receba a tarefa descrita com objetivo, formato e limites,
-como no sistema da Anthropic (Seção~\ref{sec:agente-llm}), e que a execução
-possa ser registrada e repetida.
+Os \emph{prompts} foram escritos como arquivos Markdown, todos com a mesma
+estrutura, e estão reproduzidos no Apêndice~\ref{ap:prompts}. Cada um descreve
+a tarefa com objetivo, formato e limites, como no modelo de orquestrador e
+subagentes (Seção~\ref{sec:orquestrador-subagentes}), e o uso em arquivos
+permite registrar e repetir a execução.
 
-Os \emph{prompts} se dividem em três grupos. O primeiro é o das instruções
-gerais, comum a todas as atividades: ele define o papel do agente como membro
-ativo, que responde a partir da sua personalidade, entrega uma visão concisa e
-explica por que a tem, não inventa empresas, projetos ou fatos, diz o que falta
-em vez de presumir e grava a sua versão no arquivo indicado. Cada \emph{prompt}
-remete a esse arquivo no início, e ele diz como adaptar ao agente o que o livro
-faz em grupo, com \emph{post-its} e quadros, usando tabelas e listas.
-
-O segundo grupo é o dos \emph{prompts} de geração individual, um para cada uma
-das nove atividades da agenda, na ordem em que são executadas. Todos têm as
-mesmas seções: quem é o agente, com a indicação do arquivo de personalidade; a
-entrada, com os resultados das atividades anteriores de que a atividade
-precisa; o objetivo da atividade; como executar, com o passo a passo do livro
-de \citeonline{caroli2018} adaptado a um agente; o resultado esperado; um
-exemplo do livro, de outro produto, que serve só para mostrar o formato e o
-nível de detalhe; o formato da saída; os limites; e as referências do site do
-Caroli, para consulta do autor.
-
-O terceiro grupo é o dos \emph{prompts} do ciclo, que cobrem as demais etapas
-do método. São cinco: a preparação da equipe, usada uma vez com uma LLM comum;
-o ajuste de versão, que traz a sugestão de melhoria do autor; a crítica, o
-elogio e a defesa entre os agentes; a nova geração, em que o agente refaz a
-versão sem receber a versão descartada; e o agente organizador, que reúne as
-versões finais em um documento único, seguindo a regra de decisão da atividade
-quando houver. Cada um traz uma seção de parâmetros, que separa o que é do
-método, e vale para qualquer produto, do que é do estudo, como o número de
-agentes e o limite de tentativas.
-
-Alguns pontos são comuns a todos os \emph{prompts}. Os dados que mudam de uma
-execução para outra, como o caminho da personalidade, dos resultados anteriores
-e do arquivo de saída, são campos entre chaves duplas, trocados antes do uso.
-Os \emph{prompts} de ajuste, de crítica, de nova geração e do organizador não
-reescrevem os arquivos anteriores: cada uso grava um arquivo novo, para
-preservar o histórico. A versão, no formato da atividade, fica em um arquivo
-próprio, que é o único que segue para a etapa seguinte, e o que registra
-mudanças, críticas e origens fica em outro, para que esse registro não
-contamine os agentes seguintes. O \emph{kick-off} e o \emph{showcase} não têm
-\emph{prompt}, porque dependem de pessoas.
+Eles se dividem em dois grupos. O primeiro traz os \emph{prompts} das
+atividades do \emph{Lean Inception}: as instruções gerais, comuns a todas, e um
+\emph{prompt} de geração individual para cada uma das nove atividades da
+agenda. Cada um indica o perfil do agente, a entrada, o objetivo, como
+executar, o resultado esperado, o formato da saída e os limites. O segundo traz
+os \emph{prompts} do fluxo do método: a preparação da equipe, o ajuste de
+versão, a crítica, o elogio e a defesa, a nova geração e o agente organizador.
+Os dados que mudam de uma execução para outra, como o caminho do perfil e do
+arquivo de saída, são campos entre chaves duplas, trocados antes do uso. O
+\emph{kick-off} e o \emph{showcase} não têm \emph{prompt}, porque dependem de
+pessoas.
 
 \section{Considerações do Capítulo}
 
- [Texto.]
+Este capítulo apresentou a aplicação do método. A prova de conceito é a
+concepção de uma carteira virtual biométrica, escolhida porque o domínio é
+conhecido. Por causa do tempo do estudo, a execução usa 4 agentes, 3 rodadas de
+crítica e 3 ajustes ou novas gerações por revisão. Os \emph{prompts} foram
+escritos como arquivos, com a mesma estrutura. A forma de avaliar o que foi
+gerado e os resultados são apresentados no Capítulo~\ref{cap:resultados}.

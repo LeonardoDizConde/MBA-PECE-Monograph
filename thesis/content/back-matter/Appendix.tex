@@ -1,77 +1,104 @@
-\chapter{\emph{Prompts} do método e das atividades do \emph{Lean Inception}}\label{ap:prompts}
+\chapter{\emph{Prompts} do método e das atividades do \emph{Lean Inception}}%
+    \label{ap:prompts}
 
 Este apêndice reúne os \emph{prompts} do método, na forma como estão nos
-arquivos do projeto. Primeiro vêm os \emph{prompts} do ciclo, usados na
-preparação da equipe, na crítica entre os agentes, nas revisões e no agente organizador, e depois os
-\emph{prompts} de geração individual de cada atividade, na ordem em que as
-atividades são executadas. Os campos entre chaves duplas são trocados antes do
-uso pelo caminho da personalidade do agente, dos resultados das atividades
-anteriores, das versões e do arquivo de saída. Os \emph{prompts} de ajuste, de
-crítica, de nova geração e do organizador gravam arquivos novos a cada uso,
-para preservar o histórico. O passo a passo de cada atividade segue o livro de
-\citeonline{caroli2018}, adaptado para um agente que produz a sua versão
-individual, e cada \emph{prompt} de atividade traz um exemplo do livro, de outro
-produto, e as referências do site do Caroli. O \emph{kick-off} e o
-\emph{showcase} não têm \emph{prompt}, porque dependem de pessoas.
+arquivos do projeto. Primeiro vêm os \emph{prompts} do fluxo do método, na
+ordem das etapas: a preparação da equipe, as revisões (etapas 03, 05 e 08), a
+crítica entre os agentes e o agente organizador. Nas revisões, o facilitador é
+quem avalia, e os \emph{prompts} de ajuste e de nova geração são exemplos para
+pedir a correção. Depois vêm os \emph{prompts} de geração individual de cada
+atividade, na ordem em que as atividades são executadas. Os campos entre chaves
+duplas são trocados antes do uso pelo caminho do perfil do agente, dos
+resultados das atividades anteriores, das versões e do arquivo de saída. Os
+\emph{prompts} de ajuste, de crítica, de nova geração e do organizador gravam
+arquivos novos a cada uso, para preservar o histórico. O passo a passo de cada
+atividade segue o livro de \citeonline{caroli2018}, adaptado para um agente que
+produz a sua versão individual, e cada \emph{prompt} de atividade traz um
+exemplo do livro, de outro produto, e as referências do site do Caroli. O
+\emph{kick-off} e o \emph{showcase} não têm \emph{prompt}, porque dependem de
+pessoas.
 
 \section{Preparação da equipe de agentes}
 
-\arquivomd{src/lean-inception-steps-template/ciclo/01-preparacao-equipe.md}
+\arquivomd{prompt-templates/method-flow/00-team-preparation.md}
 
-\section{Ajuste de versão}
+\section{Etapa 03: revisar as versões iniciais}
 
-\arquivomd{src/lean-inception-steps-template/ciclo/02-ajuste-de-versao.md}
+\subsection{Ajuste}
 
-\section{Crítica, elogio e defesa entre os agentes}
+\arquivomd{prompt-templates/method-flow/03-review-initial-versions/adjust.md}
 
-\arquivomd{src/lean-inception-steps-template/ciclo/03-critica-elogio-defesa.md}
+\subsection{Nova geração}
 
-\section{Nova geração de versão}
+\arquivomd{prompt-templates/method-flow/%
+    03-review-initial-versions/regenerate.md}
 
-\arquivomd{src/lean-inception-steps-template/ciclo/04-nova-geracao.md}
+\section{Etapa 04: criticar, elogiar e defender}
 
-\section{Agente organizador}
+\arquivomd{prompt-templates/method-flow/04-critique-praise-defense.md}
 
-\arquivomd{src/lean-inception-steps-template/ciclo/05-agente-organizador.md}
+\section{Etapa 05: revisar as versões após a crítica}
+
+\subsection{Ajuste}
+
+\arquivomd{prompt-templates/method-flow/05-review-after-critique/adjust.md}
+
+\subsection{Nova geração}
+
+\arquivomd{prompt-templates/method-flow/05-review-after-critique/regenerate.md}
+
+\section{Etapa 07: agente organizador}
+
+\arquivomd{prompt-templates/method-flow/07-organizer-agent.md}
+
+\section{Etapa 08: revisar o documento único}
+
+\subsection{Ajuste}
+
+\arquivomd{prompt-templates/method-flow/08-review-single-document/adjust.md}
+
+\subsection{Nova geração}
+
+\arquivomd{prompt-templates/method-flow/08-review-single-document/regenerate.md}
 
 \section{Instruções gerais}
 
-\arquivomd{src/lean-inception-steps-template/shared/instrucoes-gerais.md}
+\arquivomd{prompt-templates/lean-inception/shared/general-instructions.md}
 
 \section{Visão de produto}
 
-\arquivomd{src/lean-inception-steps-template/01-visao-de-produto.md}
+\arquivomd{prompt-templates/lean-inception/01-product-vision.md}
 
 \section{O produto é, não é, faz e não faz}
 
-\arquivomd{src/lean-inception-steps-template/02-produto-e-nao-e-faz-nao-faz.md}
+\arquivomd{prompt-templates/lean-inception/02-is-is-not-does-does-not.md}
 
 \section{Descrição de personas}
 
-\arquivomd{src/lean-inception-steps-template/03-descricao-de-personas.md}
+\arquivomd{prompt-templates/lean-inception/03-personas.md}
 
 \section{Jornadas dos usuários}
 
-\arquivomd{src/lean-inception-steps-template/04-jornadas-dos-usuarios.md}
+\arquivomd{prompt-templates/lean-inception/04-user-journeys.md}
 
 \section{\emph{Brainstorming} de funcionalidades}
 
-\arquivomd{src/lean-inception-steps-template/%
-    05-brainstorming-de-funcionalidades.md}
+\arquivomd{prompt-templates/lean-inception/%
+    05-features-brainstorming.md}
 
 \section{Revisão técnica, de negócio e de UX}
 
-\arquivomd{src/lean-inception-steps-template/06-revisao-tecnica-negocio-ux.md}
+\arquivomd{prompt-templates/lean-inception/06-technical-business-ux-review.md}
 
 \section{Funcionalidades nas jornadas}
 
-\arquivomd{src/lean-inception-steps-template/07-funcionalidades-nas-jornadas.md}
+\arquivomd{prompt-templates/lean-inception/07-features-in-journeys.md}
 
 \section{Sequenciador de funcionalidades}
 
-\arquivomd{src/lean-inception-steps-template/%
-    08-sequenciador-de-funcionalidades.md}
+\arquivomd{prompt-templates/lean-inception/%
+    08-feature-sequencer.md}
 
 \section{\emph{Canvas} MVP}
 
-\arquivomd{src/lean-inception-steps-template/09-canvas-mvp.md}
+\arquivomd{prompt-templates/lean-inception/09-mvp-canvas.md}
