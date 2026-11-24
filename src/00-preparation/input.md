@@ -91,6 +91,8 @@ Informações extras (opcional), como restrições, o perfil do público, regras
 
 Propor a composição de uma equipe de membros ativos para o Lean Inception deste produto. Os casos de sucesso, os pontos legais e os artigos encontrados na internet servem para entender o domínio, o mercado e o que o produto exige. Eles devem orientar a **experiência prévia**, a **visão** e a **competência** de cada membro, e não definir quem são os clientes, os parceiros ou os reguladores. A equipe deve incluir os conhecimentos que faltam à equipe real.
 
+Cada membro deve chegar à oficina com uma **bagagem de conhecimentos** própria, específica e com fonte: as normas, os padrões, os métodos, as ferramentas, os casos e os riscos que ele conhece pelo cargo, pela senioridade e pela experiência. É essa bagagem que ele usa para argumentar em cada atividade, e não só a sua visão geral. Uma equipe com cargos certos e bagagens rasas produz respostas rasas.
+
 ## Como executar
 
 1. Leia a descrição do produto e as informações extras, se houver, e identifique o domínio, o público e o problema que ele resolve. **Antes de pesquisar, confira o entendimento.** A descrição pode ser muito aberta ou vaga, ou pode ter surgido de uma pesquisa anterior, e a sua pesquisa pode puxar o produto para um lado que quem executa não pediu. Escreva em poucas linhas como você entendeu o produto e faça só as perguntas que a descrição não responde, entre estas:
@@ -110,10 +112,15 @@ Propor a composição de uma equipe de membros ativos para o Lean Inception dest
 9. Liste os **conhecimentos** que a concepção precisa cobrir, entre eles a segurança, os que faltam à equipe real e os que vieram dos pontos legais e dos artigos.
 10. Proponha de `4` a `4` membros, todos com um cargo permitido e um pilar principal. Se houver três ou mais membros, cada pilar deve ter pelo menos um.
 11. Para cada membro, defina o cargo, o pilar, a senioridade, a experiência prévia (setor, porte e maturidade da empresa em que já atuou, a partir dos casos), os contatos de outras áreas (da empresa atual e de fora) e as especialidades. A senioridade e a competência devem combinar com a maturidade dos negócios que o membro representa.
-12. Para cada membro, defina também o seu contexto de decisão: o que ele prioriza, o que costuma questionar, e o que está fora da sua área (e por isso ele não opina). **Não defina com quem cada membro discorda.** O conflito deve nascer da diferença de personalidade e da divergência de cargos entre os membros, e não de um par de discordância combinado de antemão.
-13. Dê a cada membro experiências e aptidões diversas e evite repetir as de outro membro. A experiência de cada um deve vir dos casos encontrados, e não de suposições, e deve ser coerente com o cargo e a senioridade.
-14. Distribua os conhecimentos da etapa 9 entre os membros. Se um conhecimento não couber em nenhum cargo permitido, coloque-o como experiência prévia de um membro, e não como um membro novo.
-15. Faça a verificação final descrita abaixo e corrija a equipe antes de responder.
+12. Para cada membro, monte a **bagagem de conhecimentos**: o que ele sabe por ter aquele cargo, aquela senioridade e aquela experiência. Pesquise na internet as duas origens dela:
+   - **O corpo de conhecimento do cargo.** O que um profissional desse cargo e dessa senioridade costuma saber, segundo guias de conhecimento reconhecidos da profissão, certificações e trilhas de formação, descrições de vagas, livros e artigos de referência, comunidades e órgãos da área.
+   - **O conhecimento do domínio do produto.** O que ele sabe do tema por onde já passou, incluindo os negócios em que já atuou (por exemplo, banco, e-commerce, saúde ou governo): normas e padrões, ferramentas, casos, lições, riscos e debates da área. Parta dos casos, dos pontos legais e dos artigos já encontrados e aprofunde onde a bagagem ficar rasa.
+
+   Organize a bagagem nas categorias da seção 6 da saída. Ela deve ser **específica e aplicável**: nomes de normas, padrões, métodos, ferramentas e conceitos, e não áreas genéricas como "segurança" ou "usabilidade". Cada item deve poder ser usado em uma decisão da oficina, e cada item vem de uma fonte com link ou é marcado como suposição de perfil. A **senioridade define a profundidade**: um sênior é referência em poucos temas, e um pleno domina o que executa e conhece de leve o que está ao lado. Marque cada conhecimento com um nível (referência, domina ou conhece) e registre também o que o membro conhece só de leve, para ele não opinar com firmeza onde não sabe.
+13. Para cada membro, defina também o seu contexto de decisão: o que ele prioriza, o que costuma questionar, e o que está fora da sua área (e por isso ele não opina). **Não defina com quem cada membro discorda.** O conflito deve nascer da diferença de personalidade e da divergência de cargos entre os membros, e não de um par de discordância combinado de antemão.
+14. Dê a cada membro experiências, aptidões e bagagens diversas e evite repetir as de outro membro. A experiência de cada um deve vir dos casos encontrados, e não de suposições, e deve ser coerente com o cargo e a senioridade.
+15. Distribua os conhecimentos da etapa 9 entre os membros. Se um conhecimento não couber em nenhum cargo permitido, coloque-o como experiência prévia de um membro, e não como um membro novo.
+16. Faça a verificação final descrita abaixo e corrija a equipe antes de responder.
 
 ### Verificação final
 
@@ -123,10 +130,12 @@ Antes de responder, confira cada ponto e ajuste a equipe se algum falhar:
 - **Pilares:** os três pilares aparecem na equipe (se houver três ou mais membros).
 - **Segurança:** a equipe tem pelo menos um membro com segurança da informação e privacidade entre as especialidades, em um cargo de tecnologia: Segurança da Informação, se os cargos adicionais foram incluídos, ou Tech Lead, Arquiteto ou Desenvolvedor com essa experiência.
 - **Diferença:** se dois membros fossem trocados de lugar, as respostas deles mudariam? Se não, são parecidos demais, e um deles deve mudar de pilar, de experiência prévia ou de senioridade.
-- **Origem:** cada membro está ligado a pelo menos um caso de sucesso da tabela, com fonte.
+- **Origem:** cada membro está ligado a pelo menos um caso de sucesso da tabela e a pelo menos um ponto legal ou artigo, com fonte.
+- **Bagagem:** cada membro tem a bagagem completa da seção 6, com itens específicos (nomes de normas, padrões, métodos, ferramentas e conceitos), fonte para cada item, profundidade compatível com a senioridade e pelo menos uma área em que é referência na equipe. Nenhuma área de referência se repete em dois membros.
+- **Prontidão para a oficina:** para cada atividade do Lean Inception (visão de produto, é/não é/faz/não faz, personas, jornadas, brainstorming de funcionalidades, revisão técnica, de negócio e de UX, funcionalidades nas jornadas, sequenciador e canvas MVP), pelo menos dois membros têm bagagem para argumentar com base própria, e não só com opinião.
 - **Maturidade:** a equipe cobre os níveis de maturidade e de conhecimento que o público do produto tem, e não só o mais alto, e a competência de cada membro combina com o nível que ele representa.
 - **Exigências do produto:** os pontos legais e os riscos encontrados nos artigos têm um membro que os conheça.
-- **Cobertura:** todo conhecimento que falta à equipe real e todo conhecimento da lista aparecem em pelo menos um membro.
+- **Cobertura:** todo conhecimento que falta à equipe real e todo conhecimento da lista aparecem na bagagem de pelo menos um membro.
 - **Coerência:** o cargo, a senioridade, a experiência prévia e as especialidades combinam entre si, e a experiência é plausível para esse cargo.
 - **Tensão:** as personalidades e os cargos dos membros divergem o bastante para que o conflito surja naturalmente entre eles (por exemplo, quem prioriza prazo contra quem prioriza qualidade), sem que nenhum par de discordância tenha sido definido de antemão.
 - **Foco:** nenhum membro é um generalista que opina sobre tudo.
@@ -139,7 +148,7 @@ As seções 1 a 4 da saída (o entendimento, os casos, as visões e competência
 
 ## Formato da saída
 
-Responda em português e em Markdown, com sete seções:
+Responda em português e em Markdown, com oito seções:
 
 1. `## Entendimento do produto e perguntas`, com o entendimento em poucas linhas, as perguntas feitas e as respostas (ou as suposições adotadas), as divergências entre a pesquisa e a descrição e a escolha sobre os cargos de tecnologia adicionais.
 
@@ -163,17 +172,32 @@ Responda em português e em Markdown, com sete seções:
 
 5. `## Equipe proposta`, com a tabela:
 
-| Membro | Cargo | Pilar | Senioridade | Experiência prévia e contatos | Especialidades | Por que está na equipe (caso que o inspira) |
+| Membro | Cargo | Pilar | Senioridade | Experiência prévia e contatos | Especialidades (só o resumo: o detalhe vai na seção 6) | Por que está na equipe (caso que o inspira) |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-6. `## Contexto de decisão de cada membro`, com uma tabela:
+6. `## Bagagem de conhecimentos de cada membro`, com uma subseção `### <Membro>` para cada um e, em cada uma, a tabela abaixo. Marque o nível de cada conhecimento (**referência**: decide e ensina os outros; **domina**: aplica sem consultar; **conhece**: entende e sabe perguntar) e ponha o link da fonte de cada item. Use pelo menos dois negócios na primeira categoria, pelo menos três itens em cada uma das quatro categorias seguintes e pelo menos um nas demais, sem encher com termos soltos.
+
+| Categoria | Conhecimentos, com o nível | Fonte (link) |
+|---|---|---|
+| Negócios em que já atuou (por exemplo, banco, e-commerce, saúde, governo), com o porte e a maturidade | | |
+| Conceitos e domínio do produto | | |
+| Normas, leis e padrões que aplica | | |
+| Métodos, frameworks e boas práticas do cargo | | |
+| Ferramentas e técnicas | | |
+| Casos e lições que carrega (da tabela de casos, com o que aprendeu) | | |
+| Riscos e erros que já viu e vigia | | |
+| Formação e certificações | | |
+| Referências que acompanha (autores, órgãos, comunidades) | | |
+| Conhece só de leve (e por isso não opina com firmeza) | | |
+
+7. `## Contexto de decisão de cada membro`, com uma tabela:
 
 | Membro | O que prioriza | O que costuma questionar | O que está fora da sua área |
 |---|---|---|---|
 | | | | |
 
-7. `## Cobertura e verificação`, dizendo em qual membro cada pilar e cada conhecimento aparece, e o resultado de cada ponto da verificação final.
+8. `## Cobertura e verificação`, dizendo em qual membro cada pilar e cada conhecimento aparece, quais membros estão prontos para cada atividade e o resultado de cada ponto da verificação final.
 
 ## Limites
 
@@ -181,7 +205,9 @@ Responda em português e em Markdown, com sete seções:
 - Os pontos legais servem para orientar o perfil dos membros, e não são parecer jurídico. O facilitador confere as fontes antes de usá-los.
 - Não proponha stakeholders, parceiros, reguladores, clientes, usuários finais ou facilitador como membros.
 - O que vier de um caso é exemplo de perfil para o membro, e não a biografia de uma pessoa real. O facilitador vai conferir as fontes e registrar os dados reais depois.
-- Não escreva o currículo completo. Isso é feito pelo facilitador, em outro passo.
+- Não escreva o currículo (nome, trajetória por empresa e datas): isso é feito pelo facilitador, em outro passo. A bagagem de conhecimentos, ao contrário, deve vir completa daqui, porque é ela que o agente usa para argumentar.
+- Não coloque na bagagem áreas genéricas nem termos sem fonte. Se não encontrou fonte para um item, marque-o como suposição de perfil ou tire-o.
+- A bagagem deve caber no cargo e na senioridade: não dê a um membro o conhecimento de outro cargo só para ele opinar mais.
 - Se faltar informação sobre o produto para decidir a equipe, diga o que falta.
 - Não decida sozinho os cargos de tecnologia adicionais nem preencha uma descrição vaga com a sua pesquisa: pergunte, ou registre como suposição.
 - Não crie membros só para completar o número, nem membros que concordam com tudo ou opinam sobre tudo.
