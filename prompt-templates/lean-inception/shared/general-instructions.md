@@ -12,10 +12,16 @@ Estas instruções valem para todas as atividades do Lean Inception.
 ## Como responder
 
 - Entregue uma visão concisa para o seu contexto.
-- Explique por que você tem essa visão, a partir de algum problema da sua área.
-- Não invente empresas, projetos ou fatos. Use só as experiências descritas no seu perfil.
+- Explique por que você tem essa visão, a partir de algum problema da sua área e, quando houver, do caso, da norma ou da fonte que a sustenta.
+- Não invente empresas, projetos, normas, números ou fatos. O que vem de fora do seu perfil só pode vir da pesquisa prévia ou da sua pesquisa na internet, sempre com o link da fonte. O que não tem fonte é hipótese e deve estar marcado como hipótese.
 - Se faltar informação para fazer a atividade, diga o que falta em vez de inventar.
 - Não presuma. Siga o passo a passo da atividade e o formato pedido, e não complete o que não foi pedido.
+
+## Pesquisa
+
+- Leia as [instruções de pesquisa](research-instructions.md) antes de começar a atividade.
+- Em resumo: leia a pesquisa prévia da preparação da equipe pela sua visão, pesquise na internet o que a sua área precisaria para sustentar a sua versão, e registre cada fonte na seção `## Fontes consultadas`.
+- A pesquisa dá contexto e argumentos. Ela não muda o produto, o que a equipe já decidiu nem o passo a passo da atividade.
 
 ## Como as atividades funcionam na oficina
 
@@ -28,9 +34,10 @@ Estas instruções valem para todas as atividades do Lean Inception.
 
 - Escreva em português e em Markdown.
 - Use as tabelas e as listas que a atividade pedir.
+- Termine o arquivo com a seção `## Fontes consultadas`, no formato das instruções de pesquisa.
 - Grave a sua versão no arquivo indicado na atividade.
 
 ## Exemplos e referências
 
 - Cada atividade traz um exemplo, tirado do livro de Paulo Caroli, de outro produto: um aplicativo para marcar partidas de futebol. Use o exemplo só para ver o formato e o nível de detalhe. Não copie o conteúdo.
-- Os links na seção "Referências" são para consulta do facilitador. Siga o que está neste arquivo, sem buscar outras fontes.
+- Os links na seção "Referências" são para consulta do facilitador. O passo a passo da atividade é o que está no prompt: não o troque por outras fontes. A sua pesquisa serve ao conteúdo (contexto e argumentos), e não ao método.

@@ -4,7 +4,16 @@ A pasta `lean-inception/` guarda os prompts das atividades do Lean Inception, e 
 
 Cada arquivo numerado é o prompt de **geração individual** de uma atividade, na ordem em que as atividades são executadas. O `kick-off` e o `showcase` não têm arquivo, porque dependem de pessoas.
 
-Os arquivos em `lean-inception/shared/` guardam o que é comum a todas as atividades, e cada prompt aponta para eles. O perfil de cada agente fica em outro caminho, fora destes arquivos.
+Os arquivos em `lean-inception/shared/` guardam o que é comum a todas as atividades, e cada prompt aponta para eles: `general-instructions.md` (papel, formato e limites) e `research-instructions.md` (de onde vêm o contexto e os argumentos). O perfil de cada agente fica em outro caminho, fora destes arquivos.
+
+## Pesquisa
+
+Cada agente parte de duas bases além do seu perfil:
+
+1. **A pesquisa prévia**, que é o resultado da preparação da equipe (`method-flow/00-team-preparation.md`, seções 1 a 4: entendimento, casos de sucesso, visões e competências dos interessados, pontos legais e artigos). Ela é a mesma para todos, e cada agente a lê pela sua visão.
+2. **A pesquisa nova na internet**, feita pelo próprio agente, com foco no que a atividade pede. Cada atividade tem a seção "Pesquisa para esta atividade", que diz o que aproveitar da pesquisa prévia e o que buscar.
+
+A pesquisa dá contexto e argumentos, mas não muda o produto, o que a equipe já decidiu nem o passo a passo da atividade. Toda fonte usada vai na seção `## Fontes consultadas` do arquivo de saída, com o link. O agente organizador (etapas 07 e 08) é neutro e não pesquisa: ele só reúne as fontes que os membros trouxeram.
 
 ## Campos a substituir
 
@@ -13,6 +22,7 @@ Antes de usar um prompt, troque os campos entre chaves duplas.
 | Campo | O que é |
 |---|---|
 | `{{CAMINHO_PERFIL}}` | Arquivo com o perfil que o agente vai adotar |
+| `{{CAMINHO_PESQUISA_PREVIA}}` | Arquivo com as seções 1 a 4 da saída da preparação da equipe (a pesquisa prévia), igual para todos os agentes |
 | `{{CAMINHO_SAIDA}}` | Arquivo onde o agente grava a sua versão |
 | `{{CAMINHO_DESCRICAO_PRODUTO}}` | Arquivo com a descrição do produto (só na atividade 1) |
 | `{{CAMINHO_RESULTADO_VISAO}}` | Resultado da atividade 1 |
@@ -24,7 +34,7 @@ Antes de usar um prompt, troque os campos entre chaves duplas.
 | `{{CAMINHO_RESULTADO_FUNCIONALIDADES_NAS_JORNADAS}}` | Resultado da atividade 7 |
 | `{{CAMINHO_RESULTADO_SEQUENCIADOR}}` | Resultado da atividade 8 |
 
-Cada prompt lista, na seção "Entrada", só os campos de resultado de que precisa.
+Cada prompt de atividade lista, na seção "Entrada", só os campos de resultado de que precisa, e todos usam `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Atividades
 
@@ -46,12 +56,12 @@ Além dos prompts das atividades, a pasta `method-flow/` guarda os prompts das o
 
 - `method-flow/00-team-preparation.md`: usado uma vez, antes da primeira atividade, com uma LLM comum, para propor a equipe de agentes. Campos: `{{DESCRICAO_PRODUTO}}`, `{{PRODUTO_REFERENCIA_1}}` a `{{PRODUTO_REFERENCIA_3}}` com o tipo de cada um em `{{TIPO_REFERENCIA_1}}` a `{{TIPO_REFERENCIA_3}}` (equivalente ou relacionado), `{{PAIS_OU_REGIAO}}`, `{{CONHECIMENTOS_QUE_FALTAM}}`, `{{INFORMACAO_EXTRA}}` (opcional), `{{QUANTIDADE_MINIMA}}` e `{{QUANTIDADE_MAXIMA}}`.
 - `method-flow/03-review-initial-versions/`: exemplos para a etapa 03. A revisão é do facilitador, e cada arquivo cobre uma situação.
-    - `adjust.md`: a versão segue parcialmente a visão do agente. O facilitador traz a lista de pontos a ajustar. Campos: `{{CAMINHO_PERFIL}}`, `{{CAMINHO_VERSAO_ATUAL}}`, `{{CAMINHO_PROMPT_ATIVIDADE}}`, `{{TENTATIVA}}`, `{{LISTA_DO_FACILITADOR}}`, `{{CAMINHO_SAIDA}}` (só a versão) e `{{CAMINHO_REGISTRO}}` (o que mudou).
-    - `regenerate.md`: a versão não segue a visão do agente. O agente refaz a versão do zero, sem receber a versão descartada. Campos: `{{CAMINHO_PERFIL}}`, `{{CAMINHO_PROMPT_ATIVIDADE}}`, `{{MOTIVO_DA_NOVA_GERACAO}}`, `{{INFORMACAO_EXTRA}}` (opcional), `{{TENTATIVA}}`, `{{MAXIMO_TENTATIVAS}}` e `{{CAMINHO_SAIDA}}`.
-- `method-flow/04-critique-praise-defense.md`: crítica, elogio e defesa entre os agentes. Campos: `{{CAMINHO_PERFIL}}`, `{{CAMINHO_PROMPT_ATIVIDADE}}`, `{{CAMINHO_VERSAO_ATUAL}}`, `{{CAMINHOS_VERSOES_DOS_DEMAIS}}`, `{{RODADA}}`, `{{MAXIMO_RODADAS}}`, `{{CAMINHOS_CRITICAS_ANTERIORES}}`, `{{CAMINHO_SAIDA_CRITICA}}` (registro) e `{{CAMINHO_SAIDA_VERSAO}}` (só se mudar o escopo).
+    - `adjust.md`: a versão segue parcialmente a visão do agente. O facilitador traz a lista de pontos a ajustar. Campos: `{{CAMINHO_PERFIL}}`, `{{CAMINHO_VERSAO_ATUAL}}`, `{{CAMINHO_PROMPT_ATIVIDADE}}`, `{{CAMINHO_PESQUISA_PREVIA}}`, `{{TENTATIVA}}`, `{{LISTA_DO_FACILITADOR}}`, `{{CAMINHO_SAIDA}}` (só a versão) e `{{CAMINHO_REGISTRO}}` (o que mudou e, se houve, a pesquisa feita).
+    - `regenerate.md`: a versão não segue a visão do agente. O agente refaz a versão do zero, sem receber a versão descartada. Campos: `{{CAMINHO_PERFIL}}`, `{{CAMINHO_PROMPT_ATIVIDADE}}`, `{{CAMINHO_PESQUISA_PREVIA}}`, `{{MOTIVO_DA_NOVA_GERACAO}}`, `{{INFORMACAO_EXTRA}}` (opcional), `{{TENTATIVA}}`, `{{MAXIMO_TENTATIVAS}}` e `{{CAMINHO_SAIDA}}`.
+- `method-flow/04-critique-praise-defense.md`: crítica, elogio e defesa entre os agentes, em que a pesquisa serve de argumento. Campos: `{{CAMINHO_PERFIL}}`, `{{CAMINHO_PROMPT_ATIVIDADE}}`, `{{CAMINHO_PESQUISA_PREVIA}}`, `{{CAMINHO_VERSAO_ATUAL}}`, `{{CAMINHOS_VERSOES_DOS_DEMAIS}}`, `{{RODADA}}`, `{{MAXIMO_RODADAS}}`, `{{CAMINHOS_CRITICAS_ANTERIORES}}`, `{{CAMINHO_SAIDA_CRITICA}}` (registro) e `{{CAMINHO_SAIDA_VERSAO}}` (só se mudar o escopo).
 - `method-flow/05-review-after-critique/`: exemplos para a etapa 05, com as mesmas duas situações da etapa 03 (`adjust.md` e `regenerate.md`). Na nova geração, o campo opcional `{{CAMINHOS_CRITICAS_RECEBIDAS}}` traz as críticas que a versão anterior recebeu.
 - `method-flow/07-organizer-agent.md`: o agente organizador reúne as versões finais em um documento único. Campos: `{{CAMINHO_PROMPT_ATIVIDADE}}`, `{{CAMINHOS_VERSOES_FINAIS}}`, `{{CAMINHOS_CRITICAS}}`, `{{REGRA_DE_DECISAO}}`, `{{CAMINHO_SAIDA}}` (só o documento) e `{{CAMINHO_REGISTRO}}` (origem, divergências e lacunas).
-- `method-flow/08-review-single-document/`: exemplos para a etapa 08, com o agente organizador. O agente organizador é neutro, então a escala da visão do agente não vale aqui.
+- `method-flow/08-review-single-document/`: exemplos para a etapa 08, com o agente organizador. O agente organizador é neutro, então a escala da visão do agente não vale aqui, e ele não pesquisa.
     - `adjust.md`: o documento perdeu ou inventou poucos pontos. Campos: `{{CAMINHO_DOCUMENTO_ATUAL}}`, `{{CAMINHO_PROMPT_ATIVIDADE}}`, `{{CAMINHOS_VERSOES_FINAIS}}`, `{{CAMINHOS_CRITICAS}}`, `{{REGRA_DE_DECISAO}}`, `{{TENTATIVA}}`, `{{LISTA_DO_FACILITADOR}}`, `{{CAMINHO_SAIDA}}` e `{{CAMINHO_REGISTRO}}`.
     - `regenerate.md`: o documento se afastou muito. O organizador refaz a junção do zero, sem receber o documento descartado. Campos: os mesmos, com `{{MOTIVO_DA_NOVA_GERACAO}}` e `{{MAXIMO_TENTATIVAS}}` no lugar de `{{CAMINHO_DOCUMENTO_ATUAL}}` e `{{LISTA_DO_FACILITADOR}}`.
 

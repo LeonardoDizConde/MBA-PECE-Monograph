@@ -116,7 +116,7 @@ Propor a composição de uma equipe de membros ativos para o Lean Inception dest
 9. Liste os **conhecimentos** que a concepção precisa cobrir, entre eles a segurança, os que faltam à equipe real e os que vieram dos pontos legais e dos artigos.
 10. Proponha de `{{QUANTIDADE_MINIMA}}` a `{{QUANTIDADE_MAXIMA}}` membros, todos com um cargo permitido e um pilar principal. Se houver três ou mais membros, cada pilar deve ter pelo menos um.
 11. Para cada membro, defina o cargo, o pilar, a senioridade, a experiência prévia (setor, porte e maturidade da empresa em que já atuou, a partir dos casos), os contatos de outras áreas (da empresa atual e de fora) e as especialidades. A senioridade e a competência devem combinar com a maturidade dos negócios que o membro representa.
-12. Para cada membro, defina também o seu contexto de decisão: o que ele prioriza, o que costuma questionar, o que está fora da sua área (e por isso ele não opina) e com qual outro membro tende a discordar, e por quê.
+12. Para cada membro, defina também o seu contexto de decisão: o que ele prioriza, o que costuma questionar, e o que está fora da sua área (e por isso ele não opina). **Não defina com quem cada membro discorda.** O conflito deve nascer da diferença de personalidade e da divergência de cargos entre os membros, e não de um par de discordância combinado de antemão.
 13. Dê a cada membro experiências e aptidões diversas e evite repetir as de outro membro. A experiência de cada um deve vir dos casos encontrados, e não de suposições, e deve ser coerente com o cargo e a senioridade.
 14. Distribua os conhecimentos da etapa 9 entre os membros. Se um conhecimento não couber em nenhum cargo permitido, coloque-o como experiência prévia de um membro, e não como um membro novo.
 15. Faça a verificação final descrita abaixo e corrija a equipe antes de responder.
@@ -134,12 +134,14 @@ Antes de responder, confira cada ponto e ajuste a equipe se algum falhar:
 - **Exigências do produto:** os pontos legais e os riscos encontrados nos artigos têm um membro que os conheça.
 - **Cobertura:** todo conhecimento que falta à equipe real e todo conhecimento da lista aparecem em pelo menos um membro.
 - **Coerência:** o cargo, a senioridade, a experiência prévia e as especialidades combinam entre si, e a experiência é plausível para esse cargo.
-- **Tensão:** existe pelo menos um par de membros que tende a discordar, para que a crítica entre eles tenha o que debater.
+- **Tensão:** as personalidades e os cargos dos membros divergem o bastante para que o conflito surja naturalmente entre eles (por exemplo, quem prioriza prazo contra quem prioriza qualidade), sem que nenhum par de discordância tenha sido definido de antemão.
 - **Foco:** nenhum membro é um generalista que opina sobre tudo.
 
 ## Resultado esperado
 
 Uma tabela com um membro por linha e, abaixo, uma justificativa curta da composição.
+
+As seções 1 a 4 da saída (o entendimento, os casos, as visões e competências dos interessados, e os pontos legais e artigos) serão gravadas e usadas como **pesquisa prévia** por todos os agentes nas atividades seguintes, cada um lendo-as pela sua visão. Por isso, cada caso, norma e artigo precisa ter o link da fonte.
 
 ## Formato da saída
 
@@ -173,9 +175,9 @@ Responda em português e em Markdown, com sete seções:
 
 6. `## Contexto de decisão de cada membro`, com uma tabela:
 
-| Membro | O que prioriza | O que costuma questionar | O que está fora da sua área | Tende a discordar de (e por quê) |
-|---|---|---|---|---|
-| | | | | |
+| Membro | O que prioriza | O que costuma questionar | O que está fora da sua área |
+|---|---|---|---|
+| | | | |
 
 7. `## Cobertura e verificação`, dizendo em qual membro cada pilar e cada conhecimento aparece, e o resultado de cada ponto da verificação final.
 

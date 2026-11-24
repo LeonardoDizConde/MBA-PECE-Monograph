@@ -8,7 +8,7 @@ Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
-Leia a descrição do produto em `{{CAMINHO_DESCRICAO_PRODUTO}}`.
+Leia a descrição do produto em `{{CAMINHO_DESCRICAO_PRODUTO}}` e a pesquisa prévia da preparação da equipe em `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo da atividade
 
@@ -46,6 +46,14 @@ O nosso produto: [diferença-chave].
 | diferentemente do | A alternativa da concorrência |
 | O nosso produto | A diferença-chave |
 
+## Pesquisa para esta atividade
+
+Siga as [instruções de pesquisa](shared/research-instructions.md). Aqui, a pesquisa serve para a visão não ser só uma opinião.
+
+- **Da pesquisa prévia:** os produtos de referência equivalentes mostram a "alternativa da concorrência" e como ela se posiciona. Os casos de sucesso mostram o que o negócio ganhou, que ajuda a pensar no "benefício-chave". Os perfis de interessados mostram quem é o "cliente final" e o problema que ele sente. Escolha o que a sua visão enxerga: quem é de negócio olha o valor e o posicionamento, quem é de usuário olha o problema de quem usa, quem é técnico olha o que torna a diferença viável.
+- **Na internet:** como os produtos de referência se descrevem em seus próprios sites e documentos, que problema do público aparece em dados ou pesquisas recentes, e que diferença de fato separa o produto das alternativas.
+- **Como usar:** a pesquisa sustenta as lacunas "cujo", "que" e "diferentemente do". Ela não escolhe o nome, a categoria nem o cliente por você, e não muda o que a descrição do produto diz.
+
 ## Resultado esperado
 
 - As sete lacunas preenchidas.
@@ -67,15 +75,17 @@ o nosso produto maximiza as chances de acontecimento das partidas.
 
 ## Formato da saída
 
-Grave em `{{CAMINHO_SAIDA}}` um arquivo com duas seções:
+Grave em `{{CAMINHO_SAIDA}}` um arquivo com três seções:
 
-1. `## Lacunas`, com a tabela acima preenchida.
-2. `## Frase da visão`, com a frase única e homogênea.
+1. `## Lacunas`, com a tabela acima preenchida e, ao lado do que usa uma fonte, o número dela entre colchetes.
+2. `## Frase da visão`, com a frase única e homogênea, sem números de fonte dentro dela.
+3. `## Fontes consultadas`, como pedem as instruções de pesquisa.
 
 ## Limites
 
 - A frase da visão deve ser um único parágrafo, curto.
 - Use só o que for coerente com o seu perfil e com a descrição do produto.
+- Não escreva a frase com o tom de um texto de marketing de um produto de referência.
 
 ## Referências (para consulta do facilitador)
 

@@ -8,7 +8,7 @@ Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
-Leia as jornadas em `{{CAMINHO_RESULTADO_JORNADAS}}` e as funcionalidades associadas a elas, com cores e marcações, em `{{CAMINHO_RESULTADO_FUNCIONALIDADES_NAS_JORNADAS}}`.
+Leia as jornadas em `{{CAMINHO_RESULTADO_JORNADAS}}` e as funcionalidades associadas a elas, com cores e marcações, em `{{CAMINHO_RESULTADO_FUNCIONALIDADES_NAS_JORNADAS}}`. Leia também a pesquisa prévia da preparação da equipe em `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo da atividade
 
@@ -78,6 +78,14 @@ As ondas têm tamanho parecido, então basta estimar uma amostra de duas ou trê
 |---|---|---|---|
 | | | | |
 
+## Pesquisa para esta atividade
+
+Siga as [instruções de pesquisa](shared/research-instructions.md). Aqui, a pesquisa serve para as dependências, os prazos e os custos não serem só um palpite.
+
+- **Da pesquisa prévia:** os casos mostram em quanto tempo e com que etapas produtos de referência chegaram ao mercado, e os pontos legais mostram o que precisa estar pronto antes (credenciamento, certificação, autorização, auditoria). Leia pela sua visão: o negócio olha o que gera valor primeiro, o usuário olha o que entrega uma experiência completa cedo, o técnico olha as dependências, o esforço e o risco de cada onda.
+- **Na internet:** dependências técnicas e externas das funcionalidades (padrões, serviços, órgãos), prazos de processos regulatórios, relatos de tempo de implementação de soluções parecidas e referências de custo.
+- **Como usar:** as fontes sustentam a regra 6 (dependência), o lugar das funcionalidades com dependência externa e a estimativa de tempo. Um prazo de órgão ou de norma vira item do cronograma, e não tarefa de desenvolvimento. Uma referência de mercado de tempo ou de custo é **referência**, rotulada como tal, e nunca substitui o custo da equipe, que continua só valendo se o perfil ou a descrição do produto o trouxerem.
+
 ## Resultado esperado
 
 - O sequenciador com as ondas, respeitando as seis regras, e o MVP e os incrementos identificados.
@@ -109,13 +117,13 @@ Exemplo de estimativa por amostragem, de outro time: cada tarefa foi estimada, e
 
 ## Formato da saída
 
-Grave em `{{CAMINHO_SAIDA}}` um arquivo com as seções `## Sequenciador` (a tabela de ondas e uma frase por onda dizendo como as regras foram respeitadas), `## MVP e incrementos`, `## Tarefas da amostra` (a tabela de tarefas) e `## Esforço, tempo e custo` (a média por onda e a projeção).
+Grave em `{{CAMINHO_SAIDA}}` um arquivo com as seções `## Sequenciador` (a tabela de ondas e uma frase por onda dizendo como as regras foram respeitadas), `## MVP e incrementos`, `## Tarefas da amostra` (a tabela de tarefas), `## Esforço, tempo e custo` (a média por onda e a projeção) e `## Fontes consultadas`. Marque com o número da fonte, entre colchetes, a dependência, o prazo ou a referência que usa uma.
 
 ## Limites
 
 - Respeite as seis regras em cada onda e diga se alguma não pôde ser respeitada.
 - Use só os tamanhos P, M e G, e XP ou XG se for realmente necessário.
-- Não invente o custo da equipe: se faltar, diga que falta.
+- Não invente o custo da equipe: se faltar, diga que falta. Uma referência de mercado com fonte pode aparecer ao lado, rotulada como referência.
 
 ## Referências (para consulta do facilitador)
 

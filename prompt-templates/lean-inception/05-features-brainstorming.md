@@ -8,7 +8,7 @@ Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
-Leia os objetivos do negócio em `{{CAMINHO_RESULTADO_PRODUTO}}`, as personas em `{{CAMINHO_RESULTADO_PERSONAS}}` e as jornadas em `{{CAMINHO_RESULTADO_JORNADAS}}`. Nesta ordem da agenda, o brainstorming vem logo depois das jornadas, então use as jornadas para guiar as funcionalidades.
+Leia os objetivos do negócio em `{{CAMINHO_RESULTADO_PRODUTO}}`, as personas em `{{CAMINHO_RESULTADO_PERSONAS}}` e as jornadas em `{{CAMINHO_RESULTADO_JORNADAS}}`. Nesta ordem da agenda, o brainstorming vem logo depois das jornadas, então use as jornadas para guiar as funcionalidades. Leia também a pesquisa prévia da preparação da equipe em `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo da atividade
 
@@ -44,6 +44,14 @@ Se uma funcionalidade não atender às necessidades de nenhuma persona, descarte
 | Persona 1 | | | |
 | Persona 2 | | | |
 
+## Pesquisa para esta atividade
+
+Siga as [instruções de pesquisa](shared/research-instructions.md). Aqui, a pesquisa serve para não esquecer funcionalidades que o domínio exige e para não inventar as que ninguém precisa.
+
+- **Da pesquisa prévia:** as funcionalidades dos produtos de referência (equivalentes e relacionados) são fontes de ideias, e os pontos legais e os artigos mostram funcionalidades que o produto precisa ter por obrigação ou por boa prática (por exemplo, consentimento, revogação, acessibilidade, registro). Leia pela sua visão: o negócio procura o que gera valor e atende à regra, o usuário procura o que tira o atrito, o técnico procura o que o domínio exige e o que sustenta as outras funcionalidades.
+- **Na internet:** a documentação e os guias dos produtos de referência, os requisitos de normas e padrões aplicáveis, e boas práticas de produtos do mesmo tipo.
+- **Como usar:** uma funcionalidade que veio de uma fonte só entra se atender a uma persona e a um objetivo da matriz, como qualquer outra. A fonte diz que a funcionalidade existe ou que é exigida, e a matriz diz se ela vale para este produto. Não copie a lista de um produto de referência.
+
 ## Resultado esperado
 
 - A ordem de prioridade dos objetivos e das personas.
@@ -70,13 +78,14 @@ Funcionalidades levantadas no exemplo:
 
 ## Formato da saída
 
-Grave em `{{CAMINHO_SAIDA}}` um arquivo com três seções: `## Prioridades` (os objetivos e as personas em ordem, com os "$" usados), `## Matriz` (a tabela acima preenchida) e `## Funcionalidades` (a lista final, uma por linha, descrita como uma ação do usuário).
+Grave em `{{CAMINHO_SAIDA}}` um arquivo com quatro seções: `## Prioridades` (os objetivos e as personas em ordem, com os "$" usados), `## Matriz` (a tabela acima preenchida), `## Funcionalidades` (a lista final, uma por linha, descrita como uma ação do usuário) e `## Fontes consultadas`. Marque com o número da fonte, entre colchetes, a funcionalidade que veio de uma, ou que ela justifica.
 
 ## Limites
 
 - Use de três a quatro objetivos e de três a quatro personas, no máximo.
 - Descreva cada funcionalidade como uma ação ou interação do usuário, de forma simples.
 - Não repita funcionalidades.
+- Não leve uma funcionalidade só porque um produto de referência a tem.
 
 ## Referências (para consulta do facilitador)
 

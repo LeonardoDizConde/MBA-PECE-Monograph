@@ -8,7 +8,7 @@ Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
-Leia a visão do produto em `{{CAMINHO_RESULTADO_VISAO}}`.
+Leia a visão do produto em `{{CAMINHO_RESULTADO_VISAO}}` e a pesquisa prévia da preparação da equipe em `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo da atividade
 
@@ -53,6 +53,14 @@ Na oficina, as categorias viram linhas de um quadro e as colunas são os níveis
 |---|---|
 | | |
 
+## Pesquisa para esta atividade
+
+Siga as [instruções de pesquisa](shared/research-instructions.md). Aqui, a pesquisa ajuda a traçar a fronteira do produto e a defender as trocas dos trade-offs.
+
+- **Da pesquisa prévia:** o que os produtos de referência fazem e deixam de fazer (equivalentes e relacionados) ajuda a ver o que é e o que não é. Os pontos legais mostram o que o produto é obrigado a fazer ou a não fazer. Os artigos mostram riscos e trocas conhecidas do domínio, como o equilíbrio entre segurança e facilidade de uso. Leia pela sua visão: o negócio olha o valor e o limite do escopo, o usuário olha o atrito, o técnico olha o custo e o risco de cada escolha.
+- **Na internet:** a documentação e as páginas dos produtos de referência, para confirmar o que eles dizem que fazem e que não fazem; as exigências oficiais que limitam o escopo; e estudos ou relatos sobre os trade-offs que você vai ordenar.
+- **Como usar:** uma obrigação legal ou um padrão pode justificar um "faz" ou um "não faz", e uma fonte pode sustentar a ordem dos trade-offs. Não copie as funcionalidades de um produto de referência para o "faz" só porque ele as tem, e não transforme uma sugestão de artigo em decisão do produto.
+
 ## Resultado esperado
 
 - Os quatro quadrantes preenchidos e agrupados.
@@ -79,7 +87,7 @@ O livro não traz uma tabela de trade-offs preenchida. Siga o formato da tabela 
 
 ## Formato da saída
 
-Grave em `{{CAMINHO_SAIDA}}` um arquivo com três seções: `## É, não é, faz e não faz` (com o nome do produto e a tabela), `## Objetivos` (uma lista numerada com os três objetivos) e `## Trade-offs` (com a tabela).
+Grave em `{{CAMINHO_SAIDA}}` um arquivo com quatro seções: `## É, não é, faz e não faz` (com o nome do produto e a tabela), `## Objetivos` (uma lista numerada com os três objetivos), `## Trade-offs` (com a tabela) e `## Fontes consultadas`. Nas três primeiras, marque com o número da fonte, entre colchetes, o item que usa uma.
 
 ## Limites
 
@@ -87,6 +95,7 @@ Grave em `{{CAMINHO_SAIDA}}` um arquivo com três seções: `## É, não é, faz
 - Não repita a mesma característica em áreas diferentes.
 - Escreva exatamente três objetivos.
 - Não repita níveis de importância nos trade-offs.
+- Uma fonte sustenta um item, mas não o torna uma característica do produto sem a sua decisão.
 
 ## Referências (para consulta do facilitador)
 

@@ -8,7 +8,7 @@ Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
-Leia as funcionalidades em `{{CAMINHO_RESULTADO_FUNCIONALIDADES}}`.
+Leia as funcionalidades em `{{CAMINHO_RESULTADO_FUNCIONALIDADES}}` e a pesquisa prévia da preparação da equipe em `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo da atividade
 
@@ -48,6 +48,14 @@ Anote, para cada funcionalidade, o que ajudou a decidir, como dúvidas, premissa
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
+## Pesquisa para esta atividade
+
+Siga as [instruções de pesquisa](shared/research-instructions.md). Esta é a atividade em que a pesquisa mais muda a resposta, porque a confiança de um membro depende do que ele sabe. Uma funcionalidade que parecia vermelha por falta de conhecimento pode virar amarela ou verde depois de uma boa fonte, e o contrário também.
+
+- **Da pesquisa prévia:** os casos mostram o que já foi construído e com que resultado, os pontos legais mostram o que é obrigatório e o que pode barrar a funcionalidade, e os artigos mostram riscos e boas práticas. Leia pela sua visão: o técnico avalia a confiança técnica e o esforço, o negócio avalia o valor e a confiança sobre o que o negócio e os usuários querem, o usuário avalia a aprovação (os corações) e a confiança sobre o que eles querem.
+- **Na internet:** para a **confiança técnica e o esforço**, padrões, bibliotecas, maturidade da tecnologia e implementações parecidas; para o **valor de negócio**, evidências de adoção, de ganho ou de custo em casos parecidos; para o **valor de UX**, estudos de usabilidade e relatos de usuários; para o **risco**, exigências legais e de segurança que a funcionalidade traz.
+- **Como usar:** a fonte sustenta uma cor ou uma marcação, e o link vai nas anotações da funcionalidade. Se a fonte mostrar que ninguém consegue fazer isso hoje, ou que é proibido, isso baixa a confiança. Se você não encontrou nada, a confiança continua sendo a que você tem, e a anotação diz "não encontrei fonte". Não suba uma cor ou uma marcação só porque um produto de referência tem a funcionalidade: ter não é o mesmo que ter funcionado.
+
 ## Resultado esperado
 
 Todas as funcionalidades coloridas e marcadas, cada uma com as anotações que explicam as marcações. Por exemplo, uma funcionalidade pode ter esforço médio, valor de UX alto, valor de negócio baixo e confiança alta.
@@ -69,12 +77,13 @@ Anotações do exemplo, escritas no verso do cartão: "usar a API do Google para
 
 ## Formato da saída
 
-Grave em `{{CAMINHO_SAIDA}}` um arquivo com a tabela acima preenchida e, abaixo, uma seção `## Funcionalidades de risco altíssimo` com as vermelhas com "X" e o que fazer com cada uma (dividir, esclarecer ou descartar).
+Grave em `{{CAMINHO_SAIDA}}` um arquivo com a tabela acima preenchida e, abaixo, uma seção `## Funcionalidades de risco altíssimo` com as vermelhas com "X" e o que fazer com cada uma (dividir, esclarecer ou descartar), e termine com `## Fontes consultadas`. Na coluna "Anotações", marque com o número da fonte, entre colchetes, o que ela sustenta.
 
 ## Limites
 
 - Use apenas as cores verde, amarelo e vermelho, e as escalas de três níveis.
 - Registre a sua opinião e as suas anotações, sem inventar dados.
+- Avalie só o que a sua área pode avaliar: a sua pesquisa não faz de você especialista no eixo dos outros.
 - Não leve adiante a funcionalidade vermelha com "X".
 
 ## Referências (para consulta do facilitador)

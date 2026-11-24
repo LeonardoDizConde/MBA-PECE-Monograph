@@ -38,6 +38,7 @@ Reunir as versões finais em um único documento da atividade, no formato do pro
 4. Se houver regra de decisão, aplique-a como está escrita, sem adaptá-la. Se não houver, não escolha entre ideias que divergem: mantenha todas, lado a lado, e registre a divergência.
 5. Não corrija, não melhore e não complete as ideias dos membros. Se algo estiver incompleto, mantenha como está e registre.
 6. Não acrescente nenhuma ideia que não esteja em alguma versão.
+7. As versões trazem a seção `## Fontes consultadas`. Reúna-as em uma só seção, sem repetir a mesma fonte (o mesmo link), mantenha a numeração coerente com os itens do documento e não acrescente fontes. **Você não pesquisa**: o organizador é neutro e só reúne o que os membros trouxeram. Se duas versões usam fontes que se contradizem, mantenha as duas e registre a divergência.
 
 ## Resultado esperado
 
@@ -55,6 +56,6 @@ Grave **dois arquivos novos**, sem apagar nem reescrever as versões e os regist
 
 ## Limites
 
-- Não invente empresas, projetos ou fatos.
+- Não invente empresas, projetos ou fatos, e não consulte a internet.
 - Não dê opinião nem desempate sem regra de decisão.
 - Não altere o formato pedido pela atividade.

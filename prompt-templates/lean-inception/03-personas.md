@@ -8,7 +8,7 @@ Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
-Leia a visão do produto em `{{CAMINHO_RESULTADO_VISAO}}` e o resultado da atividade anterior em `{{CAMINHO_RESULTADO_PRODUTO}}`, com os objetivos do negócio.
+Leia a visão do produto em `{{CAMINHO_RESULTADO_VISAO}}` e o resultado da atividade anterior em `{{CAMINHO_RESULTADO_PRODUTO}}`, com os objetivos do negócio. Leia também a pesquisa prévia da preparação da equipe em `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo da atividade
 
@@ -55,7 +55,15 @@ O mapa de empatia é um modelo visual para identificar e entender uma persona, c
 - Um conjunto de personas que representa os diferentes tipos de usuários.
 - O mapa de empatia de cada persona.
 
-As personas são uma construção inicial, e não definitiva. Elas devem ser baseadas no que se sabe sobre os usuários. Se não houver dados nem pesquisa sobre eles, deixe explícito que a descrição é uma hipótese e que precisa ser revisada quando houver mais conhecimento.
+As personas são uma construção inicial, e não definitiva. Elas devem ser baseadas no que se sabe sobre os usuários, e agora esse conhecimento inclui a pesquisa prévia e a sua pesquisa na internet (veja a seção abaixo). O que continuar sem fonte, deixe explícito que é uma hipótese e que precisa ser revisada quando houver mais conhecimento.
+
+## Pesquisa para esta atividade
+
+Siga as [instruções de pesquisa](shared/research-instructions.md). Aqui, a pesquisa serve para as personas representarem pessoas reais, e não só o que você imagina delas.
+
+- **Da pesquisa prévia:** as pessoas interessadas dos casos de sucesso e a tabela de visões e competências mostram quem usa produtos como este, em que nível de maturidade e conhecimento, e o que valoriza e teme. Use-as para variar as personas por maturidade, e não só por papel. Leia pela sua visão: o usuário olha as necessidades e o contexto de vida, o negócio olha quem gera valor e quem decide, o técnico olha os recursos e os dispositivos que a persona tem.
+- **Na internet:** dados públicos sobre o público do produto (pesquisas de uso de tecnologia, de acessibilidade, de adoção, estatísticas oficiais), relatos de usuários de produtos de referência e estudos sobre as dores desse público.
+- **Como usar:** cada característica da persona que vier de uma fonte leva o número dela. O que for imaginado continua sendo hipótese e vai para a lista `## Hipóteses`. Não use o nome ou a história de uma pessoa real como persona, e não crie persona para um perfil que não aparece nas fontes nem nos objetivos.
 
 ## Exemplo
 
@@ -74,13 +82,14 @@ O livro não traz um mapa de empatia preenchido. Siga o formato da tabela da par
 
 ## Formato da saída
 
-Grave em `{{CAMINHO_SAIDA}}` um arquivo com uma seção `## Persona: <apelido>` para cada persona, contendo a tabela de quadrantes e a tabela do mapa de empatia, e uma lista final `## Hipóteses` com o que foi assumido sem dados.
+Grave em `{{CAMINHO_SAIDA}}` um arquivo com uma seção `## Persona: <apelido>` para cada persona, contendo a tabela de quadrantes e a tabela do mapa de empatia, uma lista `## Hipóteses` com o que foi assumido sem dados e a seção `## Fontes consultadas`. Marque com o número da fonte, entre colchetes, cada item das tabelas que usa uma.
 
 ## Limites
 
 - Crie só as personas que fazem sentido para o produto e para os objetivos.
 - Seja conciso em cada campo, em itens curtos.
 - Não invente dados de pesquisa: o que não tem fonte é uma hipótese.
+- Uma persona é um tipo de usuário, e não uma pessoa real: não copie uma pessoa de um caso.
 
 ## Referências (para consulta do facilitador)
 

@@ -8,7 +8,7 @@ Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
-Leia as jornadas em `{{CAMINHO_RESULTADO_JORNADAS}}` e as funcionalidades, com as cores e as marcações, em `{{CAMINHO_RESULTADO_REVISAO}}`.
+Leia as jornadas em `{{CAMINHO_RESULTADO_JORNADAS}}` e as funcionalidades, com as cores e as marcações, em `{{CAMINHO_RESULTADO_REVISAO}}`. Leia também a pesquisa prévia da preparação da equipe em `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo da atividade
 
@@ -35,6 +35,14 @@ Quando surgir uma funcionalidade nova, marque-a como na revisão anterior (cor, 
 | Jornada | Passo | Funcionalidade | Identificadores (J e F) |
 |---|---|---|---|
 | | | | |
+
+## Pesquisa para esta atividade
+
+Siga as [instruções de pesquisa](shared/research-instructions.md). Aqui, a pesquisa é curta e serve só para conferir se falta alguma funcionalidade nos passos das jornadas.
+
+- **Da pesquisa prévia:** os pontos legais e os casos mostram etapas que quase sempre existem em produtos como este. Verifique se algum passo da jornada, com a sua visão, depende de algo que nenhuma funcionalidade cobre. Cada membro olha por onde a sua área passa: o técnico olha os passos de segurança, de dados e de integração; o usuário olha os passos em que a pessoa trava; o negócio olha os passos em que o valor se perde.
+- **Na internet:** só se um passo ficou sem funcionalidade e você precisa saber como um produto de referência ou uma norma o resolve, para decidir se cria um novo cartão.
+- **Como usar:** uma fonte pode justificar um novo cartão de funcionalidade ausente, que recebe cor e marcações como pede a atividade. Ela não faz uma funcionalidade sem jornada entrar nas jornadas, nem muda a jornada que a equipe escreveu.
 
 ## Resultado esperado
 
@@ -65,7 +73,7 @@ Os passos sem funcionalidade, marcados com "-", não são pontos de contato com 
 
 ## Formato da saída
 
-Grave em `{{CAMINHO_SAIDA}}` um arquivo com a tabela acima e as seções `## Funcionalidades ausentes` (cada uma com cor, esforço, valor de negócio e valor de UX) e `## Funcionalidades sem jornada`.
+Grave em `{{CAMINHO_SAIDA}}` um arquivo com a tabela acima e as seções `## Funcionalidades ausentes` (cada uma com cor, esforço, valor de negócio e valor de UX), `## Funcionalidades sem jornada` e `## Fontes consultadas`. Marque com o número da fonte, entre colchetes, a funcionalidade nova que veio de uma.
 
 ## Limites
 

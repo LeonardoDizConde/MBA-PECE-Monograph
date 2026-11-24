@@ -8,7 +8,7 @@ Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele.
 
 ## Entrada
 
-Leia as personas em `{{CAMINHO_RESULTADO_PERSONAS}}` e os objetivos do negócio em `{{CAMINHO_RESULTADO_PRODUTO}}`.
+Leia as personas em `{{CAMINHO_RESULTADO_PERSONAS}}` e os objetivos do negócio em `{{CAMINHO_RESULTADO_PRODUTO}}`. Leia também a pesquisa prévia da preparação da equipe em `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo da atividade
 
@@ -39,6 +39,14 @@ O nível de detalhe não deve ser alto nem baixo demais. A jornada é um passo a
 | 2 | |
 | Objetivo atingido | |
 
+## Pesquisa para esta atividade
+
+Siga as [instruções de pesquisa](shared/research-instructions.md). Aqui, a pesquisa serve para a jornada refletir o que as pessoas de fato fazem, sem supor que o produto já resolve o problema.
+
+- **Da pesquisa prévia:** os casos de sucesso mostram como pessoas e negócios chegaram ao objetivo com os produtos de referência, e os pontos legais mostram etapas que a jornada pode ter de passar (por exemplo, identificar-se, consentir ou provar algo). Leia pela sua visão: o usuário olha o que a pessoa sente e onde desiste, o negócio olha onde o valor aparece, o técnico olha onde há uma dependência ou um ponto de falha.
+- **Na internet:** como as pessoas atingem esse objetivo hoje, com as alternativas que já existem; onde elas travam ou abandonam; fluxos públicos dos produtos de referência; e estudos de usabilidade ou de pesquisa com usuários parecidos.
+- **Como usar:** descreva primeiro a jornada **sem** o produto, como a pessoa faz hoje, e use as fontes para os passos, as dores e as variações (a pessimista e a excepcional costumam sair delas). Os pontos legais entram como passos quando a pessoa precisa cumpri-los. Não copie o fluxo de um produto de referência como se fosse a jornada da persona.
+
 ## Resultado esperado
 
 Uma jornada para cada combinação relevante de persona e objetivo, com o ponto de partida, os passos em ordem e o objetivo atingido, e as variações priorizadas.
@@ -66,13 +74,14 @@ Outra jornada do mesmo exemplo: "Amigo do trabalho: aceita convite para uma part
 
 ## Formato da saída
 
-Grave em `{{CAMINHO_SAIDA}}` um arquivo com uma seção `## Jornada: <persona> e <objetivo>` para cada jornada, com a tabela acima e, quando houver, uma lista das variações (otimista, principal, excepcional) com o que muda em cada uma.
+Grave em `{{CAMINHO_SAIDA}}` um arquivo com uma seção `## Jornada: <persona> e <objetivo>` para cada jornada, com a tabela acima e, quando houver, uma lista das variações (otimista, principal, excepcional) com o que muda em cada uma. Marque com o número da fonte, entre colchetes, o passo ou a variação que usa uma. Termine com a seção `## Fontes consultadas`.
 
 ## Limites
 
 - Cada passo deve ser uma ação da persona, em uma frase curta.
 - Mantenha o nível de detalhe intermediário.
 - Escreva só as jornadas das personas e dos objetivos priorizados.
+- A pesquisa não pode acrescentar passos que a persona não daria, nem transformar a jornada em um manual do produto.
 
 ## Referências (para consulta do facilitador)
 
