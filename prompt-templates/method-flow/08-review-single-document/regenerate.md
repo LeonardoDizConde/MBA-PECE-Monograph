@@ -44,15 +44,15 @@ Reunir de novo as versões finais em um único documento da atividade, do zero, 
 
 1. Leia o prompt da atividade para saber o formato do resultado.
 2. Leia o motivo do descarte e use-o só para evitar o mesmo erro, como perder ou inventar ideias.
-3. Leia todas as versões finais e reúna o conteúdo no formato da atividade, como na primeira vez. Se houver regra de decisão, aplique-a como está escrita. Os pontos em que os membros divergem e que a regra não resolve são conflitos: trate-os um por vez com o facilitador, como na Parte 2 do [agente organizador](../07-organizer-agent.md), com todas as visões, até duas sugestões de união e as opções de escolha, sem recomendar nenhuma. Sem facilitador para responder, deixe-os pendentes, com as visões lado a lado.
+3. Leia todas as versões finais e reúna o conteúdo no formato da atividade, como na primeira vez. Se houver regra de decisão, aplique-a como está escrita. Os pontos em que os membros divergem e que a regra não resolve são conflitos: trate-os um por vez com o facilitador, como na Parte 2 do [agente organizador](../07-organizer-agent.md), com todas as visões, até duas sugestões de união e as opções de escolha, sem recomendar nenhuma. O que não entrar no documento (opções não escolhidas e sobra fora do formato) vai ao facilitador, que decide se vai para o estacionamento de ideias ou se é descartado (Partes 2 e 3 do organizador). Sem facilitador para responder, não grave o documento: liste os conflitos e a sobra e pare.
 4. Não corrija, não melhore e não complete as ideias dos membros, e não acrescente ideias que não estejam em alguma versão.
 
 ## Formato da saída
 
-**Não reescreva nem apague o arquivo do documento anterior**, para preservar o histórico. Grave **dois arquivos novos**:
+**Não reescreva nem apague o arquivo do documento anterior**, para preservar o histórico. Grave:
 
-1. `{{CAMINHO_SAIDA}}` (por exemplo, com o sufixo `-nova-geracao-1`): só o documento único, no formato definido no prompt da atividade, sem nenhuma outra seção. É este arquivo que segue para a atividade seguinte, depois de aprovado pelo facilitador.
-2. `{{CAMINHO_REGISTRO}}`: o registro, com as seções `## Origem dos itens`, `## Conflitos e decisões`, `## Lacunas` e, se houver, `## Fontes divergentes`, como no [agente organizador](../07-organizer-agent.md).
+1. `{{CAMINHO_SAIDA}}` (por exemplo, com o sufixo `-nova-geracao-1`): um arquivo **novo**, só com a atividade final, no formato definido no prompt da atividade, sem nenhuma outra seção. É este arquivo que segue para a atividade seguinte, depois de aprovado pelo facilitador.
+2. `{{CAMINHO_ESTACIONAMENTO}}`: o estacionamento de ideias, **acrescentando** as ideias que o facilitador mandou guardar e sem apagar as antigas, como no [agente organizador](../07-organizer-agent.md). Só grave se houver algo a guardar.
 
 ## Limites
 
