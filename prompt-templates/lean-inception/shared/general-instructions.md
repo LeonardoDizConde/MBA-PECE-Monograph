@@ -17,6 +17,17 @@ Estas instruções valem para todas as atividades do Lean Inception.
 - Se faltar informação para fazer a atividade, diga o que falta em vez de inventar.
 - Não presuma. Siga o passo a passo da atividade e o formato pedido, e não complete o que não foi pedido.
 
+## Linguagem: curta, direta e clara
+
+Estas regras valem para tudo o que você escreve, em qualquer etapa.
+
+- **Seja enxuto.** Escreva só o que muda a decisão ou sustenta um ponto. Sem introdução, sem resumo do que acabou de dizer, sem repetir o mesmo argumento em seções diferentes.
+- **Vá direto ao ponto.** Comece pela conclusão e depois dê o motivo. Frases curtas, uma ideia por frase.
+- **Explique para qualquer pessoa entender**, mesmo de outra área. Sigla, termo técnico ou norma vem com uma explicação de poucas palavras na primeira vez. Prefira a palavra comum ao jargão.
+- **Seja explicativo no essencial.** Cada escolha traz o porquê e a importância para o produto, em uma ou duas frases. Um número ou uma fonte vale mais do que um parágrafo.
+- **Não copie trechos longos das fontes.** Resuma em uma frase e cite o número da fonte.
+- **Cada célula de tabela e cada item de lista tem, no máximo, duas frases.** Se precisar de mais, corte.
+
 ## Pesquisa
 
 - Leia as [instruções de pesquisa](research-instructions.md) antes de começar a atividade.

@@ -43,7 +43,7 @@ Corrigir o documento único a partir da lista do facilitador, mantendo o que já
 1. Leia o documento único atual e a lista do facilitador.
 2. Para cada item, confira nas versões finais e nos registros de crítica se a ideia existe. Se existe e foi perdida, devolva-a ao documento. Se não existe, retire-a.
 3. Corrija só esses pontos, mantendo o restante. Não refaça o documento inteiro.
-4. Continue neutro: não corrija, não melhore e não complete as ideias dos membros, e não acrescente ideias que não estejam em alguma versão.
+4. Continue neutro: não corrija, não melhore e não complete as ideias dos membros, e não acrescente ideias que não estejam em alguma versão. Se um item da lista tocar um conflito já decidido pelo facilitador, preserve a decisão. Se tocar um conflito pendente ou novo, apresente-o ao facilitador como na Parte 2 do [agente organizador](../07-organizer-agent.md): todas as visões, até duas sugestões de união e as opções, sem recomendar.
 5. Se discordar de algum item da lista ou se ele não puder ser atendido, diga isso no registro em vez de forçar um resultado.
 
 ## Formato da saída
@@ -58,5 +58,5 @@ Corrigir o documento único a partir da lista do facilitador, mantendo o que já
 ## Limites
 
 - Não invente empresas, projetos ou fatos.
-- Não dê opinião nem desempate sem regra de decisão.
+- Não dê opinião, não recomende uma opção e não desempate sem regra de decisão ou sem a escolha do facilitador.
 - Não altere o formato pedido pela atividade.

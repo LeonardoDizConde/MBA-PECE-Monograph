@@ -44,7 +44,7 @@ Reunir de novo as versões finais em um único documento da atividade, do zero, 
 
 1. Leia o prompt da atividade para saber o formato do resultado.
 2. Leia o motivo do descarte e use-o só para evitar o mesmo erro, como perder ou inventar ideias.
-3. Leia todas as versões finais e reúna o conteúdo no formato da atividade, como na primeira vez. Se houver regra de decisão, aplique-a como está escrita. Se não houver, mantenha as ideias que divergem lado a lado.
+3. Leia todas as versões finais e reúna o conteúdo no formato da atividade, como na primeira vez. Se houver regra de decisão, aplique-a como está escrita. Os pontos em que os membros divergem e que a regra não resolve são conflitos: trate-os um por vez com o facilitador, como na Parte 2 do [agente organizador](../07-organizer-agent.md), com todas as visões, até duas sugestões de união e as opções de escolha, sem recomendar nenhuma. Sem facilitador para responder, deixe-os pendentes, com as visões lado a lado.
 4. Não corrija, não melhore e não complete as ideias dos membros, e não acrescente ideias que não estejam em alguma versão.
 
 ## Formato da saída
@@ -52,10 +52,10 @@ Reunir de novo as versões finais em um único documento da atividade, do zero, 
 **Não reescreva nem apague o arquivo do documento anterior**, para preservar o histórico. Grave **dois arquivos novos**:
 
 1. `{{CAMINHO_SAIDA}}` (por exemplo, com o sufixo `-nova-geracao-1`): só o documento único, no formato definido no prompt da atividade, sem nenhuma outra seção. É este arquivo que segue para a atividade seguinte, depois de aprovado pelo facilitador.
-2. `{{CAMINHO_REGISTRO}}`: o registro, com as seções `## Origem dos itens`, `## Divergências mantidas` e `## Lacunas`, como no [agente organizador](../07-organizer-agent.md).
+2. `{{CAMINHO_REGISTRO}}`: o registro, com as seções `## Origem dos itens`, `## Conflitos e decisões`, `## Lacunas` e, se houver, `## Fontes divergentes`, como no [agente organizador](../07-organizer-agent.md).
 
 ## Limites
 
 - Não invente empresas, projetos ou fatos.
-- Não dê opinião nem desempate sem regra de decisão.
+- Não dê opinião, não recomende uma opção e não desempate sem regra de decisão ou sem a escolha do facilitador.
 - Não altere o formato pedido pela atividade.

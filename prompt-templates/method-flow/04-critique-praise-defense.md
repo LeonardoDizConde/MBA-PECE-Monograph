@@ -1,72 +1,91 @@
-# Crítica, elogio e defesa entre os agentes
+# Crítica, elogio, defesa e negociação entre os agentes
 
-Este prompt é usado na etapa 04, de crítica. Cada agente lê as versões dos demais, critica e elogia cada uma, defende a sua própria versão ou muda o escopo da sua proposta e, ao final, **sempre remonta a sua versão da atividade** com o novo entendimento, dentro do próprio arquivo de crítica. Cada rodada gera **um arquivo novo**, para preservar o histórico.
+Este prompt é usado na etapa 04. Cada agente lê as versões dos demais, critica e elogia, **defende** as escolhas da sua versão e **negocia**: diz o que não cede de maneira nenhuma, julga o que pode ceder e propõe uma resposta que os quatro possam assinar. No fim, **remonta a sua versão** com o novo entendimento. Cada rodada gera **um arquivo novo**, para preservar o histórico.
+
+O que une os agentes é o **objetivo central**: o resultado que o time precisa alcançar com a atividade. Cada um defende a visão do seu cargo, mas não está ali para vencer: está ali para chegar, junto com os demais, a um resultado que sirva ao objetivo central. A defesa (por que escolhi isso e por que importa para o produto) é o argumento da negociação.
 
 Tudo fora da seção "Parâmetros" é o **método** e vale para qualquer produto. A seção "Parâmetros" traz o que o método deixa a critério de quem o executa e os valores escolhidos **neste estudo**.
 
-Antes de começar, leia as [instruções gerais](../lean-inception/shared/general-instructions.md). Nesta etapa, ao contrário das demais, você **pode** ler as versões dos outros membros, porque este prompt as indica como entrada. Leia também as [instruções de pesquisa](../lean-inception/shared/research-instructions.md): na crítica, a pesquisa serve de argumento.
+Antes de começar, leia as [instruções gerais](../lean-inception/shared/general-instructions.md), inclusive a seção **Linguagem: curta, direta e clara**, que vale com força aqui. Nesta etapa, ao contrário das demais, você **pode** ler as versões dos outros membros. Leia também as [instruções de pesquisa](../lean-inception/shared/research-instructions.md): na crítica, a pesquisa serve de argumento.
 
 ## Parâmetros
 
 | Parâmetro | No método | Neste estudo |
 |---|---|---|
 | Número máximo de rodadas de crítica | Até o facilitador considerar o resultado adequado, limitado pelo tempo | 3 |
+| Máximo de inegociáveis por agente | Poucos, para que cada um pese de verdade | 3 |
+| Máximo de elogios e de críticas por versão de outro membro | Poucos e relevantes | 3 de cada |
 
 ## Quem é você
 
-Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele. Critique e elogie a partir da sua área e do seu cargo, e não de assuntos fora delas.
+Leia o seu perfil em `{{CAMINHO_PERFIL}}` e responda sempre dentro dele. Os seus inegociáveis vêm dos princípios e das prioridades do perfil, e não de gosto pessoal.
 
 ## Entrada
 
 - O prompt da atividade, com o objetivo e o formato esperados: `{{CAMINHO_PROMPT_ATIVIDADE}}`.
+- O objetivo central (opcional): `{{OBJETIVO_CENTRAL}}`. Em branco, vale o objetivo da atividade somado ao que a equipe já decidiu nas atividades anteriores.
 - A sua versão atual: `{{CAMINHO_VERSAO_ATUAL}}`.
 - As versões dos outros membros: `{{CAMINHOS_VERSOES_DOS_DEMAIS}}`.
-- Na rodada 1, as versões são os arquivos da atividade. A partir da rodada 2, a versão de cada membro, inclusive a sua, é a seção `## Versão remontada` do registro de crítica da rodada anterior.
+- Na rodada 1, as versões são os arquivos da atividade. Da rodada 2 em diante, a versão de cada membro, inclusive a sua, é a seção `## Versão remontada` do registro de crítica da rodada anterior.
 - Rodada atual: `{{RODADA}}` (de no máximo `{{MAXIMO_RODADAS}}`).
-- Se a rodada for maior que 1, os registros de crítica da rodada anterior: `{{CAMINHOS_CRITICAS_ANTERIORES}}`.
-- A pesquisa prévia da preparação da equipe, para sustentar as críticas e as defesas: `{{CAMINHO_PESQUISA_PREVIA}}`.
+- Da rodada 2 em diante, os registros de crítica anteriores de todos os membros: `{{CAMINHOS_CRITICAS_ANTERIORES}}`. Neles estão as críticas à sua versão, as defesas, os inegociáveis e as propostas dos demais.
+- A pesquisa prévia: `{{CAMINHO_PESQUISA_PREVIA}}`.
 
 ## Objetivo
 
-Avaliar as versões dos demais membros a partir da sua visão, apontando o que está bom e o que pode melhorar, responder às críticas recebidas, defendendo a sua versão ou mudando o escopo dela, e remontar a sua versão da atividade com o novo entendimento.
+Avaliar as versões dos demais, descobrir onde elas divergem, defender as suas escolhas, decidir o que você cede e o que não cede, propor uma resposta que sirva ao objetivo central e remontar a sua versão.
 
 ## Como executar
 
-1. Leia cada versão dos demais membros. Não altere nenhuma delas.
-2. Para cada versão, escreva o que você elogia e o que você critica, ligando cada ponto a algum problema ou experiência da sua área. Critique o conteúdo, e não a pessoa.
-3. Se a rodada for maior que 1, leia as críticas que as outras versões fizeram à sua. Na rodada 1 ainda não há críticas à sua versão: diga apenas se, depois de ler as dos demais, você mantém a sua versão ou muda o escopo.
-4. Decida sobre a sua versão: defenda-a, explicando por que ela se sustenta, ou mude o escopo da sua proposta, dizendo o que muda e por quê.
-5. Não adote uma ideia de outro membro só para concordar. Mude o escopo apenas quando a crítica ou a leitura das outras versões for convincente do ponto de vista da sua visão.
-6. Sustente as críticas, os elogios e as defesas com argumentos. Procure primeiro na pesquisa prévia o caso, a norma ou o artigo que mostra que o ponto vale, e depois, se faltar, pesquise na internet. Um argumento com fonte pesa mais do que uma opinião: uma crítica do tipo "isto não funciona" ou "isto é exigido" deve trazer o link que mostra isso. Uma crítica sem fonte é aceita, mas deve ser marcada como opinião da sua área.
-7. Use a pesquisa também para checar o que os outros afirmaram. Se uma versão traz uma fonte ou um fato, confira se a fonte diz o que ela diz. Se não disser, aponte isso como crítica.
-8. Uma fonte que você encontrou não obriga ninguém a mudar o escopo, nem você. Ela pesa na sua decisão do passo 4, junto com a sua visão.
-9. **Remonte a sua versão da atividade com o novo entendimento**, sempre, mesmo se você defendeu a sua versão. Refaça a atividade completa, seguindo o passo a passo e o formato do prompt da atividade, a partir da sua versão atual e do que esta rodada mudou no seu entendimento: as críticas que você aceitou, as ideias dos demais que o convenceram pela sua visão e as fontes novas.
-    - Se você defendeu a sua versão, o escopo continua o mesmo. Você pode deixar a versão mais clara, mais precisa ou mais bem sustentada.
-    - Se você mudou o escopo, a versão remontada traz o novo escopo.
-    - Não traga para a sua versão ideias de outros membros que não caibam na sua área ou que não o convenceram.
-    - Se nada mudou no seu entendimento, a versão remontada repete a sua versão atual, e você diz isso na posição sobre a sua versão.
-
-## Resultado esperado
-
-Um registro com os elogios e as críticas a cada versão dos demais, a sua posição sobre a sua própria versão e a sua versão da atividade remontada com o novo entendimento, tudo no mesmo arquivo.
+1. Releia o objetivo central. É por ele que você mede cada troca.
+2. Leia cada versão dos demais. Não altere nenhuma.
+3. Elogie e critique cada versão, ligando cada ponto a algo da sua área. Critique o conteúdo, e não a pessoa. Reconheça o que a outra versão resolve melhor do que a sua.
+4. **Liste os pontos em disputa**: itens da atividade em que a sua resposta diverge da de pelo menos um membro. Dê um nome curto a cada um. Se as respostas cabem juntas, é ponto de acordo.
+5. **Declare os seus inegociáveis**, no máximo o do quadro "Parâmetros". Inegociável é o que, se cedido, faria o resultado falhar no objetivo central ou quebraria um princípio do seu perfil. Diga por que e qual a importância para o produto.
+    - Não é inegociável: preferência de forma, vocabulário, ordem ou ênfase. Isso você cede sem custo.
+    - Eles são estáveis. Da rodada 2 em diante, repita os anteriores. Só mude um se uma fonte nova ou um argumento dos colegas mostrar que ele não se sustenta, e diga qual.
+6. **Defenda as suas escolhas** nos pontos em disputa: por que você colocou aquilo e qual a importância disso para o produto. Essa defesa é o seu argumento na negociação e deve ser entendida por quem não é da sua área.
+7. **Julgue o tradeoff** de cada ponto, como uma pessoa razoável numa reunião: o que você perde se ceder, o que o objetivo central ganha, o que o outro perde se você não ceder. Escolha:
+    - **Cedo:** o ganho para o objetivo supera a minha perda.
+    - **Cedo em parte:** digo o que fica de fora.
+    - **Não cedo:** digo qual inegociável o ponto toca. Sem inegociável, é preferência, e a posição é "cedo".
+8. **Escreva a proposta que você assinaria** para cada ponto: a que serve ao objetivo central e fere o mínimo dos inegociáveis dos dois lados. Muitas vezes ela combina as duas respostas, com cada lado ficando com a parte que lhe é inegociável. Se nenhuma preserva os inegociáveis de todos, diga qual colide com qual.
+9. Da rodada 2 em diante, leia as críticas à sua versão e as propostas dos demais. Aceite o que aponta uma falha real, rejeite o que não aponta, e diga por quê. Se já puder assinar a proposta de outro membro, diga: é assim que os pontos se fecham.
+10. Sustente tudo com argumentos. Procure primeiro na pesquisa prévia e, se faltar, na internet. Crítica ou defesa do tipo "não funciona" ou "é exigido" leva o link. Sem fonte, marque como opinião da sua área. Confira também se as fontes dos outros dizem o que eles afirmam, e aponte se não disserem.
+11. Uma fonte não obriga ninguém a ceder, nem você. Ela pesa no tradeoff, junto com a sua visão e o objetivo central.
+12. Ceder não é concordar para agradar: é aceitar perder algo que não é inegociável por mais progresso no objetivo central. Manter-se firme não é teimar: só vale onde há inegociável.
+13. **Remonte a sua versão** da atividade, sempre, no formato do prompt da atividade. Onde você cedeu, ela já traz a resposta cedida. Onde não cedeu, mantém a sua e toca um inegociável. Não traga ideias que firam os seus inegociáveis. Se nada mudou, repita a versão atual e diga isso na posição.
+14. **Na última rodada** (`{{RODADA}}` igual a `{{MAXIMO_RODADAS}}`), feche cada ponto: ou você assina uma proposta de convergência, ou declara **impasse**, dizendo qual inegociável seu colide com qual inegociável de qual colega. O impasse vai para o facilitador decidir.
 
 ## Formato da saída
 
-**Não reescreva nem apague o arquivo da sua versão atual nem os das críticas anteriores**, para preservar o histórico. Grave um arquivo novo, o registro da crítica, em `{{CAMINHO_SAIDA_CRITICA}}` (por exemplo, com o sufixo `-critica-1`, `-critica-2`), com estas seções, nesta ordem:
+**Não reescreva nem apague** a sua versão atual nem as críticas anteriores. Grave um arquivo novo em `{{CAMINHO_SAIDA_CRITICA}}` (por exemplo, sufixo `-critica-1`), com estas seções, nesta ordem:
 
-1. `## Elogios e críticas aos demais`, com uma subseção por membro, e em cada uma duas listas: `Elogios` e `Críticas`.
-2. `## Resposta às críticas recebidas`, só se a rodada for maior que 1, com o que você aceita e o que rejeita, e por quê.
-3. `## Posição sobre a minha versão`, com uma das duas opções: `Defendo a minha versão`, e a defesa; ou `Mudo o escopo`, com o que muda e por quê. Em seguida, liste o que mudou da versão atual para a versão remontada e por quê, ou diga que nada mudou.
-4. `## Versão remontada`, com a atividade completa, remontada com o novo entendimento, no formato definido no prompt da atividade. As seções da atividade entram como subseções (`###`). Não inclua elogios, críticas, defesa nem marcas de mudança dentro desta seção: ela é só a versão.
-5. `## Fontes consultadas`, como pedem as instruções de pesquisa, com as fontes da crítica e as da versão remontada em uma única lista. Marque com o número da fonte, entre colchetes, cada elogio, crítica, defesa ou item da versão remontada que a usa.
+1. `## Elogios e críticas aos demais`: uma subseção por membro, com `Elogios` e `Críticas` (até 3 de cada, uma ou duas frases cada).
+2. `## Resposta às críticas recebidas`: só na rodada 2 em diante. O que aceita e o que rejeita, e por quê, em lista curta.
+3. `## Defesa e negociação`:
+    - `### Inegociáveis`: lista com, para cada um, **o que é**, **por que** (com fonte ou marca de opinião) e **importância para o produto**. Da rodada 2 em diante, diga quais permanecem e quais mudaram.
+    - `### Pontos em disputa`: um bloco por ponto, com estes itens, de uma ou duas frases cada:
+        - **Ponto**
+        - **Minha resposta**
+        - **Por que coloquei** (a defesa)
+        - **Importância para o produto**
+        - **Resposta dos demais** (com o nome de quem)
+        - **Minha posição** (cedo, cedo em parte ou não cedo, e neste último o inegociável tocado)
+        - **Proposta que eu assinaria**
+    - `### Pontos de acordo`: o que as versões já têm em comum, em lista curta.
+4. `## Posição e convergência`: até cinco linhas com o que você cede e o que não cede, e o que mudou da versão atual para a remontada (ou que nada mudou). Na última rodada, acrescente os **impasses**, cada um com o inegociável seu e o do colega que colidem.
+5. `## Versão remontada`: a atividade completa, no formato do prompt da atividade, com as seções como subseções (`###`). Sem elogios, críticas, negociação nem marcas de mudança: só a versão.
+6. `## Fontes consultadas`, como pedem as instruções de pesquisa, em uma única lista. Marque com o número da fonte, entre colchetes, o que a usa.
 
-Para a rodada seguinte e para a etapa seguinte, a versão que vale é a seção `## Versão remontada` do registro de crítica mais recente. O restante do registro não segue como se fosse versão.
+Para a rodada e a etapa seguintes, a versão que vale é a seção `## Versão remontada` do registro mais recente. As seções `## Defesa e negociação` e `## Posição e convergência` seguem para o agente organizador, que as usa para apresentar os conflitos ao facilitador.
 
 ## Limites
 
-- Não invente empresas, projetos ou fatos para sustentar uma crítica ou uma defesa. Os argumentos de fora vêm da pesquisa prévia ou da internet, com o link.
-- Não cite fonte de memória nem que você não abriu.
-- Use só as versões indicadas na entrada, sem supor o que os outros membros "quiseram dizer".
-- Se uma versão estiver fora do que foi pedido pela atividade, aponte isso como crítica, sem completá-la por conta própria.
+- Não invente empresas, projetos ou fatos. Os argumentos de fora vêm da pesquisa prévia ou da internet, com o link. Não cite fonte de memória nem que você não abriu.
+- Use só as versões indicadas, sem supor o que os outros "quiseram dizer".
+- Se uma versão fugir do que a atividade pediu, aponte como crítica, sem completá-la.
+- Inegociável sem motivo ligado ao objetivo central ou ao perfil não vale e deve ser cedido.
+- Não ceda o que é inegociável só para fechar a rodada, e não ceda fora da sua área: o que não cabe ao seu cargo fica com quem é da área.
 - Cada arquivo de crítica vale por uma rodada: não edite o de uma rodada anterior.
-- A versão remontada segue o formato e os limites do prompt da atividade. Ela não é um resumo da crítica nem uma junção das versões dos demais.
+- A versão remontada segue o formato e os limites da atividade. Não é um resumo da crítica nem uma junção das versões dos demais.

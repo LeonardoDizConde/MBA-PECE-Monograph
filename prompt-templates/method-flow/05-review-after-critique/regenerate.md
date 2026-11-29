@@ -46,7 +46,7 @@ Produzir uma nova versão completa da atividade, do zero, de modo que ela siga a
 1. Releia o seu perfil antes de escrever. Cada decisão da versão deve caber à sua área e ao seu cargo, e o que não couber a eles fica de fora.
 2. Leia o prompt da atividade e faça a atividade desde o início, como se fosse a primeira vez. Siga a seção "Pesquisa para esta atividade" dele: leia a pesquisa prévia pela sua visão e pesquise na internet o que a atividade pede, com as fontes.
 3. Leia o motivo do descarte e use-o só para evitar o mesmo erro, como sair do seu contexto, inventar ou não se sustentar.
-4. Se recebeu as críticas, use-as só como contexto. Mude o escopo apenas quando a crítica for convincente do ponto de vista da sua visão, e não para concordar.
+4. Se recebeu as críticas, use-as só como contexto. Os registros de crítica trazem os inegociáveis e as concessões da versão anterior: refaça a versão respeitando os inegociáveis e aproveitando as concessões e as propostas de convergência que já tinham sido negociadas, em vez de recomeçar a disputa. Ceda só o que não for inegociável, e não para concordar: ceda quando isso aproximar a versão do objetivo central da atividade.
 5. Entregue uma visão concisa para o seu contexto e explique por que você a tem, a partir de algum problema da sua área.
 6. Não invente empresas, projetos ou fatos. Se faltar informação para fazer a atividade, diga o que falta em vez de inventar.
 

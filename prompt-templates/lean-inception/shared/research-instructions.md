@@ -60,5 +60,6 @@ Você **pode e deve** pesquisar na internet para trazer contexto ou argumentos q
 |---|---|---|---|---|---|
 | 1 | | | | | |
 
-3. Se a pesquisa não trouxe nada útil para a atividade, escreva na seção "Nada encontrado que mude a atividade" e diga o que buscou. Isso também é um resultado.
+    Mantenha a tabela curta: "O que trouxe" em uma frase, e "Onde usei" só com o nome do item ou da seção.
+3. Se a pesquisa não trouxe nada útil para a atividade, escreva na seção "Nada encontrado que mude a atividade" e diga em uma linha o que buscou. Isso também é um resultado. Não relate buscas que falharam, a menos que isso mude o que a atividade conclui.
 4. O que não tem fonte continua sendo hipótese, e deve estar marcado como hipótese.

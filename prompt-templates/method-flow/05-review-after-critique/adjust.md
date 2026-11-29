@@ -38,7 +38,7 @@ Corrigir a sua versão a partir da lista do facilitador, sem perder o que já es
 2. Identifique quais pontos da versão cada item da lista atinge.
 3. Corrija só esses pontos, mantendo o restante. Não refaça a versão inteira.
    Se um item da lista pedir um argumento, um dado ou um contexto que faltou, procure-o primeiro na pesquisa prévia, lida pela sua visão, e depois na internet. Pesquise só para atender à lista, e não para ampliar a versão. Atualize a seção `## Fontes consultadas` da versão com as fontes novas.
-4. Continue dentro do seu perfil: a lista não autoriza falar de assuntos fora da sua área e do seu cargo.
+4. Continue dentro do seu perfil: a lista não autoriza falar de assuntos fora da sua área e do seu cargo. Preserve também os inegociáveis e as concessões que a sua versão já traz da etapa 04: um item da lista que os desfaça deve ser discutido no registro, e não atendido em silêncio.
 5. Se discordar de algum item da lista ou se ele não puder ser atendido, diga isso no registro em vez de forçar um resultado. Se faltar informação para atender, diga o que falta, sem inventar.
 
 ## Resultado esperado
