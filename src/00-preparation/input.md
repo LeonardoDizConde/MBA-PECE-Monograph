@@ -237,7 +237,7 @@ Responda em português e em Markdown, com oito seções. As quatro primeiras tra
 |---|---|---|---|---|
 | | | | | |
 
-8. `## Cobertura e verificação`, dizendo em qual membro cada pilar e cada conhecimento aparece, quais membros estão prontos para cada atividade e o resultado de cada ponto da verificação final.
+1. `## Cobertura e verificação`, dizendo em qual membro cada pilar e cada conhecimento aparece
 
 ## Limites
 

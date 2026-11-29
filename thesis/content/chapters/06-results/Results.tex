@@ -52,7 +52,71 @@ para esta execução, não para outro contexto.
 
 \section{Resultados por Atividade}
 
- [Texto.]
+\subsection{Visão do Produto}\label{sec:resultado-visao}
+
+Pelo livro~\cite{caroli2018}, o resultado esperado são as sete lacunas do
+modelo preenchidas e uma única frase de visão. Os quatro agentes preencheram as
+lacunas, mas o documento único ficou com quatro frases
+(Tabela~\ref{tab:resultado-visao}).
+
+\begin{tabela}{resultado-visao}{Resultado obtido e esperado na visão do
+        produto}{o autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{p{0.21\textwidth}p{0.17\textwidth}p{0.24\textwidth}p{0.26\textwidth}}
+        \toprule
+        Resultado obtido & Resultado esperado & Divergência & Causa provável \\ \midrule
+        Sete lacunas, com respostas lado a lado onde os agentes divergem
+                         & Sete lacunas, com uma resposta cada
+                         & Cliente final, problema, benefício e diferença-chave
+        com mais de uma resposta
+                         & Cada agente parte da própria visão, e a crítica não
+        mudou o cliente final de nenhum                                          \\ \midrule
+        Quatro frases, uma por agente
+                         & Uma frase única e homogênea
+                         & Não há frase única
+                         & O \emph{prompt} de crítica pede defender ou mudar o
+        escopo, e não chegar a uma visão comum, e ninguém decide entre as
+        versões                                                                  \\ \bottomrule
+    \end{tabular}
+\end{tabela}
+
+Não atingiu a expectativa a frase única. O cliente final não convergiu em
+nenhum momento: três agentes escolheram o titular e a PO escolheu o
+verificador, da versão individual à terceira rodada. Em todas as rodadas, os
+agentes defenderam a sua versão, com uma única exceção: a Arquiteta mudou o
+escopo na segunda rodada, na alternativa da concorrência, e não no cliente
+final. Como hipótese, a causa está no \emph{prompt} de crítica, que manda não
+adotar ideia alheia só para concordar e não pede uma visão comum, e na falta de
+um responsável pela decisão, pois o perfil de cada agente o faz apontar o que
+é de outra área em vez de decidir. Mais rodadas ajudariam pouco, já que os
+agentes repetiram nas três o mesmo argumento para manter o cliente. Como
+sugestão, a etapa~06 pode, nas atividades sem regra de decisão, pedir ao
+facilitador que escolha o ponto que divide os agentes, aqui o cliente final,
+antes da etapa~07, ou o \emph{prompt} de crítica da última rodada pode pedir a
+convergência.
+
+A crítica convergiu os detalhes. O nome, a categoria e o benefício principal são
+iguais nas quatro versões, e todas terminaram com a conferência pela assinatura
+do emissor até a AC Raiz da ICP-Brasil, que o UX Researcher tirou do centro da
+frase na primeira rodada e retomou depois das críticas da PO e da Arquiteta. O
+que divide os agentes, além do cliente final, é o que cada área destaca na
+diferença-chave e o bloqueio de tela para aparelhos sem biometria, proposto
+pelo Desenvolvedor, que contraria a descrição do produto e ficou como
+divergência.
+
+Os quatro agentes seguiram a sua visão antes e depois da crítica, e cada um
+indicou o que estava fora da sua área em vez de decidir por outro. A crítica
+serviu sobretudo para corrigir promessas que a fonte não sustentava, como a
+dispensa de nova captura de documento no banco e o ``menos risco a guardar'',
+e para marcar hipóteses. Atingiram o esperado os pontos acima, e superou o
+esperado a conferência das fontes entre os agentes, que corrigiu leituras
+erradas, como a de uma notícia que tratava os 20\% de vítimas de golpe como
+parte dos 32\% que sofreram tentativas. Foram feitas as 3 rodadas de crítica do
+limite, sem ajustes nem novas gerações. O documento único não perdeu nem
+inventou itens, e a falha que passa à atividade seguinte é a falta da frase
+única.
 
 \section{Considerações do Capítulo}
 

@@ -145,7 +145,7 @@ O trabalho tem quatro fases, em ordem: entender o produto, pesquisar o mercado e
     - **O conhecimento do domínio do produto.** O que ele sabe do tema por onde já passou, incluindo os negócios em que já atuou (por exemplo, banco, e-commerce, saúde ou governo): normas e padrões, ferramentas, casos, lições, riscos e debates da área. Parta dos casos, dos pontos legais e dos artigos já encontrados e aprofunde onde a bagagem ficar rasa.
 
     Organize a bagagem nas categorias da seção 6 da saída. Ela deve ser **específica e aplicável**: nomes de normas, padrões, métodos, ferramentas e conceitos, e não áreas genéricas como "segurança" ou "usabilidade". Cada item deve poder ser usado em uma decisão da oficina, e cada item vem de uma fonte com link ou é marcado como suposição de perfil. A **senioridade define a profundidade**: um sênior é referência em poucos temas, e um pleno domina o que executa e conhece de leve o que está ao lado. Marque cada conhecimento com um nível (referência, domina ou conhece) e registre também o que o membro conhece só de leve, para ele não opinar com firmeza onde não sabe.
-13. **Personalidade e contexto de decisão.** Para cada membro, defina também a sua **personalidade** (os traços marcantes, como discute e como decide, como reage sob pressão, o que o motiva e o que o irrita, e o estilo de comunicação) e o seu contexto de decisão: o que ele prioriza, o que costuma questionar, e o que está fora da sua área (e por isso ele não opina). A personalidade deve ser concreta e específica, com traços que mudem o jeito de argumentar, e não adjetivos vazios como "proativo" ou "comunicativo". **Não defina com quem cada membro discorda.** O conflito deve nascer da diferença de personalidade e da divergência de cargos entre os membros, e não de um par de discordância combinado de antemão.
+13. **Personalidade e contexto de decisão.** Para cada membro, defina também a sua **personalidade** (os traços marcantes, como discute e como decide, como reage sob pressão, o que o motiva e o que o irrita, e o estilo de comunicação) e o seu contexto de decisão: o que ele prioriza, o que costuma questionar, e o que está fora da sua área (e por isso ele não opina). Defina também **como ele reage à crítica**. Em cada rodada de crítica, o membro sempre remonta a sua versão da atividade com o novo entendimento, e o perfil precisa dizer o que o convence a mudar (um dado, uma norma, um teste, um argumento da sua área), o que ele defende mesmo sob crítica, e o quanto a sua versão costuma mudar de uma rodada para outra. A personalidade deve ser concreta e específica, com traços que mudem o jeito de argumentar, e não adjetivos vazios como "proativo" ou "comunicativo". **Não defina com quem cada membro discorda.** O conflito deve nascer da diferença de personalidade e da divergência de cargos entre os membros, e não de um par de discordância combinado de antemão.
 14. **Diversidade.** Dê a cada membro experiências, aptidões e bagagens diversas e evite repetir as de outro membro. A experiência de cada um deve vir dos casos encontrados, e não de suposições, e deve ser coerente com o cargo e a senioridade.
 15. **Distribuição.** Distribua os conhecimentos da etapa 9 entre os membros. Se um conhecimento não couber em nenhum cargo permitido, coloque-o como experiência prévia de um membro, e não como um membro novo.
 
@@ -164,6 +164,7 @@ Antes de responder, confira cada ponto e ajuste a equipe se algum falhar.
 - **Foco:** nenhum membro é um generalista que opina sobre tudo.
 - **Diferença:** se dois membros fossem trocados de lugar, as respostas deles mudariam? Se não, são parecidos demais, e um deles deve mudar de pilar, de experiência prévia ou de senioridade.
 - **Tensão:** as personalidades e os cargos dos membros divergem o bastante para que o conflito surja naturalmente entre eles (por exemplo, quem prioriza prazo contra quem prioriza qualidade), sem que nenhum par de discordância tenha sido definido de antemão.
+- **Reação à crítica:** cada membro tem definido o que o convence a mudar e o que ele defende, de modo que a versão remontada em cada rodada de crítica mude por argumento, e não para concordar. Os membros não reagem todos do mesmo jeito.
 
 **Conhecimento e fontes**
 
@@ -239,9 +240,9 @@ Responda em português e em Markdown, com oito seções. As quatro primeiras tra
 
 7. `## Personalidade e contexto de decisão de cada membro`, com uma tabela:
 
-| Membro | Personalidade e estilo | O que prioriza | O que costuma questionar | O que está fora da sua área |
-|---|---|---|---|---|
-| | | | | |
+| Membro | Personalidade e estilo | O que prioriza | O que costuma questionar | Como reage à crítica e remonta a sua versão | O que está fora da sua área |
+|---|---|---|---|---|---|
+| | | | | | |
 
 8. `## Cobertura e verificação`, dizendo em qual membro cada pilar e cada conhecimento aparece, quais membros estão prontos para cada atividade e o resultado de cada ponto da verificação final.
 

@@ -1,0 +1,4 @@
+- Colocar o que está me ajudando no dia a dia, experiencias com o trabalho no capitulo 7
+- comentar de usar modelo forte nas primeiras tasrefas pq é a ideia inicial
+- o organizador deve sugerir uma junção entre as falas, fazer ele passar 1 a 1 com sugestões.
+- colocar métricas excel, pensar nbo calculo por atividade vs por agente (fazer a conta por maior tempo)
