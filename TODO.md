@@ -203,3 +203,13 @@ Itens da revisão do orientador (PDF 2026-11-17-183333-rev) e notas próprias, p
   4. **Criar o `README.md` na raiz**, que hoje não existe: o que é o trabalho (título, autor, curso, orientador); o que é o método, em poucas linhas, com o BPMN (`thesis/assets/images/lean-inception-execucao.png`); o mapa das pastas (`prompt-templates/`, `src/`, `src/.agents/`, `thesis/`, `thesis-toolkit/`); como reproduzir uma atividade (que prompt usar, que campos `{{…}}` trocar, em que ordem rodar as etapas 01 a 09); onde está cada resultado; e como gerar o PDF (`make`).
   5. **READMEs por pasta**, para o leitor que chega pelo link de uma pasta: completar o `prompt-templates/README.md` com a tabela prompt x etapa do método x atividade, e criar um `src/README.md` com a tabela atividade x pasta x documento final (ex.: `product-vision.md`), os agentes e o significado dos arquivos `0A`, `0B`, `1 - individual`, `2 - critica` etc.
   6. **Garantir que o link continue válido**: o `\repositoriobase` aponta para `blob/main`, então fazer o merge de `chapter/metodology` na `main` antes da entrega; conferir que o repositório está público; e pensar em criar uma tag ou release (ex.: `v1.0-entrega`), ou um DOI no Zenodo, e citar essa versão fixa, para que o texto corresponda ao que o leitor encontra. Atualizar também o sumário e os comentários do `main.tex` que citam os apêndices.
+
+## Colocar um resumo do o que foi produzido em cada ATIVIDADE que eu rodei e executado
+ - uma sessão por atv
+
+
+## comentar do tempo aumentar dos organizadores
+
+
+
+OBS: NÃO EXAGERAR OU ENCHER LINGUIÇA, ATÉ 10 PÁGINAS!!! dISCUSSÃO COM ATÉ 3 PÁGINAS
