@@ -39,10 +39,13 @@
                 \href{#1/#2}{\urlpuro{#1/#2}}}%
         }}%
     \par\nopagebreak\nointerlineskip
-    \IfFileExists{#2}{%
+    % Caminho entre aspas e sem expandir os acentos: aceita nomes com espaço e
+    % acento, como "... - revisão 1.md".
+    \edef\arquivomdcaminho{"\detokenize{#2}"}%
+    \IfFileExists{\arquivomdcaminho}{%
         \VerbatimInput[breaklines=true, breakafter={/-}, breaksymbolleft={},
             fontsize=\normalsize, fontfamily=phv,
-            frame=leftline, rulecolor=\color{black!35}, framesep=3mm]{#2}%
+            frame=leftline, rulecolor=\color{black!35}, framesep=3mm]{\arquivomdcaminho}%
     }{%
         \PackageWarning{arquivomd}{Arquivo #2 nao encontrado}%
         \fbox{\parbox{0.9\linewidth}{\centering
