@@ -7,30 +7,35 @@ execução de cada atividade.
 
 \section{Base e Adaptações}
 
-O escopo deste trabalho são equipes que não têm todas as visões, aptidões e
+O escopo deste trabalho é uma equipe que não tem todas as visões, aptidões e
 conhecimentos para conceber um produto. O método busca ocupar essa lacuna com
 LLMs e parte de quatro bases. A seguir, descreve-se o que ele aproveita de cada
 uma e onde se afasta dela.
 
-Do \emph{Lean Inception} (Seção~\ref{sec:lean-inception}), o método aproveita a
-sequência de atividades, em que o resultado de uma é a entrada da seguinte, os
-membros ativos, o facilitador e o estacionamento de ideias. Ele se afasta em
-três pontos. Os membros ativos são representados por agentes, o que elimina o
-alinhamento entre pessoas. O \emph{kick-off} e o \emph{showcase} são omitidos,
-porque dependem de \emph{stakeholders}. As demais atividades são adaptadas
-quando necessário, com cada mudança registrada na aplicação do método.
+Do \emph{Lean Inception} (Seção~\ref{sec:lean-inception}), o método proposto
+neste trabalho aproveita a sequência de atividades, em que o resultado de uma é
+a entrada da seguinte, os membros ativos, o facilitador e o estacionamento de
+ideias. Contudo, ele se afasta em três pontos: a representação dos membros
+ativos por agentes, a omissão do \emph{kick-off} e do \emph{showcase} e a
+adaptação das demais atividades. Os agentes eliminam o alinhamento entre
+pessoas. A equipe de agentes não precisa de quebra-gelo nem de apresentar os
+resultados a \emph{stakeholders}, e por isso o \emph{kick-off} e o
+\emph{showcase} não são necessários. As demais atividades são adaptadas quando
+necessário, com cada mudança registrada na aplicação do método.
 
 Do modelo de orquestrador e subagentes
 (Seção~\ref{sec:orquestrador-subagentes}), o método aproveita o contexto
 isolado de cada agente, a tarefa descrita com objetivo, formato e limites e o
-registro dos resultados em documentos. Ele se afasta em quatro pontos. Quem
-coordena os agentes é o facilitador, uma pessoa que conduz as atividades e
-revisa o que os agentes produzem. Os agentes são os membros ativos, definidos
-antes e iguais em todas as atividades, e não subagentes criados sob demanda. No
-lugar da síntese do líder, um agente organizador neutro apenas reúne o que foi
-produzido em um documento, depois da crítica entre os membros. Por fim, as
-atividades são executadas em sequência, com paralelismo só dentro de cada uma,
-e não há agente de citações, pois não há pesquisa de fontes.
+registro dos resultados em documentos. Ele se afasta em quatro pontos: a
+coordenação, a definição dos agentes, a junção dos resultados e a ordem de
+execução. Quem coordena os agentes é o facilitador, uma pessoa que conduz as
+atividades e revisa o que eles produzem. Os agentes são os membros ativos,
+definidos antes e iguais em todas as atividades, e não subagentes criados sob
+demanda. No lugar da síntese do líder, um agente organizador neutro apenas
+reúne o que foi produzido em um documento, depois da crítica entre os membros.
+Por fim, as atividades são executadas em sequência, com paralelismo só dentro
+de cada uma, e não há agente de citações, já que cada agente registra as fontes
+que consultou.
 
 Do debate multiagente (Seção~\ref{sec:interacao-agentes}), o método aproveita
 as versões independentes seguidas de crítica em rodadas. Ele se afasta porque o
@@ -44,15 +49,16 @@ modelo definido por um perfil e a revisão humana. Ele se afasta porque percorre
 toda a agenda, e não só a atividade de proto-personas, e porque usa vários
 perfis, e não um só de \emph{designer} de UI/UX.
 
-\section{Premissas}
+\section{Premissas}\label{sec:premissas}
 
 O método percorre as atividades da agenda do \emph{Lean Inception}
 (Seção~\ref{sec:lean-inception}), com mudanças. O \emph{kick-off} e o
 \emph{showcase} não fazem sentido. O primeiro serve para apresentar as
-expectativas, para os participantes se conhecerem e para os \emph{stakeholders}
-apresentarem o produto, e o segundo para apresentar os resultados aos
-\emph{stakeholders}. Sem pessoas, nenhum dos dois ocorre, e o produto é
-apresentado à LLM na preparação.
+expectativas, para que os participantes se conheçam e os \emph{stakeholders}
+apresentem o produto, e o segundo para apresentar os resultados aos
+\emph{stakeholders}. A equipe de agentes não precisa de quebra-gelo nem de
+apresentar os resultados a \emph{stakeholders}, e o produto é apresentado à LLM
+na preparação.
 
 Os agentes representam profissionais com as experiências e as aptidões
 desejadas, mas não se espera que tenham a mesma eficácia de uma pessoa real com
@@ -66,7 +72,7 @@ O facilitador, que é uma pessoa, revisa o que os agentes produzem e também
 compara o resultado com o que esperava. Por isso, o resultado reflete a sua
 concepção do produto. Esse viés é assumido, e não eliminado, pois o propósito
 do trabalho é mostrar o que as LLMs podem trazer e onde falham, e não produzir
-resultados generalizáveis. A qualidade da revisão também depende de quanto o
+resultados generalizáveis. A qualidade da revisão também depende do quanto o
 facilitador conhece o domínio do produto: quem não conhece o assunto pode não
 perceber o que a LLM errou.
 
@@ -92,9 +98,11 @@ um limite. No \emph{Lean Inception}, o time tem cerca de 12 pessoas
 (Seção~\ref{sec:preparacoes-workshop}).
 
 O agente organizador é um agente neutro, à parte, que não é um dos membros e só
-reúne o que foi produzido em um único documento, seguindo a votação ou a regra
-do livro, quando houver, para facilitar a passagem à etapa seguinte sem viés
-seletivo.
+reúne o que foi produzido em um único documento, para facilitar a passagem à
+etapa seguinte sem viés seletivo. Quando o \emph{Lean Inception} define uma
+regra de decisão para a atividade, como a votação ou as regras do sequenciador
+de funcionalidades~\cite{caroli2018}, o organizador a aplica. Os demais
+conflitos são decididos pelo facilitador.
 
 O facilitador é uma pessoa que conduz as atividades, pede as tarefas aos
 agentes, questiona dados e opiniões e revisa o que eles produzem.
@@ -105,56 +113,75 @@ Antes da primeira atividade, o facilitador forma a equipe de membros ativos em
 seis passos:
 
 \begin{enumerate}
-    \item Descreve o produto a uma LLM e informa três produtos de empresas diferentes,
-          marcando cada um como equivalente, se faz o mesmo que o produto da concepção,
-          ou relacionado, se atende a um problema próximo ou ao mesmo público.
-    \item Pede à LLM que procure na internet casos de sucesso desses produtos, para ver
-          que tipos de negócio se beneficiam de um produto como o da concepção, e
-          também pontos legais e artigos sobre o tema, para ter uma noção melhor do
-          domínio, das obrigações e dos riscos. A LLM também deve entender os negócios e as
-          pessoas interessadas nesses produtos, com o seu porte, a sua maturidade e o
-          seu nível de conhecimento, pois uma grande empresa de tecnologia e um pequeno
-          comércio de bairro sabem coisas diferentes. Isso orienta a experiência prévia,
-          a visão e a competência dos membros, e não quem são eles.
-    \item Pede à LLM que proponha a composição da equipe, com a quantidade de membros e,
-          para cada um, o cargo, o pilar (negócio, usuário ou técnico), a senioridade, a
-          experiência prévia, as especialidades e o contexto de decisão, ou seja, o que
-          prioriza, o que questiona e o que está fora da sua área. Os membros devem ser
-          pessoas do time que concebe e constrói o produto, como \emph{product owners},
-          \emph{designers} e profissionais de tecnologia, e não \emph{stakeholders}, clientes,
-          parceiros ou reguladores. A equipe deve ter os três pilares, incluir os
-          conhecimentos que faltam à equipe real e ter membros que tendam a discordar
-          entre si.
-    \item Revisa a proposta e define as principais competências de cada membro.
-    \item Opcionalmente, pede à LLM que enriqueça a definição com pontos esquecidos,
-          empresas reais e projetos. Esse passo serve a quem não tem conhecimento para
-          escrever os currículos sozinho, mas o ideal é que a pessoa os defina.
+    \item Descreve o produto a uma LLM e informa três produtos de empresas
+        diferentes,
+          marcando cada um como equivalente, se faz o mesmo que o produto da
+          concepção,
+          ou relacionado, se atende a um problema próximo ou ao mesmo público;
+    \item Pede à LLM que procure na internet casos de sucesso desses produtos,
+        para ver
+          que tipos de negócio se beneficiam de um produto como o da concepção,
+          e também
+          leis e normas aplicáveis, como a Lei Geral de Proteção de Dados
+          (LGPD), e
+          artigos sobre o tema, para ter uma noção melhor do domínio, das
+          obrigações e
+          dos riscos. A LLM também deve entender os negócios e as pessoas
+          interessadas
+          nesses produtos, com o seu porte, a sua maturidade e o seu nível de
+          conhecimento, pois uma grande empresa de tecnologia e um pequeno
+          comércio de
+          bairro sabem coisas diferentes. Isso orienta a experiência prévia, a
+          visão e a
+          competência dos membros, e não quem são eles;
+    \item Pede à LLM que proponha a composição da equipe, com a quantidade de
+        membros e,
+          para cada um, o cargo, o pilar (negócio, usuário ou técnico), a
+          senioridade, a
+          experiência prévia, as especialidades e o contexto de decisão, ou
+          seja, o que
+          prioriza, o que questiona e o que está fora da sua área. Os membros
+          devem ser
+          pessoas do time que concebe e constrói o produto, como \emph{product
+          owners},
+          \emph{designers} e profissionais de tecnologia, e não
+          \emph{stakeholders},
+          clientes, parceiros ou reguladores. A equipe deve ter os três pilares,
+          incluir
+          os conhecimentos que faltam à equipe real e ter membros que tendam a
+          discordar
+          entre si;
+    \item Revisa a proposta e define as principais competências de cada membro;
+    \item Opcionalmente, pede à LLM que enriqueça a definição com pontos
+        esquecidos,
+          empresas reais e projetos. Esse passo serve a quem não tem
+          conhecimento para
+          escrever os currículos sozinho, mas o ideal é que a pessoa os defina;
     \item Revisa o resultado, o que é obrigatório, e registra cada membro em um
-          documento, com perfil, cargo e especialidade, no formato de um currículo com
-          empresas e projetos reais, reutilizado em todas as atividades.
+        arquivo
+          Markdown (.md), no formato de um currículo, com identificação, cargo,
+          pilar,
+          senioridade, trajetória e especialidades, conforme o pedido no
+          \emph{prompt} de
+          preparação. O arquivo é anexado em todas as atividades, e os perfis
+          deste
+          estudo estão no
+          repositório\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/.agents}}. % chktex 44
 \end{enumerate}
 
 As competências devem ser definidas pelo facilitador, e não pela LLM, porque
 ela pode alucinar. Se a equipe não souber quais competências são necessárias, a
 LLM pode gerá-las, mas a revisão do facilitador é obrigatória, inclusive para
-conferir se as empresas e os projetos citados existem. As empresas e os
-projetos servem de âncora, para que cada agente não extrapole a experiência que
-lhe foi atribuída.
+conferir se a experiência atribuída é plausível. O tipo e o porte das
+organizações e os projetos servem de âncora, para que cada agente não extrapole
+a experiência que lhe foi atribuída.
 
 \subsection{Execução de cada atividade}\label{sec:execucao-atividade}
 
 Cada atividade da agenda segue o ciclo de nove etapas da
-Figura~\ref{fig:processo-execucao}, numeradas de 01 a 09. As subseções
-seguintes descrevem a escala usada nas revisões e cada etapa.
+Figura~\ref{fig:processo-execucao}, numeradas de 01 a 09.
 
-\begin{figura}{processo-execucao}{Ciclo de execução de cada atividade do
-        \emph{Lean Inception}}{o autor.}
-    \includegraphics[width=\textwidth]{
-        thesis/assets/images/lean-inception-execucao.png}
-\end{figura}
-
-\subsubsection{Escala de avaliação pela visão do agente}\label{sec:escala-visao}
-
+\label{sec:escala-visao} % chktex 24
 A visão do agente é o contexto da sua área e do seu cargo, definido no
 documento de perfil da preparação. Como os agentes podem delirar durante a
 execução, o facilitador avalia cada versão em uma escala de três níveis. Uma
@@ -166,7 +193,16 @@ um ajuste nesses pontos. \emph{Não segue} quando o agente agiu como uma pessoa
 totalmente diferente, foge do contexto, inventa ou não se sustenta, e a versão
 precisa ser gerada de novo. A escala é aplicada às versões individuais, nas
 etapas 03 e 05. Ela não vale para a etapa 08, porque o agente organizador é
-neutro e não tem uma visão própria: ele só reúne o que os agentes produziram.
+neutro e não tem uma visão própria, considerando que ele só reúne o que os
+agentes produziram.
+
+As subseções seguintes descrevem cada etapa.
+
+\begin{figura}{processo-execucao}{Ciclo de execução de cada atividade do
+        \emph{Lean Inception}}{o autor.}
+    \includegraphics[width=\textwidth]{
+        thesis/assets/images/lean-inception-execucao.png}
+\end{figura}
 
 \subsubsection{Etapa 01: preparar o \emph{prompt} da atividade}
 
@@ -181,16 +217,16 @@ que cada agente se mantenha no seu contexto.
 
 O facilitador envia o \emph{prompt} a cada agente, e cada um produz a sua
 versão da atividade. Os agentes trabalham em paralelo, cada um com o seu
-contexto isolado, sem acesso a conversas anteriores nem às versões dos demais,
-o que preserva a independência das versões. O resultado é uma versão da
-atividade por agente.
+contexto isolado, sem acesso a conversas anteriores e às versões dos demais, o
+que preserva a independência das versões. O resultado é uma versão da atividade
+por agente.
 
 \subsubsection{Etapa 03: revisar as versões iniciais}
 
 O facilitador avalia cada versão com a escala e registra o resultado antes de
 qualquer correção, para saber se a LLM acertou já na primeira tentativa. Se a
 versão segue a visão do agente, ela passa à crítica. Se não, o facilitador
-avalia se há algo que possa ser reaproveitado em outra atividade e, havendo,
+avalia se há algo que possa ser reaproveitado em outra atividade e, caso tenha,
 guarda no estacionamento de ideias. Em seguida, decide se um ajuste basta. Se
 basta, pede ao agente que corrija a versão. Se não, pede que a gere de novo. A
 versão corrigida ou gerada de novo é avaliada outra vez, e o processo se repete
@@ -208,7 +244,7 @@ defesa do seu agente.
 \subsubsection{Etapa 05: revisar as versões após a crítica}
 
 O facilitador repete a avaliação da etapa 03 nas versões depois da crítica, com
-a mesma escala e as mesmas ações, e pode questionar dados e opiniões. Comparar
+a mesma escala e as mesmas ações, podendo questionar dados e opiniões. Comparar
 esse registro com o da etapa 03 mostra o efeito da crítica sobre o quanto a
 versão segue a visão do agente.
 
@@ -222,10 +258,10 @@ crítica.
 
 O facilitador pede ao agente organizador que junte as versões finais, as
 críticas e os elogios em um único arquivo. O agente organizador é neutro, não é
-um dos membros e não acrescenta nem omite ideias. Se o \emph{Lean Inception}
-prevê um mecanismo de decisão, como votação ou regras do sequenciador, ele o
-segue, para que a junção não tenha viés seletivo. O resultado é um documento
-único da atividade.
+um dos membros e não acrescenta nem omite ideias. Se a atividade do \emph{Lean
+    Inception} prevê um mecanismo de decisão, como votação ou regras do
+sequenciador, ele o segue, para que a junção não tenha viés seletivo. O
+resultado é um documento único da atividade.
 
 \subsubsection{Etapa 08: revisar o documento único}
 
@@ -233,21 +269,24 @@ O facilitador confere o documento único com as versões finais, as críticas e 
 elogios, para ver se o documento perdeu ou inventou algo do que os agentes
 trouxeram. A escala da visão do agente não é usada aqui, porque o agente
 organizador não tem uma visão própria. Se o documento não perdeu nem inventou
-nada, ele é aprovado. Se perdeu ou inventou algo, o facilitador decide entre
-pedir ao agente organizador um ajuste, quando são poucos pontos, ou uma nova
-geração, quando o documento se afastou muito, até o documento ficar fiel ao que
-os agentes trouxeram.
+nada, ele é aprovado. Caso contrário, o facilitador decide entre pedir ao
+agente organizador um ajuste, quando são poucos pontos, ou uma nova geração,
+quando o documento se afastou muito, até o documento ficar fiel ao que os
+agentes trouxeram.
 
 \subsubsection{Etapa 09: passar à atividade seguinte}
 
 O facilitador verifica se há mais atividades na agenda. Se houver, o documento
 aprovado é a entrada da próxima atividade, e o ciclo recomeça na etapa 01. Se
-não, a concepção está concluída.
+não, o \emph{Lean Inception} conduzido pelo método proposto, com as adaptações
+deste capítulo, está concluído, e o documento aprovado da última atividade, o
+\emph{canvas} MVP, é o resultado final.
 
 \section{Considerações do Capítulo}
 
 Este capítulo apresentou o método proposto para conduzir o \emph{Lean
-    Inception} com o apoio de LLMs. Do \emph{Lean Inception}, o método aproveita a
+    Inception} com o apoio de LLMs. Do \emph{Lean Inception}, o método aproveita
+    a
 sequência de atividades, o facilitador e o estacionamento de ideias. Do modelo
 de orquestrador e subagentes, aproveita o contexto isolado e a tarefa descrita.
 Do debate multiagente, aproveita a crítica em rodadas. Do trabalho de
