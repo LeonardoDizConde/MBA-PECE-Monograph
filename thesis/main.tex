@@ -40,7 +40,7 @@
 % (apêndice com os prompts) chegava perto demais da margem inferior de 2 cm.
 \setlength{\textheight}{\dimexpr\textheight-2mm\relax}
 
-% Componente do projeto: mostra arquivos (como os prompts em src/) no texto.
+% Componente do projeto: mostra arquivos (como os prompts em prompt-templates/) no texto.
 % \repositoriobase: URL base do repositório até "blob/<ramo>", para o link de cada
 % arquivo. Deixe vazia para não mostrar o link.
 \newcommand{\repositoriobase}{%
@@ -145,23 +145,30 @@
 % Lista de abreviaturas e siglas: edite os itens conforme o texto.
 \pdfbookmark[0]{Lista de abreviaturas e siglas}{siglas}
 \begin{siglas}
-    \item[API] Interface de Programação de Aplicações
-        (\emph{Application Programming Interface})
-    \item[BPMN] Modelo e Notação de Processos de Negócio
-        (\emph{Business Process Model and Notation})
+    \item[AC] Autoridade Certificadora
+    \item[API] Interface de Programação de Aplicações (\emph{Application
+        Programming
+        Interface})
+    \item[BPMN] Modelo e Notação de Processos de Negócio (\emph{Business Process
+        Model
+        and Notation})
     \item[CEO] Diretor Executivo (\emph{Chief Executive Officer})
+    \item[GPT] \emph{Generative Pre-trained Transformer}
     \item[IA] Inteligência Artificial
+    \item[ICP-Brasil] Infraestrutura de Chaves Públicas Brasileira
     \item[IEEE] \emph{Institute of Electrical and Electronics Engineers}
+    \item[LGPD] Lei Geral de Proteção de Dados Pessoais
     \item[LLM] Modelo de Linguagem de Larga Escala (\emph{Large Language Model})
-    \item[MBA] \emph{Master of Business Administration}
     \item[MVP] Produto Mínimo Viável (\emph{Minimum Viable Product})
-    \item[PECE] Programa de Educação Continuada em Engenharia
+    \item[PO] Dono do Produto (\emph{Product Owner})
     \item[QA] Garantia de Qualidade (\emph{Quality Assurance})
-    \item[TAM] Modelo de Aceitação de Tecnologia
-        (\emph{Technology Acceptance Model})
+    \item[TAM] Modelo de Aceitação de Tecnologia (\emph{Technology Acceptance
+        Model})
+    \item[TF-IDF] Frequência do Termo e Inverso da Frequência nos Documentos
+        (\emph{Term
+        Frequency-Inverse Document Frequency})
     \item[TI] Tecnologia da Informação
     \item[UI] Interface do Usuário (\emph{User Interface})
-    \item[USP] Universidade de São Paulo
     \item[UX] Experiência do Usuário (\emph{User Experience})
 \end{siglas}
 \cleardoublepage
@@ -211,10 +218,14 @@
 %\input{thesis/content/back-matter/Glossary}
 
 % --- Apêndice(s) (Seção 3.1.2.3.3) - opcional ---
-\begin{apendicesenv}
-    \partapendices
-    \input{thesis/content/back-matter/Appendix}
-\end{apendicesenv}
+% O apêndice dos prompts (Appendix) foi retirado por orientação do orientador:
+% os prompts e os perfis estão no repositório, citado no texto (Seção 5.3).
+% O dos artefatos finais também saiu: o texto remete ao repositório.
+%\begin{apendicesenv}
+%    \partapendices
+%    \input{thesis/content/back-matter/Appendix}
+%    \input{thesis/content/back-matter/AppendixArtifacts}
+%\end{apendicesenv}
 
 % --- Anexo(s) (Seção 3.1.2.3.4) - opcional ---
 \begin{anexosenv}

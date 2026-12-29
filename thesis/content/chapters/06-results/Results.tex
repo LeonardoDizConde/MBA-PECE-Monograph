@@ -1,46 +1,387 @@
-% ============================================================================
-% 4 ANÁLISE DE RESULTADOS - Modelo de Monografia PECE.
-% Análise crítica do capítulo anterior; pode ser complementado por um estudo
-% de caso ou experimento de aplicação prática.
-% ============================================================================
 \chapter{Análise de Resultados}\label{cap:resultados}
 
-[Este capítulo apresenta uma análise crítica do capítulo anterior.]
+Este capítulo apresenta a forma de avaliar a execução do método e a análise do
+que foi gerado em cada atividade.
 
-\section{[Título da Seção]}
+\section{Forma de Avaliação}\label{sec:avaliacao-aplicacao}
 
- [Texto.]
+A avaliação mede o que a execução produziu e não faz parte do método. Antes da
+execução, é registrado o resultado esperado de cada atividade, com base no
+livro do \emph{Lean Inception}~\cite{caroli2018}, para que a comparação não
+seja influenciada pelo que foi gerado.
 
-% Exemplos de ilustrações com título acima e Fonte abaixo (Seções 2.6 e 2.7).
-% Apague ou troque pelos seus. Guia: thesis-toolkit/docs/guides/pt/08-components.md
-\begin{figura}{exemplo}{Figura de exemplo com o título no lugar certo}{o autor.}
-    \fbox{\parbox[c][4cm][c]{8cm}{\centering
-            [substitua por \texttt{\textbackslash includegraphics\{...\}}]}}  % chktex 11
-\end{figura}
+Ao final de cada atividade, o resultado obtido é comparado com o esperado em
+uma tabela, com as colunas resultado obtido, resultado esperado, divergência e
+causa provável, que é uma hipótese sobre o que levou o modelo àquele resultado.
+Em seguida, são separados os pontos que não atingiram as expectativas (com
+sugestões de melhoria), os que atingiram e os que as superaram. Além disso, são
+feitas as medidas da Tabela~\ref{tab:medidas-avaliacao}, inspiradas nos
+trabalhos dos Capítulos~\ref{cap:revisao} e~\ref{cap:trabalhos-relacionados} e
+adaptadas porque o \emph{Lean Inception} não tem uma única resposta correta.
 
-\begin{tabela}{exemplo}{Tabela de exemplo no estilo IBGE}{dados da pesquisa.}[
-        VA (Valor A: quanto maior, melhor); VB (Valor B: quanto menor, melhor).]
-    \begin{tabular}{lcc}
+\begin{tabela}{medidas-avaliacao}{Medidas de avaliação}{o autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{p{0.24\textwidth}p{0.42\textwidth}p{0.24\textwidth}}
         \toprule
-        Categoria & Valor A & Valor B \\
-        \midrule
-        Item 1    & 10      & 20      \\
-        Item 2    & 30      & 40      \\
-        \bottomrule
+        Critério & Medida & Origem \\ \midrule
+        Divergência entre o obtido e o esperado
+                 & Descrição feita para cada atividade
+                 & \citeonline{leao2024} \\ \midrule
+        Similaridade entre os agentes
+                 & Similaridade de cosseno entre as versões, antes e depois da
+                 crítica
+                 & \citeonline{leao2024} \\ \midrule
+        Visão do agente
+                 & Quantidade de agentes que seguem, seguem parcialmente e não
+                 seguem a
+        sua visão, antes e depois da crítica
+                 & Método proposto; \citeonline{du2023} \\ \midrule
+        Propagação das falhas
+                 & Documentos únicos que perderam ou inventaram algo e atividade
+                 em que
+        cada falha surgiu
+                 & Método proposto \\ \midrule
+        Rodadas e ajustes
+                 & Quantidade de rodadas de crítica, ajustes e novas gerações
+                 & \citeonline{du2023} \\ \bottomrule
     \end{tabular}
 \end{tabela}
 
-\begin{quadro}{exemplo}{Quadro comparativo de exemplo}{o autor.}
-    \begin{tabular}{lll}
+Para que a execução possa ser interpretada, são registrados o modelo, a sua
+versão e os \emph{prompts} de cada execução. Como há um único avaliador e um
+único caso, os números são descritivos, sem teste estatístico, e valem somente
+para esta execução, e não para outro contexto.
+
+\section{Resultados por Atividade}
+
+De modo geral, o autor avaliou os resultados como medianos, e não considerou
+que alguma atividade tenha superado o esperado.
+
+\subsection{Visão do Produto}\label{sec:resultado-visao}
+
+Pelo livro~\cite{caroli2018}, o resultado esperado são as sete lacunas
+preenchidas, com uma resposta cada, e uma única frase de visão. O documento
+único cumpre a atividade (Tabela~\ref{tab:resultado-visao}): apresenta a
+carteira aos cidadãos e aos serviços que pedem os seus dados, como uma carteira
+de identidade digital que entrega só o dado ou a prova necessária, assinada por
+emissores da ICP-Brasil. O documento completo está no
+repositório\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/01-product-vision}}. % chktex 44
+
+\begin{tabela}{resultado-visao}{Resultado obtido e esperado na visão do
+        produto}{o autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{p{0.21\textwidth}p{0.17\textwidth}p{0.24\textwidth}p{0.26\textwidth}} % chktex 44
         \toprule
-        Abordagem & Vantagem       & Limitação      \\
+        Resultado obtido & Resultado esperado & Divergência & Causa provável \\
         \midrule
-        A         & Simplicidade   & Escalabilidade \\
-        B         & Escalabilidade & Complexidade   \\
-        \bottomrule
+        Sete lacunas, com uma resposta cada
+                         & Sete lacunas, com uma resposta cada
+                         & O cliente final junta o titular e o verificador
+                         & Os agentes não convergiram, e o conflito foi
+        resolvido juntando as visões \\ \midrule
+        Uma frase de 195 palavras
+                         & Uma frase única e curta
+                         & Maior que a de cada agente (121 a 136 palavras)
+                         & As lacunas reúnem partes de várias versões, sem
+        limite de tamanho \\ \midrule
+        Bloqueio de tela na lacuna ``que''
+                         & Coerência com a descrição do produto
+                         & Vai além da descrição, que prevê só a biometria
+                         & Os agentes apontaram o celular sem biometria forte \\
+                         \bottomrule
     \end{tabular}
-\end{quadro}
+\end{tabela}
 
-\section{Considerações do Capítulo}
+A frase ficou grande, e, como sugestão, o organizador pode limitar o seu
+tamanho. Como pontos positivos, os agentes conferiram as fontes uns dos outros,
+o que corrigiu leituras erradas de dados, e identificaram o celular sem
+biometria forte, caso que a descrição do produto não cobria e que levou a
+ampliar o escopo com o bloqueio de tela.
 
- [Texto.]
+A crítica convergiu os detalhes: o nome, a categoria, o benefício e a
+conferência até a AC Raiz são iguais nas quatro versões. Só o cliente final não
+convergiu, pois três agentes escolheram o titular e a PO, o verificador. Os
+quatro agentes seguiram a sua visão antes e depois da crítica.
+
+O documento juntou trechos acrescentados pelo facilitador ao decidir os
+conflitos e deixou de fora algumas hipóteses dos agentes, sem registro de que
+foram descartadas. Essas falhas surgiram na etapa~07. O cliente final duplo e o
+escopo ampliado com o bloqueio de tela passaram para as atividades seguintes.
+
+Foram feitas as 3 rodadas de crítica, sem ajustes nas versões individuais. O
+documento único foi gerado uma segunda vez, porque o primeiro trazia quatro
+frases, uma por agente.
+
+\subsection{O produto é, não é, faz e não faz}\label{sec:resultado-e-nao-e}
+
+O documento
+único\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/02-is-is-not-does-does-not}} % chktex 44
+traz os quatro quadrantes (é, não é, faz e não faz), três objetivos e nove
+\emph{trade-offs} (Tabela~\ref{tab:resultado-e-nao-e}).
+
+\begin{tabela}{resultado-e-nao-e}{Resultado obtido e esperado em é, não é, faz e
+não faz}{o autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{p{0.21\textwidth}p{0.17\textwidth}p{0.24\textwidth}p{0.26\textwidth}} % chktex 44
+        \toprule
+        Resultado obtido & Resultado esperado & Divergência & Causa provável \\
+        \midrule
+        Quadrantes preenchidos e agrupados
+                         & Uma ideia por item, curta e concisa
+                         & Células com várias ideias e frases longas
+                         & O organizador juntou o que os quatro agentes
+                         trouxeram, sem limite de tamanho \\ \midrule
+        Três objetivos, cada um com medida
+                         & Três objetivos de negócio
+                         & Nenhuma no número; os textos são longos
+                         & O mesmo acúmulo na união das versões \\ \midrule
+        Nove \emph{trade-offs} sem níveis repetidos
+                         & Ordem de importância, sem repetir níveis
+                         & A ordem final não é a da votação
+                         & Decisão do facilitador na etapa~08 \\ \midrule
+        Bloqueio de tela em ``faz''
+                         & Coerência com a descrição do produto
+                         & A descrição prevê só a biometria
+                         & Escopo ampliado na visão do produto \\ \bottomrule
+    \end{tabular}
+\end{tabela}
+
+Os agentes seguiram o formato da atividade. Entretanto não atingiram a concisão
+e, a partir disso, é sugerido pôr um limite de palavras por item no
+\emph{prompt} do organizador. Também atendeu ao esperado a separação entre o
+que o produto não faz nunca e o que ainda não faz, e entre restrições legais,
+pisos de segurança e trocas. Foram pedidos 5 ajustes, sendo um deles no
+documento único.
+
+Assim como na visão do produto, o documento único traz trechos acrescentados
+pelo facilitador, entre eles a proibição de usar os dados do titular para
+métricas ou vendas. A união também perdeu itens sem aviso, como a gratuidade
+para o titular, tratada como hipótese, e o limite de que a carteira não é de
+pagamentos.
+
+Antes da crítica, cada agente puxou os objetivos para a sua área. A PO tratou
+de conversão e fraude, o UX Researcher, de controle e inclusão, a arquiteta, de
+valor jurídico, e o desenvolvedor, de aparelhos simples. Nos \emph{trade-offs},
+três colocaram a segurança em primeiro lugar, e o UX Researcher, a
+acessibilidade. O documento único reuniu três objetivos comuns, sendo eles: dar
+ao banco uma prova de identidade assinada na ICP-Brasil para a abertura de
+conta, sem guardar documento e \emph{selfie}; dar às plataformas uma prova de
+idade para cumprir o ECA Digital, sem expor a identidade do usuário; e fazer o
+verificador receber e guardar menos dado sensível, com o titular escolhendo e
+entendendo o que entrega.
+
+\subsection{Descrição de personas}\label{sec:resultado-personas}
+
+O documento
+único\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/03-personas}} % chktex 44
+traz sete personas e uma lista de hipóteses
+(Tabela~\ref{tab:resultado-personas}).
+
+\begin{tabela}{resultado-personas}{Resultado obtido e esperado nas personas}{o
+autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{p{0.21\textwidth}p{0.17\textwidth}p{0.24\textwidth}p{0.26\textwidth}} % chktex 44
+        \toprule
+        Resultado obtido & Resultado esperado & Divergência & Causa provável \\
+        \midrule
+        Sete personas, com mapa de empatia
+                         & Personas que representem os tipos de usuário, com
+                         mapa de empatia
+                         & Uma delas, a agente de registro, é parceira e não
+                         usuária
+                         & Os agentes incluíram quem participa do processo, além
+                         de quem usa \\ \midrule
+        Campos com parágrafos; cerca de 6 mil palavras
+                         & Itens curtos e concisos
+                         & Documento extenso
+                         & A união somou os itens de quatro versões, com as
+                         fontes \\ \midrule
+        Trechos marcados como hipótese
+                         & O que não tem fonte marcado como hipótese
+                         & Nenhuma
+                         & A instrução estava no \emph{prompt} \\ \midrule
+        Duas personas dependem do bloqueio de tela
+                         & Coerência com a descrição do produto
+                         & A descrição prevê só a biometria
+                         & Escopo ampliado na visão do produto \\ \bottomrule
+    \end{tabular}
+\end{tabela}
+
+Os agentes atingiram o esperado na variedade de usuários, com diferenças de
+maturidade, idade e acesso, porém não atingiram a concisão. A lista de
+hipóteses também foi positiva e, em vários itens, diz como testá-las. Foram
+pedidos 6 ajustes, parte deles para corrigir um erro que voltou na rodada
+seguinte.
+
+Antes da crítica, cada agente propôs de 4 a 6 personas, e depois dela as quatro
+versões passaram a ter as mesmas sete, reunindo contribuições da PO, do UX
+Researcher e da arquiteta.
+
+\subsection{Jornadas dos usuários}\label{sec:resultado-jornadas}
+
+O documento
+único\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/04-user-journeys}} % chktex 44
+traz sete jornadas, de seis personas (Tabela~\ref{tab:resultado-jornadas}).
+
+\begin{tabela}{resultado-jornadas}{Resultado obtido e esperado nas jornadas}{o
+autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{p{0.21\textwidth}p{0.17\textwidth}p{0.24\textwidth}p{0.26\textwidth}} % chktex 44
+        \toprule
+        Resultado obtido & Resultado esperado & Divergência & Causa provável \\
+        \midrule
+        Sete jornadas, com início, passos e objetivo
+                         & Uma jornada para cada combinação relevante de persona
+                         e objetivo
+                         & A agente de registro ficou sem jornada
+                         & Ela não usa a carteira, segundo a própria persona \\
+                         \midrule
+        38 variações
+                         & Variações priorizadas
+                         & Duas jornadas não marcam a prioridade
+                         & O organizador reuniu as variações sem cobrar a marca
+                         em todas \\ \midrule
+        Alguns passos longos e com mais de uma ação
+                         & Uma ação por passo, em frase curta
+                         & Detalhe maior que o pedido
+                         & Os agentes juntaram a ação, o motivo e a fonte \\
+                         \bottomrule
+    \end{tabular}
+\end{tabela}
+
+Os agentes atingiram o esperado na estrutura das jornadas, descritas como as
+pessoas agem hoje, sem o produto. Não atingiram a priorização de todas as
+variações, que o organizador poderia conferir antes de gravar. Foi positivo o
+uso de fontes para sustentar variações pessimistas e excepcionais. Foram
+pedidos 5 ajustes.
+
+Antes da crítica, cada agente propôs entre 4 a 5 jornadas, e depois dela as
+quatro versões passaram a ter as mesmas sete, reunindo jornadas que antes
+apareciam em uma só versão.
+
+Nas personas e nas jornadas, a união manteve os quadros e descartou os textos
+em volta deles. Ainda, sumiram o papel de cada persona na adoção do produto, o
+registro de quem ficou de fora, como o verificador presencial e o adolescente,
+o critério que ordenava as jornadas e as notas para discussão, entre elas a de
+que a recuperação precisa existir no produto mínimo viável.
+
+\section{Discussão}\label{sec:discussao}
+
+Três padrões se repetem. O primeiro é o crescimento do texto na união das
+versões: a concisão pedida nos \emph{prompts} dos membros não vale para o que o
+organizador junta. O segundo é a opinião fora da área, que motivou 29 dos 37
+itens de ajuste\footnote{A classificação de cada item está em
+    \url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/metrics/results}.} % chktex 44
+e voltou mesmo depois de corrigida. O terceiro é a propagação entre atividades.
+Os agentes mostraram que a descrição do produto não cobria o celular sem
+biometria forte, o escopo passou a incluir o bloqueio de tela já na visão do
+produto, a atividade seguinte o tratou como piso de segurança e duas personas
+passaram a depender dele. Como cada documento aprovado é a entrada do próximo,
+o que não é percebido na etapa~08 deixa de ser questionado.
+
+O mesmo ocorreu com o cliente final. Como os agentes não convergiram entre o
+titular e o verificador, o documento da visão ficou com os dois, e o
+verificador passou a ter objetivos, personas e jornadas próprias. A carteira
+tem esses dois lados, mas a decisão que o modelo de visão pede, de um cliente
+final só, não foi tomada.
+
+Todas as atividades usaram as três rodadas. A visão do produto não pediu
+ajustes nas versões individuais, e as demais pediram entre cinco e seis ajustes
+cada. As reexecuções feitas depois de mudar o \emph{prompt} não foram
+registradas e ficam fora da contagem.
+
+A Tabela~\ref{tab:visao-agente} conta a visão do agente a partir dos pedidos de
+ajuste. Uma versão com pedido de ajuste foi classificada como parcial
+(\emph{segue parcialmente}), e uma sem pedido, como conforme (\emph{segue}). As
+versões descartadas e geradas de novo depois de uma mudança no \emph{prompt}
+não foram registradas, e por isso a contagem de versões que não seguiram a
+visão do agente não é conhecida.
+
+\begin{tabela}{visao-agente}{Visão do agente antes e depois da crítica}{o
+        autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{p{0.26\textwidth}p{0.08\textwidth}p{0.14\textwidth}p{0.15\textwidth}p{0.19\textwidth}} % chktex 44
+        \toprule
+        Atividade & Segue & Segue parcialmente & Não segue & Agentes com ajuste
+        depois da crítica \\ \midrule
+        Visão do produto & 4 & 0 & não registrado & 0 de 4 \\ \midrule
+        É, não é, faz e não faz & 2 & 2 & não registrado & 2 de 4 \\ \midrule
+        Personas & 4 & 0 & não registrado & 4 de 4 \\ \midrule
+        Jornadas & 2 & 2 & não registrado & 3 de 4 \\ \bottomrule
+    \end{tabular}
+\end{tabela}
+
+A similaridade entre as versões dos agentes aumentou depois da crítica nas
+quatro atividades (Tabela~\ref{tab:similaridade}). Foi usada a similaridade de
+cosseno sobre vetores TF-IDF, calculada entre as versões individuais e, depois,
+entre as versões remontadas na terceira rodada\footnote{O código e os
+    resultados estão em
+    \url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/metrics}.}. % chktex 44
+No TF-IDF (\emph{Term Frequency--Inverse Document Frequency}), cada texto vira
+um vetor de pesos das suas palavras, pesando mais ou menos conforme a
+frequência com que aparecem naquele texto. O cosseno compara dois desses
+vetores e vai de 0, sem palavras em comum, a 1, com as mesmas palavras nas
+mesmas proporções.
+
+O aumento indica convergência, mas não acerto, pois os agentes podem passar a
+repetir também o que um deles errou. A medida compara palavras, e não a
+qualidade, e é elevada pelos termos do formato de cada atividade, comuns a
+todas as versões, e pelo crescimento dos textos depois da crítica.
+
+\begin{tabela}{similaridade}{Similaridade média entre as versões dos quatro
+        agentes}{o autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        Atividade & Antes da crítica & Depois da crítica \\ \midrule
+        Visão do produto & 0,53 & 0,67 \\ \midrule
+        É, não é, faz e não faz & 0,51 & 0,73 \\ \midrule
+        Personas & 0,73 & 0,87 \\ \midrule
+        Jornadas & 0,65 & 0,90 \\ \bottomrule
+    \end{tabular}
+\end{tabela}
+
+O tempo do organizador cresceu a cada atividade
+(Tabela~\ref{tab:tempo-organizador}). Da visão às jornadas, o tempo cresceu 2,5
+vezes, os \emph{tokens}, 1,7 vez e o custo, 5,3 vezes, e ele passou a ocupar
+mais da metade do tempo paralelo.
+
+\begin{tabela}{tempo-organizador}{Tempo e custo do agente organizador}{o autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        Atividade & Tempo & \emph{Tokens} & US\$ & Parte do tempo paralelo \\
+        \midrule
+        Visão do produto & 0:08:38 & 169.300 & 3,06 & 29\% \\ \midrule
+        É, não é, faz e não faz & 0:11:24 & 222.600 & 5,85 & 40\% \\ \midrule
+        Personas & 0:16:00 & 242.200 & 6,48 & 45\% \\ \midrule
+        Jornadas & 0:21:37 & 285.700 & 16,34 & 53\% \\ \bottomrule
+    \end{tabular}
+\end{tabela}
+
+Durante a execução, o organizador juntava as quatro versões e tratava um
+conflito por vez, com perguntas ao facilitador para resolvê-lo e cada vez mais
+itens a agrupar. Algumas perguntas eram ambíguas demais para entender qual
+ponto ele queria resolver. O tamanho do texto sozinho não explica o aumento,
+pois o documento das jornadas é menor que o das personas e demorou mais. Os
+membros rodaram em paralelo, mas o organizador era um só e esperava as decisões
+do facilitador, o que fez dele o gargalo. Como melhoria, pode-se resolver mais
+conflitos na crítica, limitar os itens por versão ou separar em dois passos o
+trabalho de juntar e o de decidir. São quatro atividades diferentes, com uma
+execução cada, e por isso se trata de uma tendência observada, e não de uma
+prova.

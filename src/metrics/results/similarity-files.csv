@@ -1,0 +1,33 @@
+﻿Atividade;Momento;Agente;Arquivo;Palavras
+Visão do produto;antes;PO;src/01-product-vision/po-marina-quintela/1 - individual.md;528
+Visão do produto;antes;UX;src/01-product-vision/uxr-caio-brandao/1 - individual.md;464
+Visão do produto;antes;Arq;src/01-product-vision/arq-helena-vasconcelos/1 - individual.md;459
+Visão do produto;antes;Dev;src/01-product-vision/dev-rafael-takahashi/1 - individual.md;499
+Visão do produto;depois;PO;src/01-product-vision/po-marina-quintela/4 - critica.md;1017
+Visão do produto;depois;UX;src/01-product-vision/uxr-caio-brandao/4 - critica.md;1168
+Visão do produto;depois;Arq;src/01-product-vision/arq-helena-vasconcelos/4 - critica.md;1092
+Visão do produto;depois;Dev;src/01-product-vision/dev-rafael-takahashi/4 - critica.md;1119
+É, não é, faz, não faz;antes;PO;src/02-is-is-not-does-does-not/po-marina-quintela/1 - individual.md;565
+É, não é, faz, não faz;antes;UX;src/02-is-is-not-does-does-not/uxr-caio-brandao/1 - individual - revisão 1.md;506
+É, não é, faz, não faz;antes;Arq;src/02-is-is-not-does-does-not/arq-helena-vasconcelos/1 - individual.md;527
+É, não é, faz, não faz;antes;Dev;src/02-is-is-not-does-does-not/dev-rafael-takahashi/1 - individual - revisão 1.md;705
+É, não é, faz, não faz;depois;PO;src/02-is-is-not-does-does-not/po-marina-quintela/4 - critica.md;897
+É, não é, faz, não faz;depois;UX;src/02-is-is-not-does-does-not/uxr-caio-brandao/4 - critica.md;805
+É, não é, faz, não faz;depois;Arq;src/02-is-is-not-does-does-not/arq-helena-vasconcelos/4 - critica.md;899
+É, não é, faz, não faz;depois;Dev;src/02-is-is-not-does-does-not/dev-rafael-takahashi/4 - critica.md;725
+Personas;antes;PO;src/03-personas/po-marina-quintela/1 - individual.md;959
+Personas;antes;UX;src/03-personas/uxr-caio-brandao/1 - individual.md;1237
+Personas;antes;Arq;src/03-personas/arq-helena-vasconcelos/1 - individual.md;1054
+Personas;antes;Dev;src/03-personas/dev-rafael-takahashi/1 - individual.md;996
+Personas;depois;PO;src/03-personas/po-marina-quintela/4 - critica - revisão 1.md;2022
+Personas;depois;UX;src/03-personas/uxr-caio-brandao/4 - critica.md;2260
+Personas;depois;Arq;src/03-personas/arq-helena-vasconcelos/4 - critica - revisão 1.md;1644
+Personas;depois;Dev;src/03-personas/dev-rafael-takahashi/4 - critica - revisão 1.md;1757
+Jornadas;antes;PO;src/04-user-journeys/po-marina-quintela/1 - individual.md;646
+Jornadas;antes;UX;src/04-user-journeys/uxr-caio-brandao/1 - individual - revisão 1.md;920
+Jornadas;antes;Arq;src/04-user-journeys/arq-helena-vasconcelos/1 - individual - revisão 1.md;889
+Jornadas;antes;Dev;src/04-user-journeys/dev-rafael-takahashi/1 - individual.md;679
+Jornadas;depois;PO;src/04-user-journeys/po-marina-quintela/4 - critica.md;1352
+Jornadas;depois;UX;src/04-user-journeys/uxr-caio-brandao/4 - critica - revisão 1.md;1319
+Jornadas;depois;Arq;src/04-user-journeys/arq-helena-vasconcelos/4 - critica - revisão 1.md;1498
+Jornadas;depois;Dev;src/04-user-journeys/dev-rafael-takahashi/4 - critica.md;1218

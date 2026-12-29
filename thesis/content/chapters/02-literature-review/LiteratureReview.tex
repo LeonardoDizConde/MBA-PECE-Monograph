@@ -30,13 +30,15 @@ direta com o produto. Além disso, começou a considerar entregas mais simples,
 visando o MVP, no lugar de entregas mais complexas. Essas duas mudanças foram
 os motivos de tornar o processo enxuto.
 
-De acordo com Caroli, o workshop é útil em situações em que se quer trabalhar
-de maneira sucinta ou em organização e times menores. Atividades como sessões
-de idealização, pesquisa de mercado, revisão de arquitetura, entrevistas com
-usuários ou análise da concorrência são consideradas importantes para o
-entendimento necessário para construir o produto, segundo o autor. A abordagem
-permite usar MVPs anteriores já estudados e testados em produtos, o que acaba
-gerando um ciclo de construção, coleta de opinião dos usuários e aprendizado.
+De acordo com \citeonline{caroli2018}, o \emph{workshop} é útil em duas
+situações principais. Em grandes projetos, ajuda a começar de forma enxuta e a
+entregar valor mais cedo e com mais frequência. Em organizações menores, como
+\emph{startups}, ajuda a transformar em \emph{software} uma ideia já testada. O
+\emph{workshop}, porém, não substitui sessões de ideação, entrevistas com
+usuários, pesquisa de mercado, revisão de arquitetura ou análise da
+concorrência. Ele é uma parte do entendimento necessário para construir o
+produto, e o seu encaixe com essas atividades depende do contexto de cada
+organização.
 
 \subsection{O Produto Mínimo Viável}
 
@@ -52,7 +54,7 @@ Valor (interesse do negócio), executável (que é possível de se fazer) e usá
 (agrada o usuário), mas que também possua um diferencial que faça com que o
 usuário divulgue gratuitamente.
 
-\subsection{Preparações para o workshop}
+\subsection{Preparações para o workshop}\label{sec:preparacoes-workshop}
 
 O \emph{Lean Inception} foi idealizado para que ocorra presencialmente.
 \citeonline{caroli2018} recomenda reservar uma sala exclusiva para o
@@ -62,32 +64,39 @@ manter sempre as informações visíveis a todos. Além desses itens, também é
 necessária a presença de uma pessoa facilitadora experiente e da seleção dos
 participantes para o \emph{workshop}.
 
-Além do facilitador, apresentado a seguir, pode-se considerar que existem dois
-grupos de participantes: os membros ativos e os \emph{stakeholders}. Os membros
-ativos são as pessoas diretamente envolvidas na compreensão e na implantação do
-produto (desenvolvedores, QA's, \emph{product owners}, \emph{designers}),
-enquanto que os \emph{stakeholders} são os participantes que, no mínimo, devem
-participar das atividades de \emph{kick-off} e do \emph{showcase}.
+Além do facilitador, apresentado a seguir, existem dois grupos de
+participantes: os membros ativos e os \emph{stakeholders}. Segundo a
+Caroli.org~\cite{caroli2014,caroli2023,caroli2025}, os membros ativos são as
+pessoas diretamente envolvidas na compreensão e na implementação do produto e
+participam de todas as sessões do \emph{workshop}. São, por exemplo,
+\emph{product owners}, gerentes de produto e de projeto, \emph{tech leads},
+desenvolvedores, QA's, \emph{scrum masters} e profissionais de UX, que trazem
+as perspectivas do negócio, do usuário e da técnica. Os \emph{stakeholders},
+como patrocinadores, usuários finais e representantes de áreas como jurídico,
+vendas e marketing, são impactados pelo projeto, mas não têm tempo para todas
+as sessões e participam, no mínimo, do \emph{kick-off} e do \emph{showcase}.
+\citeonline{caroli2022} descreve o \emph{Lean Inception} como um
+\emph{workshop} planejado para um time de cerca de 12 pessoas.
 
-O facilitador é um participante que atua como mediador, sem assumir um papel de
-líder ou de participante principal, atuando de maneira neutra. Seu papel é de
-garantir o fluxo das conversas e coordenar as atividades, usando como apoio
-ferramentas como agenda \emph{burn-up} e estacionamento de ideias.
+O facilitador guia as discussões como mediador, sem ser o participante
+principal. Ele não interfere nas decisões do grupo, e cabe a ele manter o fluxo
+das conversas e coordenar as atividades, com apoio de ferramentas como a agenda
+\emph{burn-up} e o estacionamento de ideias.
 
 A agenda \emph{burn-up} serve para identificar atrasos, para que se ajuste o
 fluxo ou cronograma das atividades. Ela consiste de um quadro em que é disposto
 os blocos de tempo da semana e as atividades escritas em \emph{post-its}, que
-são movidas conforme o avanço das atividades. Já o estacionamento de ideias
-baseia-se em um espaço onde é registrado tópicos e temas que não são o foco do
-momento, mas que devem ser revisitados no final da atividade atual ou de outras
-ainda não começadas.
+são movidas conforme o avanço das atividades. Já o estacionamento de ideias é
+um espaço onde são registrados os tópicos que não são o foco do momento,
+revisados ao fim de cada dia e no encerramento do \emph{workshop}.
 
 \subsection{A agenda}
 
 O workshop é composto de uma ordem de atividades, em que o resultado de uma
 serve como ponto de início da próxima. A Figura~\ref{fig:agenda-lean-inception}
 apresenta a agenda, com as atividades distribuídas ao longo da semana, e cada
-uma delas é descrita a seguir.
+uma delas é descrita a seguir. A ordem segue a agenda publicada no site do
+autor, que antecipa as jornadas em relação à apresentada no livro.
 
 \begin{figura}{agenda-lean-inception}{Agenda de um Lean Inception}{%
         \url{https://caroli.org/livro/lean-inception-como-alinhar-pessoas-e-construir-o-produto-certo/}.}  % chktex 44
@@ -117,10 +126,10 @@ homogênea~\cite{caroli2018}.
 
 \subsubsection{O produto é, não é, faz e não faz}
 
-Essa atividade é dividida em três subatividades: o quadro de é, não é, faz e
-não faz, o esclarecimento dos objetivos e o entendimento dos
-\emph{trade-offs}~\cite{caroli2018}. Na primeira, um quadro é dividido em
-quatro quadrantes, com o nome do produto em destaque acima deles, nos quais os
+Além do quadro de é, não é, faz e não faz, esta etapa reúne duas atividades que
+o livro apresenta à parte, o esclarecimento dos objetivos e o entendimento dos
+\emph{trade-offs}~\cite{caroli2018}. No quadro, o espaço é dividido em quatro
+quadrantes, com o nome do produto em destaque acima deles, nos quais os
 participantes colam \emph{post-its} com características do produto. As notas
 afins são lidas e agrupadas. Substantivos e adjetivos vão em ``é'' e verbos em
 ``faz''. A atividade alinha o entendimento e esclarece decisões estratégicas,
@@ -129,8 +138,7 @@ como o que o produto nunca fará e o que ainda não deve fazer.
 Após isso, partimos para o esclarecimento dos objetivos, em que cada
 participante escreve individualmente três objetivos de negócio, respondendo à
 pergunta ``se você tiver que resumir o produto em três objetivos, quais
-seriam?'' % chktex 38
-As respostas são compartilhadas em um \emph{canvas} comum, em que são
+seriam?'' As respostas são compartilhadas em um \emph{canvas} comum, em que são % chktex 38
 agrupadas por similaridade e reescritas coletivamente, e os itens que não são
 objetivos são descartados, deixando o foco do projeto nítido.
 
@@ -154,7 +162,8 @@ do usuário e devem ser revisadas sempre que surgirem novos aprendizados. A
 Figura~\ref{fig:personas-lean-inception} mostra um exemplo de personas criadas
 nessa atividade.
 
-\begin{figura}{personas-lean-inception}{Exemplo de personas criadas na atividade}{%
+\begin{figura}{personas-lean-inception}{Exemplo de personas criadas na
+atividade}{%
         \url{https://caroli.org/atividade-identificando-personas/}.}  % chktex 44
     \includegraphics[width=0.8\textwidth]{
         thesis/assets/images/lean-inception-personas.jpg}
@@ -176,9 +185,8 @@ produto. Objetivos (colunas) e personas (linhas), ambos em ordem de prioridade,
 da esquerda para a direita e de cima para baixo, formam uma matriz. Para cada
 combinação, começando pelas de maior prioridade, a equipe levanta as
 funcionalidades necessárias, guiada por perguntas como ``o que deve ter no
-produto para atender às necessidades da persona?'' % chktex 38
-e ``quais funcionalidades devemos construir para atingir esse
-objetivo?''. % chktex 38
+produto para atender às necessidades da persona?'' e ``quais funcionalidades % chktex 38
+devemos construir para atingir esse objetivo?''. % chktex 38
 
 Recomenda-se limitar a três ou quatro objetivos e personas, que podem ser
 priorizados distribuindo cinco \emph{post-its} com ``\$'' por grupo, e
@@ -220,16 +228,15 @@ documentadas, mas não seguem adiante~\cite{caroli2018}.
 
 \subsubsection{Sequenciador de funcionalidades}
 
-Essa atividade é dividida em duas subatividades: a construção do sequenciador e
-o cálculo de esforço, tempo e custo. Na primeira, o sequenciador é um quadro de
-ondas numeradas de tamanho semelhante, onde cada linha comporta até três
-cartões. As funcionalidades são distribuídas em ondas numeradas, a partir da
-jornada mais prioritária, mais precisamente da primeira funcionalidade dela,
-respeitando seis regras~\cite{caroli2018}: cada onda deve ter no máximo três
-cartões e, no máximo, um cartão vermelho; não pode haver três cartões apenas
-amarelos ou vermelhos; a soma do esforço não pode passar de cinco ``E''; a soma
-de valor deve ser de, no mínimo, quatro ``\$'' e quatro corações; e as
-dependências devem estar em ondas anteriores.
+O sequenciador é seguido de outra atividade, o cálculo de esforço, tempo e
+custo. O sequenciador é um quadro de ondas numeradas de tamanho semelhante,
+onde cada linha comporta até três cartões. As funcionalidades são distribuídas
+em ondas numeradas, a partir da jornada mais prioritária, mais precisamente da
+primeira funcionalidade dela, respeitando seis regras~\cite{caroli2018}: cada
+onda deve ter no máximo três cartões e, no máximo, um cartão vermelho; não pode
+haver três cartões apenas amarelos ou vermelhos; a soma do esforço não pode
+passar de cinco ``E''; a soma de valor deve ser de, no mínimo, quatro ``\$'' e
+quatro corações; e as dependências devem estar em ondas anteriores.
 
 Em caso de dúvida entre duas funcionalidades, pergunta-se qual delas é mais
 prioritária para o MVP. Ao final, identificam-se o MVP e seus incrementos,
@@ -245,8 +252,8 @@ sequenciador com as funcionalidades distribuídas em ondas.
 \end{figura}
 
 Após isso, partimos para o cálculo de esforço, tempo e custo. Como as ondas têm
-tamanho semelhante, escolhem-se duas ou três como amostra. Essa subatividade é,
-por sua vez, dividida em quatro: o detalhamento da amostra em tarefas, o
+tamanho semelhante, escolhem-se duas ou três como amostra. Esse cálculo é, por
+sua vez, dividido em quatro: o detalhamento da amostra em tarefas, o
 dimensionamento das tarefas, a estimativa de custo e tempo e o cálculo da
 média~\cite{caroli2018}.
 
@@ -289,15 +296,18 @@ presença dos \emph{stakeholders}~\cite{caroli2018}.
 
 \section{Agente com LLM}\label{sec:agente-llm}
 
-Um agente baseado em LLM é um sistema em que o modelo conduz a execução de uma
-tarefa, decidindo como realizá-la e quais ferramentas usar, ao contrário dos
-fluxos de trabalho em que a sequência de passos é predefinida em código. Vários
-agentes podem ser combinados para executar uma mesma tarefa, e este trabalho se
-apoia em dois referenciais: o sistema multiagente da Anthropic, que organiza a
-divisão do trabalho, e o debate multiagente, que organiza a interação entre os
-agentes.
+O termo agente é usado de diversas maneiras, desde sistemas totalmente
+autônomos, que operam por longos períodos, até implementações mais
+prescritivas, que seguem fluxos de trabalho predefinidos. A Anthropic reúne
+essas variações sob o nome de sistemas agênticos~\cite{anthropic2024}. Neste
+trabalho, o termo é usado no segundo sentido: um agente é uma LLM que assume um
+perfil e executa uma tarefa predefinida. Vários agentes podem ser combinados
+para executar uma mesma tarefa, e este trabalho se apoia em dois referenciais:
+o sistema multiagente da Anthropic~\cite{anthropic2025}, que organiza a divisão
+do trabalho, e o debate multiagente~\cite{du2023}, que organiza a interação
+entre os agentes.
 
-\subsection{Orquestrador e subagentes}
+\subsection{Orquestrador e subagentes}\label{sec:orquestrador-subagentes}
 
 No sistema multiagente descrito pela Anthropic~(\citeyear{anthropic2025}), um
 agente líder analisa a demanda, planeja a abordagem e registra o plano em uma
@@ -314,12 +324,13 @@ critérios como precisão, completude e qualidade das fontes, e complementada po
 testes com pessoas, que identificaram falhas que a avaliação automática não
 captou~\cite{anthropic2025}.
 
-\subsection{Interação entre agentes}
+\subsection{Interação entre agentes}\label{sec:interacao-agentes}
 
 \citeonline{du2023} propõem que várias instâncias de um modelo respondam de
 forma independente a uma mesma pergunta e, em seguida, cada uma leia e critique
-as respostas das demais e atualize a sua. O processo se repete por várias
-rodadas, até os agentes convergirem para uma resposta comum. Nos testes de
+as respostas das demais e atualize a sua. O processo se repete por um número
+definido de rodadas, ao fim das quais as respostas tendem a
+convergir~\cite{du2023}. Nos testes de
 raciocínio e de fatos, medidos pela acurácia das respostas e, nas biografias,
 pela conferência de cada fato gerado com fatos de referência, o debate superou
 o uso de um único modelo e reduziu respostas incorretas e alucinações, pois os
@@ -332,12 +343,13 @@ resultado deixou de melhorar na tarefa de aritmética.
 
 A própria Anthropic aponta que os agentes não são determinísticos, de modo que
 a execução pode variar mesmo com o mesmo \emph{prompt}, e que os subagentes não
-se coordenam entre si durante a execução, o que torna o arranjo menos adequado
-a tarefas com muita dependência entre as partes. O uso de vários agentes também
-consome mais recursos do que uma conversa com um único
-agente~\cite{anthropic2025}. No debate, o consenso não é necessariamente
-correto: os agentes podem afirmar com confiança uma resposta errada, e debates
-longos fazem o modelo focar nas respostas mais recentes~\cite{du2023}.
+se coordenam entre si durante a execução. Aponta ainda que o arranjo não se
+ajusta bem a tarefas com muita dependência entre as partes. O uso de vários
+agentes também consome mais recursos do que uma conversa com um único
+agente~\cite{anthropic2025}. No debate, não é porque os agentes concordaram em
+algo que necessariamente está correto, eles podem afirmar com confiança uma
+resposta errada, e debates longos fazem o modelo focar nas respostas mais
+recentes~\cite{du2023}.
 
 \section{Considerações do Capítulo}
 

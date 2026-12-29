@@ -1,176 +1,146 @@
 \chapter{Introdução}\label{cap:introducao}
-
 Os modelos de linguagem de larga escala, também chamados de LLM (\emph{Large
-    Language Models}), são uma aplicação da inteligência artificial (IA) e estão
+Language Models}), são uma aplicação da inteligência artificial (IA) e estão
 cada vez mais sendo usados para o desenvolvimento de \emph{software}. Duas
 grandes empresas apresentaram publicamente essa adoção: o CEO da Microsoft
 estimou que 20\% a 30\% do código nos repositórios da empresa é escrito por
 IA~\cite{techrepublic2025} e a Alphabet, proprietária do grupo Google, declarou
 que mais de um quarto do código novo do Google também foi gerado através deste
 meio~\cite{pichai2024}.
-
 Esta adoção também se aplica a quem está começando na área de tecnologia.
-Segundo uma pesquisa realizada pelo Stack Overflow, cerca de 39,5\% dos
-usuários que declararam estar aprendendo a programar estão usando IA
-diariamente e 18,7\% semanalmente~\cite{stackoverflow2025}. O GitHub,
-plataforma de hospedagem de código, relatou um comportamento similar entre os
-novos usuários da plataforma. Em uma publicação em seu blog oficial, foi
-reportado que o lançamento do Copilot Free, versão gratuita de seu assistente
-de programação baseado em LLM, no fim de 2024, coincidiu com um salto nos
-cadastros~\cite{github2025}. Em março de 2025, a plataforma registrou recorde
-de 255 mil novos contribuidores mensais em repositórios de código
-aberto~\cite{github2025}.
-
+Segundo uma pesquisa realizada pelo Stack Overflow, cerca de 39,5\% dos usuários
+que declararam estar aprendendo a programar estão usando IA diariamente e 18,7\%
+semanalmente~\cite{stackoverflow2025}. O GitHub, plataforma de hospedagem de
+código, relatou um comportamento similar entre os novos usuários da plataforma.
+Em uma publicação em seu blog oficial, foi reportado que o lançamento do Copilot
+Free, versão gratuita de seu assistente de programação baseado em LLM, no fim de
+2024, coincidiu com um salto nos cadastros~\cite{github2025}. Em março de 2025,
+a plataforma registrou recorde de 255 mil novos contribuidores mensais em
+repositórios de código aberto~\cite{github2025}.
 Esses dados sugerem que a barreira inicial para construir um \emph{software}
-diminuiu. Contudo a dificuldade do \emph{software} não está apenas em
-construí-lo, mas em decidir o que construir, ou seja, quais problemas resolver,
-para quem e com qual escopo. Segundo uma reportagem da \emph{IEEE Spectrum}
-(2005), estima-se que cerca de 5\% a 15\% dos projetos de tecnologia da
-informação (TI) são abandonados antes ou logo após a entrega, por serem
-considerados inadequados~\cite{charette2005}. Entre as causas de fracasso,
-estão fatores como objetivos irrealistas ou não articulados, requisitos mal
-definidos e comunicação deficiente entre clientes, desenvolvedores e
-usuários~\cite{charette2005}.
-
+diminuiu. Com isso, o peso se desloca para o que se pretende construir, ou seja,
+quais problemas resolver, para quem e com qual escopo, e para a arquitetura do
+que será construído. Segundo uma reportagem da \emph{IEEE Spectrum} (2005),
+estima-se que cerca de 5\% a 15\% dos projetos de tecnologia da informação (TI)
+são abandonados antes ou logo após a entrega, por serem considerados
+inadequados~\cite{charette2005}. Entre as causas de fracasso, estão fatores como
+objetivos irrealistas ou não articulados, requisitos mal definidos e comunicação
+deficiente entre clientes, desenvolvedores e usuários~\cite{charette2005}.
 Esses dados indicam que as causas para um \emph{software} falhar começam antes
 mesmo da implementação do código, ou seja, o código não é o único fator de seu
 êxito. Se as LLMs tornaram o desenvolvimento mais acessível, as etapas
-anteriores ganham uma importância maior. Nesse contexto, o \emph{Lean
-    Inception} propõe alinhar pessoas com diferentes experiências para
-construir um produto digital~\cite{caroli2018} e, por ser um \emph{framework} que
-possibilita agilizar a concepção de um produto digital, pode ser um bom
-complemento.
-
+anteriores ganham uma importância maior. Nesse contexto, o \emph{Lean Inception}
+propõe alinhar pessoas com diferentes experiências para construir um produto
+digital~\cite{caroli2018} e, por ser um \emph{framework} que possibilita
+agilizar a concepção de um produto digital, pode ser um bom complemento.
 Nem sempre há tempo para reunir todos os envolvidos na oficina, e nem sempre a
-equipe dispõe de membros com as aptidões e os conhecimentos desejados para a
-concepção de um produto. Uma equipe em que ninguém conhece o desenvolvimento de
-aplicações com \emph{blockchain}, por exemplo, concebe um produto dessa área
-sem confrontar as suas ideias com quem conheça o assunto. Nesses casos, a LLM
-pode ocupar o lugar das visões ausentes, com membros ativos que reúnem os
-conhecimentos que faltam à equipe. A hipótese do autor é que os agentes, como
-membros ativos, podem levantar visões, ideias e cenários que um profissional
-teria e que seriam ignorados pela equipe. Diante disso, este trabalho investiga
-em que medida as LLMs conseguem apoiar a execução desse \emph{framework} na
-concepção de um produto digital.
+equipe tem os conhecimentos que o produto pede. Nesses casos, a LLM pode ocupar
+o lugar das visões que faltam, com membros ativos que reúnem esses
+conhecimentos. A hipótese é que os agentes, como membros ativos, podem trazer
+visões, ideias e cenários que um profissional traria e que a equipe não teria
+pensado. Diante disso, este trabalho investiga em que medida as LLMs conseguem
+apoiar a execução desse \emph{framework} na concepção de um produto digital.
 
 \section{Objetivo}
-
 O objetivo principal deste trabalho é propor um método para conduzir o
-\emph{Lean Inception} com o apoio de LLMs, que sirva a quem conduz a oficina
-para ocupar, com a revisão humana, lacunas de visão e de conhecimento da
-equipe. No método, agentes personalizados ocupam o lugar dos membros ativos, e
-ele é aplicado em um experimento: a concepção de uma carteira virtual
-biométrica, como prova de conceito. São objetivos específicos: (i) definir o
-método, com base na revisão bibliográfica e no trabalho relacionado; (ii)
-aplicá-lo na prova de conceito, conduzindo as atividades do \emph{Lean
-    Inception} com a LLM; e (iii) analisar o resultado de cada atividade,
-comparando-o com as expectativas do autor, para indicar o que não atingiu, o
-que atingiu e o que superou essas expectativas.
+\emph{Lean Inception} com o apoio de LLMs. Os agentes assumem o lugar dos
+membros ativos da oficina, permitindo a execução por pessoas que não têm na
+equipe todas as visões e conhecimentos que o produto pede. Um humano revisa tudo
+o que os agentes produzem.
+Os objetivos específicos são: (i) definir o método, com base na revisão
+bibliográfica e no trabalho relacionado; (ii) definir os critérios para avaliar
+o método; (iii) aplicar o método em uma prova de conceito; e (iv) analisar o
+resultado de cada atividade executada, comparando-o com o esperado, para indicar
+o que não atingiu, o que atingiu e o que superou essas expectativas.
+O método usa as LLMs para ocupar visões ausentes, mas mantém o facilitador na
+condução e na revisão de cada etapa, e não espera, com isso, obter uma concepção
+perfeita, já que o trabalho de \citeonline{leao2024}, restrito a uma única
+atividade, apontou inconsistências nas respostas do modelo. O propósito é mais
+modesto: oferecer a quem se interessar por apoiar a concepção de um produto com
+LLMs algum \emph{insight} sobre o que elas podem trazer e onde falham.
 
-O método usa as LLMs para ocupar visões ausentes, mas mantém o autor na
-condução e na revisão de cada etapa, e não espera, com isso, obter uma
-concepção perfeita. O trabalho de \citeonline{leao2024}, restrito a uma única
-atividade, apontou inconsistências nas respostas do modelo. Ele e o sistema da
-Anthropic~\cite{anthropic2025} diferem deste trabalho em modelo e em escopo, e
-por isso servem de alerta e não de evidência sobre o que ocorrerá aqui. O
-propósito é mais modesto: oferecer a quem se interessar por apoiar a concepção
-de um produto com LLMs algum \emph{insight} sobre o que elas podem trazer e
-onde falham.
+\section{Justificativa}
+O \emph{Lean Inception} é planejado para um time de cerca de 12
+pessoas~\cite{caroli2022}, com visões diferentes sobre o produto, mas nem toda
+equipe consegue reunir esse time. É o caso de uma \emph{startup} no início, de
+uma equipe pequena de tecnologia ou de uma pessoa sozinha com uma ideia. Por
+exemplo, uma equipe pequena que queira conceber um produto com \emph{blockchain}
+pode não ter quem entenda da tecnologia, da regulação nem da experiência do
+usuário. Assim, o produto é pensado sem confrontar as ideias com quem conhece o
+assunto.
 
-A prova de conceito terá como escopo o domínio da carteira virtual biométrica.
-Ela foi escolhida por um critério prático: o autor conhece o domínio da
-identificação, o que permite avaliar o que a LLM produz e compará-lo com o que
-esperava. A identificação está presente no cotidiano, como no reconhecimento
-facial para acesso a instalações (residenciais ou corporativas), em
-dispositivos móveis e em \emph{softwares} de diversos tipos.
-
-\section{Justificativas}
-
-\citeonline{leao2024} propõem um processo baseado em \emph{prompt
-    engineering} para construir \emph{proto-personas} durante o \emph{Lean
-    Inception}. Considerando que esse problema já motivou propostas de apoio por
-IA, este trabalho segue na mesma direção, porém considera as atividades do
-\emph{framework} como um todo e analisa o desempenho da LLM em cada uma delas.
-Além disso, enquanto o trabalho de \citeonline{leao2024} se restringe à
-atividade de criação de \emph{proto-personas}, aqui as LLMs ocupam o lugar dos
-membros ativos em todas as atividades.
-
-Assim, o \emph{Lean Inception} incentiva a reunião de pessoas com visões
-diferentes sobre o produto~\cite{caroli2018}, mas nem sempre todas elas estão
-disponíveis para participar da oficina. Quando falta uma dessas visões, a
-concepção corre o risco de partir de pressupostos não confrontados.
+\citeonline{leao2024} propõem um processo baseado em \emph{prompt engineering}
+para construir proto-personas durante o \emph{Lean Inception}. Isso mostra que o
+problema já motivou propostas de apoio por IA. Este trabalho segue na mesma
+direção, mas com dois avanços. Aqui, a equipe de membros ativos é toda formada
+por agentes, com perfis diferentes que se criticam, e não apenas por um perfil.
+Além disso, o método abrange todas as atividades, e não só a de
+proto-personas.
 
 \section{Método de Pesquisa}
-
 Quanto à abordagem, a pesquisa é predominantemente qualitativa, pois analisa o
 conteúdo gerado em cada atividade, com medidas numéricas descritivas simples
 como apoio. Quanto aos objetivos, é exploratória, por investigar em que medida
 as LLMs conseguem apoiar a execução do \emph{Lean Inception}, tema ainda pouco
 explorado, uma vez que o trabalho relacionado identificado se restringe à
 atividade de proto-personas~\cite{leao2024}.
-
 Quanto aos procedimentos, é um estudo experimental, em que o método é aplicado
-à concepção de uma carteira virtual biométrica, como prova de conceito.
-
-Os produtos da pesquisa são os \emph{prompts} de cada atividade, os resultados
-da execução do \emph{Lean Inception} com a LLM, um método de uso e o
-\emph{feedback} sobre o que foi bom e ruim. Para obtê-los, a pesquisa é
-conduzida em cinco etapas: (i) revisão bibliográfica do livro que descreve o
-\emph{Lean Inception}~\cite{caroli2018}, para identificar as atividades da
-agenda e o resultado esperado de cada uma, e de trabalhos sobre agentes
-baseados em LLM e sobre o uso de LLMs no \emph{Lean Inception}; (ii) definição
-do método de uso, a partir da revisão; (iii) escrita dos \emph{prompts} de cada
-atividade, incluindo a preparação da equipe de membros ativos; (iv) execução
-das atividades do \emph{Lean Inception} com a LLM, com o registro dos
-resultados; e (v) análise do que foi bom e ruim em cada atividade, comparando o
-resultado obtido com o que o autor esperava, registrado antes da execução. O
-método, as premissas e a avaliação são detalhados no Capítulo~\ref{cap:metodo}.
-
+em uma prova de conceito.
+Os produtos da pesquisa são o método, os critérios de avaliação, os
+\emph{prompts} de cada atividade, os resultados da execução do \emph{Lean
+Inception} com a LLM e o \emph{feedback} sobre o que foi bom e ruim. Para
+obtê-los, a pesquisa é conduzida em seis etapas: (i) revisão bibliográfica do
+livro que descreve o \emph{Lean Inception}~\cite{caroli2018}, para identificar
+as atividades da agenda e o resultado esperado de cada uma, e de trabalhos sobre
+agentes baseados em LLM e sobre o uso de LLMs no \emph{Lean Inception}; (ii)
+definição do método, a partir da revisão; (iii) definição dos critérios de
+avaliação do método; (iv) escrita dos \emph{prompts} de cada atividade,
+incluindo a preparação da equipe de membros ativos; (v) execução das atividades
+do \emph{Lean Inception} com a LLM, com o registro dos resultados; e (vi)
+análise do que foi bom e ruim em cada atividade, comparando o resultado obtido
+com o esperado, registrado antes da execução. O método é detalhado no
+Capítulo~\ref{cap:metodo}, a aplicação, no Capítulo~\ref{cap:aplicacao}, e a
+avaliação, no Capítulo~\ref{cap:resultados}.
 O livro do \emph{Lean Inception} foi adotado por indicação de um professor. O
 trabalho de \citeonline{leao2024} foi encontrado em uma busca por quem já havia
 aplicado LLMs a essa oficina. Os demais trabalhos vieram de uma busca
 exploratória por abordagens simples, pois existem \emph{frameworks} que usam IA
 para gerar visões de produto e apoiar outras atividades, sem o \emph{Lean
-    Inception}, mas adotá-los ampliaria o escopo além do tempo disponível.
+Inception}, mas adotá-los ampliaria o escopo além do tempo disponível.
 
 \section{Uso de Inteligência Artificial (IA) Generativa}
-
-Este trabalho fez uso de inteligência artificial generativa em duas frentes. Na
-primeira, como apoio à escrita: propostas de reescrita de trechos, revisão
-gramatical, ortográfica e sintática, melhoria da fluidez do texto e
-direcionamentos de continuidade textual. Na segunda, como apoio à execução das
-atividades do \emph{Lean Inception}, que constituem o objeto de estudo deste
-trabalho.
-
-Foram utilizados exclusivamente modelos da família Claude, da Anthropic,
-acessados por meio do Claude Code. Esses modelos aplicam marcação legível por
-máquina ao conteúdo gerado, por meio de marcas d'água embutidas no texto, em
-conformidade com o Código de Práticas sobre Transparência de Conteúdo Gerado
-por IA, relacionado ao Artigo 50(2) do Regulamento de Inteligência Artificial
-da União Europeia~\cite{anthropic2026}.
-
+Este trabalho usou IA generativa como ferramenta de apoio em duas partes. Na
+escrita do texto, ela ajudou na melhoria de trechos escritos pelo autor, na
+revisão gramatical, ortográfica e sintática e na fluidez. Ela também deu ideias
+de como seguir para o próximo capítulo, mas o texto foi escrito pelo autor. Nos
+\emph{prompts}, o autor descreveu tudo o que queria, e a IA ajudou a formatá-los
+e a melhorar a estrutura. As sugestões dadas foram revisadas pelo autor, e só
+entraram as que ele aceitou.
+A IA também foi usada na execução das atividades do \emph{Lean Inception}, mas
+essa é a parte que o trabalho estuda, e não um apoio ao autor. Ela é descrita
+nos Capítulos~\ref{cap:metodo} e~\ref{cap:aplicacao}.
+Foram usados apenas modelos da família Claude, da Anthropic, pelo Claude Code.
+Segundo a Anthropic, os modelos compatíveis marcam o texto gerado com marcas
+d'água, inclusive no Claude Code. A empresa assinou o Código de Práticas sobre
+Transparência de Conteúdo Gerado por IA, ligado ao Artigo 50(2) do Regulamento
+de Inteligência Artificial da União Europeia~\cite{anthropic2026}.
 Todo o conteúdo produzido com apoio da ferramenta foi revisado, validado e
-editado pelo autor, que assume integral responsabilidade pelo resultado final.
+editado pelo autor, que assume a responsabilidade pelo resultado final.
 
 \section{Estrutura do Trabalho}
-
 O Capítulo~\ref{cap:revisao}, Revisão Bibliográfica, apresenta o embasamento
 teórico sobre o \emph{Lean Inception}, com sua origem e finalidade, o Produto
 Mínimo Viável, a preparação do \emph{workshop} e as atividades da agenda, e
 sobre os agentes baseados em LLM.
-
-O Capítulo~\ref{cap:trabalhos-relacionados}, Trabalhos Relacionados, apresenta
-o trabalho que aplica uma LLM a uma atividade do \emph{Lean Inception}.
-
-O Capítulo~\ref{cap:metodo}, Método Proposto, apresenta o método para conduzir
-o \emph{Lean Inception} com o apoio da LLM e a forma de avaliá-lo.
-
-O Capítulo~\ref{cap:aplicacao}, Aplicação do Método, apresenta a execução do
-\emph{Lean Inception} com o apoio da LLM, com os perfis dos membros ativos, os
+O Capítulo~\ref{cap:trabalhos-relacionados}, Trabalhos Relacionados, apresenta o
+trabalho que aplica uma LLM a uma atividade do \emph{Lean Inception}.
+O Capítulo~\ref{cap:metodo}, Método Proposto, apresenta o método para conduzir o
+\emph{Lean Inception} com o apoio da LLM.
+O Capítulo~\ref{cap:aplicacao}, Aplicação do Método, apresenta a prova de
+conceito, os limites da execução, os perfis dos membros ativos, os
 \emph{prompts} utilizados e o que foi gerado em cada atividade.
-
-O Capítulo~\ref{cap:resultados}, Análise de Resultados, descreve a avaliação do
-que foi gerado em cada atividade e o desempenho da LLM nelas.
-
+O Capítulo~\ref{cap:resultados}, Análise de Resultados, apresenta a forma de
+avaliar a execução e descreve a avaliação do que foi gerado em cada atividade e
+o desempenho da LLM nelas.
 O Capítulo~\ref{cap:consideracoes}, Considerações Finais, descreve as
 conclusões, as contribuições do trabalho e as propostas de trabalhos futuros.

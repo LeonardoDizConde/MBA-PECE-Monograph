@@ -3,42 +3,68 @@
 % Conclusões, contribuições do trabalho e sugestões de trabalhos futuros.
 % ============================================================================
 \chapter{Considerações Finais}\label{cap:consideracoes}
-
-[Este capítulo descreve as conclusões e as contribuições do trabalho e sugestões
-    de trabalhos futuros.]
+Este capítulo apresenta as conclusões, as contribuições do trabalho e as
+sugestões de trabalhos futuros.
 
 \section{Conclusões}
-
- [Texto.]
+Este trabalho investigou em que medida as LLMs conseguem apoiar a execução do
+\emph{Lean Inception}. Nas quatro atividades executadas, os agentes produziram
+os resultados no formato esperado, levantaram pontos com fontes e criticaram uns
+aos outros. Ademais, escreveram mais do que o pedido, opinaram fora da sua área
+e propagaram falhas entre as atividades, o que confirma que a revisão humana é
+necessária.
+Conclui-se que as LLMs conseguem apoiar a concepção do produto, desde que um
+facilitador revise o que é produzido. Raramente, elas podem dar uma boa ideia ou
+ajudar a ver algo que ninguém está vendo, como o celular sem biometria forte. No
+geral, porém, o que produzem é mediano e não substitui a equipe.
+Na percepção do autor, que foi o facilitador, a execução é fácil, mas
+trabalhosa. Cada agente precisa ser disparado em um contexto isolado, um a um, e
+a saída de cada um precisa ser lida para decidir se há ajuste. A revisão foi a
+parte mais demorada: para uma geração de cerca de 5 minutos, o autor estima de
+10 a 20 minutos de revisão. É uma estimativa, e não uma medida. No \emph{Lean
+Inception}, todos acompanham a discussão enquanto ela acontece. Com os agentes,
+o facilitador pode conhecer o assunto, mas precisa ler o que foi produzido para
+entender em que ponto a discussão está.
+Os delírios dos agentes eram esperados, mas pesam sobre quem conduz. Quando
+todos deliravam, mudar o \emph{prompt} inicial e executar de novo foi preferível
+a pedir correções.
 
 \section{Contribuições do Trabalho}
-
- [Texto.]
+O trabalho deixa um método para conduzir o \emph{Lean Inception} com agentes,
+com um ciclo de etapas em que o facilitador revisa o que é produzido, os
+\emph{prompts} do fluxo e das atividades, uma forma de avaliar o resultado e o
+registro da execução, disponível no repositório. Para quem não tem a equipe
+completa, o material permite levantar uma primeira concepção, desde que se
+reserve tempo para a revisão.
 
 \section{Trabalhos Futuros}
-
-Como trabalho futuro, propõe-se um modelo híbrido de \emph{Lean Inception}, em
-que pessoas e LLMs participam da mesma oficina. Nele, a LLM ocuparia apenas as
-visões que faltam à equipe, como um perfil de experiência ou uma especialidade
-que ninguém reúne, e não todos os membros ativos, como neste trabalho. Essa
-configuração responde diretamente à motivação apresentada na Introdução, de que
-nem sempre há tempo ou membros com as experiências desejadas, e permitiria
-comparar o resultado do modelo híbrido com o da oficina simulada integralmente
-por LLMs.
-
+Como primeiro trabalho futuro, propõe-se terminar a execução do método, com as
+atividades que ficaram fora deste estudo, do \emph{brainstorming} de
+funcionalidades ao \emph{canvas} MVP.
+Propõe-se também um modelo híbrido de \emph{Lean Inception}, em que pessoas e
+LLMs participam da mesma oficina. Nele, a LLM ocuparia apenas as visões que
+faltam à equipe, como um perfil de experiência ou uma especialidade que ninguém
+reúne, e não todos os membros ativos, como neste trabalho. Essa configuração
+atenderia as equipes que conseguem reunir parte das pessoas e permitiria
+comparar o seu resultado com o da oficina simulada por LLMs.
 Também se propõe comparar o método com um produto real, concebido por um
 \emph{Lean Inception} real ou por um método semelhante ao proposto, em
-substituição ao resultado esperado registrado pelo autor, que neste trabalho
-serve apenas como forma de medir o que foi produzido.
-
+substituição ao resultado esperado registrado antes da execução.
 Outra possibilidade é repetir o método em domínios diferentes do da carteira
 virtual biométrica, para verificar se as divergências e a propagação de falhas
-observadas se repetem. Pode-se ainda, ao fim do \emph{Lean Inception}, usar o
-resultado para gerar requisitos, por exemplo com a técnica \emph{Product
-    Backlog Building}, de Caroli. Esse desdobramento, porém, foge do escopo da
-concepção do produto tratado neste trabalho.
-
+observadas se repetem. Pode-se ainda, ao final do \emph{Lean Inception}, usar o
+resultado para gerar requisitos, por exemplo com a técnica \emph{Product Backlog
+Building}, de Caroli. Esse desdobramento, porém, foge do escopo deste trabalho.
+Outra proposta é comparar o uso de modelos de capacidades diferentes. Neste
+trabalho, todas as atividades foram executadas com o Claude Opus 5.5, com
+esforço médio. Como o resultado de uma atividade é a entrada da próxima, pode-se
+verificar se basta usar o modelo mais capaz na preparação e nas primeiras
+atividades, que formam a base das demais, e um modelo menor nas outras,
+avaliando a qualidade, o custo e o tempo.
+Propõe-se ainda automatizar o disparo dos agentes, todos de uma vez e mantendo
+os contextos isolados, para tornar a execução menos cansativa, e estudar formas
+de reduzir os delírios antes da revisão.
 Por fim, propõe-se comparar a execução com agentes independentes, como neste
 trabalho, com a execução em um único agente que simula todos os membros ativos,
-para medir quanto o isolamento de contexto reduz a similaridade entre as
-versões dos membros.
+para medir quanto o isolamento de contexto reduz a similaridade entre as versões
+dos membros.

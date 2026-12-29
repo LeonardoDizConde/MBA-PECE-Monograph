@@ -1,71 +1,221 @@
-% ============================================================================
-% 4 APLICAÇÃO DO MÉTODO - Modelo de Monografia PECE.
-% Parte principal do trabalho: propostas, análises comparativas, síntese ou
-% extensões de métodos e técnicas, conforme a revisão do capítulo anterior.
-% Use um título adequado ao tema no lugar de "Desenvolvimento".
-% ============================================================================
 \chapter{Aplicação do Método}\label{cap:aplicacao}
 
-O método admite até 12 membros ativos, a ordem de grandeza de um time no
-\emph{Lean Inception}~\cite{caroli2022}. Nesta aplicação, o autor se limita a 3
-agentes. O motivo é o tempo do estudo: cada membro adicional gera uma versão
-por atividade, critica as versões dos demais e exige do autor uma avaliação a
-cada revisão, com até três ajustes ou novas gerações cada, e a quantidade de
-críticas cresce com o número de membros, pois cada um avalia as versões de todos
-os outros. Como o método percorre todas as atividades da agenda, esse esforço
-se repete a cada uma, e três agentes mantêm a execução e o registro viáveis
-para um único avaliador, ainda com perfis diferentes para observar se as visões
-divergem. Por isso, os resultados do Capítulo~\ref{cap:resultados} não mostram
-o efeito de uma equipe maior.
+Este capítulo apresenta a aplicação do método: a prova de conceito, os limites
+da execução e a estrutura dos \emph{prompts}.
+
+\section{Prova de Conceito}\label{sec:prova-de-conceito}
+
+A prova de conceito é a concepção de uma carteira virtual biométrica, um
+sistema de identidade digital em que a pessoa guarda, em um ambiente seguro sob
+o seu controle, credenciais assinadas por emissores confiáveis e só as libera
+depois de se autenticar por biometria feita no próprio aparelho. Quando um
+serviço pede dados, a carteira mostra o que ele quer coletar, separando o
+obrigatório do opcional, e a pessoa decide o que compartilhar. O dado pode ser
+enviado diretamente ou em forma de prova, como ``maior de 18 anos'', sem que
+fotos ou dados desnecessários saiam da carteira.
+
+Ela foi escolhida por um critério prático: o domínio da identificação é
+conhecido, o que permite avaliar o que a LLM produz e compará-lo com o
+esperado. A identificação está presente no cotidiano, como no reconhecimento
+facial para acesso a instalações (residenciais ou corporativas), em
+dispositivos móveis e em \emph{softwares} de diversos tipos. Essa escolha tem
+um custo: como o domínio é conhecido, o estudo não mostra se o método ajuda
+quando quem o usa não conhece o assunto e não consegue julgar o que a LLM traz.
+
+\section{Limites da Execução}\label{sec:limites-aplicacao}
+
+Por causa do tempo do estudo, a execução tem alguns limites. O método não fixa
+o número de membros nem de tentativas, mas aqui foram usados 4 agentes e, em
+cada revisão, 3 rodadas de crítica e 3 ajustes ou novas gerações. Se ao fim do
+limite os agentes ainda não seguissem as suas visões, o facilitador seguiria
+para a próxima etapa com os resultados como estivessem, o que mostraria o que
+acontece quando um erro se propaga entre as atividades.
+
+Para além, devido à restrição do tempo, a execução foi até a quarta atividade,
+a das jornadas dos usuários. As demais, do \emph{brainstorming} de
+funcionalidades ao \emph{canvas} MVP, têm \emph{prompt}, mas não foram
+executadas, e por isso os resultados não dizem como o método se comporta nelas.
 
 \section{Estrutura dos \emph{Prompts}}\label{sec:estrutura-prompts}
 
-Os \emph{prompts} usados na aplicação foram escritos como arquivos Markdown, um
-por atividade e um por etapa do ciclo, e estão reproduzidos no
-Apêndice~\ref{ap:prompts}. Escrevê-los em arquivos, com a mesma estrutura, faz
-com que cada agente receba a tarefa descrita com objetivo, formato e limites,
-como no sistema da Anthropic (Seção~\ref{sec:agente-llm}), e que a execução
-possa ser registrada e repetida.
+Os \emph{prompts} foram escritos como arquivos Markdown, todos com a mesma
+estrutura, e estão no repositório do trabalho
+(\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph}), junto com os
+perfis dos agentes e as saídas de cada atividade. Cada um descreve a tarefa com
+objetivo, formato e limites, como no modelo de orquestrador e subagentes
+(Seção~\ref{sec:orquestrador-subagentes}), e o uso em arquivos permite
+registrar e repetir a execução.
 
-Os \emph{prompts} se dividem em três grupos. O primeiro é o das instruções
-gerais, comum a todas as atividades: ele define o papel do agente como membro
-ativo, que responde a partir da sua personalidade, entrega uma visão concisa e
-explica por que a tem, não inventa empresas, projetos ou fatos, diz o que falta
-em vez de presumir e grava a sua versão no arquivo indicado. Cada \emph{prompt}
-remete a esse arquivo no início, e ele diz como adaptar ao agente o que o livro
-faz em grupo, com \emph{post-its} e quadros, usando tabelas e listas.
+Eles se dividem em dois grupos. O primeiro traz os \emph{prompts} das
+atividades do \emph{Lean Inception}: as instruções gerais, comuns a todas, e um
+\emph{prompt} de geração individual para cada uma das nove atividades da
+agenda. Cada um indica o perfil do agente, a entrada, o objetivo, como
+executar, o resultado esperado, o formato da saída e os limites. O segundo traz
+os \emph{prompts} do fluxo do método: a preparação da equipe, o ajuste de
+versão, a crítica, o elogio e a defesa, a nova geração e o agente organizador.
+Os dados que mudam de uma execução para outra, como o caminho do perfil e do
+arquivo de saída, são campos entre chaves duplas, trocados antes do uso. O
+\emph{kick-off} e o \emph{showcase} não têm \emph{prompt}, pois foram retirados
+do método (Seção~\ref{sec:premissas}).
 
-O segundo grupo é o dos \emph{prompts} de geração individual, um para cada uma
-das nove atividades da agenda, na ordem em que são executadas. Todos têm as
-mesmas seções: quem é o agente, com a indicação do arquivo de personalidade; a
-entrada, com os resultados das atividades anteriores de que a atividade
-precisa; o objetivo da atividade; como executar, com o passo a passo do livro
-de \citeonline{caroli2018} adaptado a um agente; o resultado esperado; um
-exemplo do livro, de outro produto, que serve só para mostrar o formato e o
-nível de detalhe; o formato da saída; os limites; e as referências do site do
-Caroli, para consulta do autor.
+\section{Execução}\label{sec:execucao}
 
-O terceiro grupo é o dos \emph{prompts} do ciclo, que cobrem as demais etapas
-do método. São cinco: a preparação da equipe, usada uma vez com uma LLM comum;
-o ajuste de versão, que traz a sugestão de melhoria do autor; a crítica, o
-elogio e a defesa entre os agentes; a nova geração, em que o agente refaz a
-versão sem receber a versão descartada; e o agente organizador, que reúne as
-versões finais em um documento único, seguindo a regra de decisão da atividade
-quando houver. Cada um traz uma seção de parâmetros, que separa o que é do
-método, e vale para qualquer produto, do que é do estudo, como o número de
-agentes e o limite de tentativas.
+Esta seção relata a preparação da equipe e as quatro primeiras atividades. A
+Tabela~\ref{tab:execucao} resume o que foi produzido, os ajustes pedidos pelo
+facilitador, os \emph{tokens}, o custo e o tempo. O tempo sequencial soma todas
+as chamadas, como se uma só começasse depois do fim da anterior. No tempo
+paralelo, as chamadas de uma mesma etapa (versões individuais, críticas e
+revisões) são disparadas quase ao mesmo tempo, e por isso cada etapa conta
+apenas a sua chamada mais longa. Os tempos estão em horas e minutos. Ao todo,
+foram 85 chamadas e 11.264.500 \emph{tokens}, com um gasto de US\$~132,46,
+valor estimado pelo Claude Code, em 5 horas e 5 minutos de tempo sequencial, ou
+2 horas e 21 minutos em paralelo. O detalhamento por atividade e por etapa do
+método está no Anexo~\ref{anx:gastos}.
 
-Alguns pontos são comuns a todos os \emph{prompts}. Os dados que mudam de uma
-execução para outra, como o caminho da personalidade, dos resultados anteriores
-e do arquivo de saída, são campos entre chaves duplas, trocados antes do uso.
-Os \emph{prompts} de ajuste, de crítica, de nova geração e do organizador não
-reescrevem os arquivos anteriores: cada uso grava um arquivo novo, para
-preservar o histórico. A versão, no formato da atividade, fica em um arquivo
-próprio, que é o único que segue para a etapa seguinte, e o que registra
-mudanças, críticas e origens fica em outro, para que esse registro não
-contamine os agentes seguintes. O \emph{kick-off} e o \emph{showcase} não têm
-\emph{prompt}, porque dependem de pessoas.
+\begin{tabela}{execucao}{Resumo da execução}{o autor.}
+    \setlength{\lightrulewidth}{0.5pt}\setlength{\heavyrulewidth}{0.8pt}
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{p{0.19\textwidth}p{0.24\textwidth}rrrrr}
+        \toprule
+        Atividade & O que foi produzido & Ajustes & \emph{Tokens} & US\$ & Seq.
+        & Par. \\ \midrule
+        Preparação & 4 perfis e a pesquisa prévia & 0 & 163.200 & 2,42 & 0:07 &
+        0:07 \\ \midrule
+        Visão do produto & 7 lacunas e a frase da visão & 0 & 2.267.400 & 26,14
+        & 1:18 & 0:30 \\ \midrule
+        É, não é, faz e não faz & Quadro, 3 objetivos e 9 \emph{trade-offs} & 5
+        & 2.689.800 & 22,41 & 1:01 & 0:28 \\ \midrule
+        Personas & 7 personas e as hipóteses & 6 & 3.233.700 & 38,56 & 1:21 &
+        0:36 \\ \midrule
+        Jornadas & 7 jornadas, de 6 personas & 5 & 2.910.400 & 42,93 & 1:19 &
+        0:41 \\ \midrule
+        Total & & 16 & 11.264.500 & 132,46 & 5:05 & 2:21 \\ \bottomrule
+    \end{tabular}
+\end{tabela}
 
-\section{Considerações do Capítulo}
+Em cada atividade houve 3 rodadas de críticas. Os pedidos registrados são de
+ajuste. Quando todos os agentes deliravam, o facilitador preferiu alterar o
+\emph{prompt} inicial e executar de novo a pedir correções, para que os erros
+não se propagassem.
 
- [Texto.]
+\subsection{Preparação da equipe}
+
+A partir da descrição do produto, a LLM pesquisou casos, normas e artigos e
+propôs quatro membros: uma \emph{product owner}, um pesquisador de UX, uma
+arquiteta e um desenvolvedor móvel. Os perfis e a pesquisa prévia foram usados
+em todas as
+atividades\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/00-preparation}}. % chktex 44
+
+\subsection{Visão do produto}
+
+Os quatro agentes produziram as suas versões e as criticaram sem precisar de
+ajustes. O cliente final não convergiu: três agentes escolheram o titular, e a
+\emph{product owner}, o verificador. O facilitador resolveu o conflito juntando
+as duas visões. O documento único foi gerado duas vezes, porque o primeiro
+trazia quatro frases, uma por
+agente\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/01-product-vision}}. % chktex 44
+
+\subsection{O produto é, não é, faz e não faz}
+
+Os ajustes corrigiram principalmente opiniões fora da área do agente, como o
+desenvolvedor afirmar a conformidade com uma norma e a arquiteta definir
+métricas de negócio. No documento único, o facilitador trocou a ordem dos
+\emph{trade-offs} que saiu da votação: a entrega rápida passou do nível 1 para
+o 7, e a interoperabilidade, do 8 para o
+1\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/02-is-is-not-does-does-not}}. % chktex 44
+
+\subsection{Descrição de personas}
+
+Alguns erros reapareceram depois de corrigidos, como a crítica ao recorte de
+idade de uma persona por quem não é da área de pesquisa com usuários. Houve
+ainda um agente que leu a versão antiga de um colega, e o pesquisador de UX foi
+solicitado a rever a junção de duas personas, que apagava o trabalhador
+informal. O facilitador indicou ao organizador que um ponto apresentado como
+divergência já estava
+resolvido\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/03-personas}}. % chktex 44
+
+\subsection{Jornadas dos usuários}
+
+Os ajustes voltaram a tratar de afirmações fora da área, sobre métricas de
+negócio, comportamento do aparelho e prazos de regulação. O facilitador também
+pediu ao pesquisador de UX que incluísse uma jornada do lado de quem verifica a
+identidade ou justificasse a ausência. Das sete personas, seis receberam
+jornada\footnote{\url{https://github.com/LeonardoDizConde/MBA-PECE-Monograph/tree/main/src/04-user-journeys}}. % chktex 44
+
+\section{Conclusão de Cada Atividade}\label{sec:conclusao-atividades}
+
+Esta seção resume aonde cada atividade chegou, a partir do documento único
+aprovado.
+
+\subsection{Visão do produto}
+
+O produto foi definido como uma carteira de identidade digital no celular, com
+credenciais assinadas por emissores da ICP-Brasil, em que o titular decide o
+que cada serviço recebe. Ela atende tanto os cidadãos que precisam provar quem
+são, ou só um dado seu, quanto os sites, bancos e plataformas que pedem esses
+dados. O seu diferencial é confirmar a identidade no vínculo inicial e nas
+renovações e, a cada uso, entregar uma prova assinada, e não o rosto.
+
+\subsection{O produto é, não é, faz e não faz}
+
+A carteira é controlada pelo titular e não substitui a CIN nem emite
+identidades. Ela entrega só o dado ou a prova pedida, pede a confirmação do
+titular a cada pedido e não envia a biometria para fora do aparelho. Os três
+objetivos tratam da abertura de conta, da prova de idade e da redução do dado
+sensível guardado pelo verificador. As restrições legais e os pisos de
+privacidade e de segurança ficaram fora da ordem dos \emph{trade-offs}, por não
+serem negociáveis.
+
+\subsection{Descrição de personas}
+
+As sete personas cobrem quem usa a carteira e quem verifica ou registra a
+identidade. Do lado de quem usa, Dona Cida é uma aposentada de 60 e poucos
+anos, com um celular de entrada, que depende da neta quando um aplicativo pede
+algo novo e teme golpes. Edvaldo vive de entregas e consertos, tem um celular
+barato, sem biometria forte, e pouco pacote de dados. Lia é cega, usa leitor de
+tela e precisa passar sozinha pelas etapas de segurança. Bia tem uns 24 anos,
+resolve quase tudo pelo celular e quer provar a idade e abrir contas sem
+espalhar o documento e a \emph{selfie}.
+
+Do outro lado, a gerente do funil cuida do cadastro de clientes em um banco e
+precisa reduzir a fraude sem perder conversão. Paula responde pela aferição de
+idade em uma plataforma e precisa cumprir o ECA Digital. Sandra é agente de
+registro, faz o vínculo assistido de quem é barrado no aplicativo e entra como
+parceira, e não como usuária. O documento termina com uma lista de hipóteses a
+testar.
+
+\subsection{Jornadas dos usuários}
+
+As sete jornadas descrevem como seis das personas agem hoje, sem o produto.
+
+Edvaldo precisa de uma conta para receber por Pix. Sem uma, passa a chave de um
+parente. Ao tentar abrir a sua, apaga fotos para baixar o aplicativo, tem o
+documento e a \emph{selfie} recusados pela câmera ruim e só consegue no dia
+seguinte. No pior caso, desiste ou descobre uma conta aberta no seu nome.
+
+Lia quer abrir uma conta sozinha, mas a prova de vida pede para centralizar o
+rosto sem guia de voz. Depois de várias tentativas, vai à agência com um
+acompanhante: a conta é aberta, mas não por ela sozinha.
+
+Dona Cida recebe um aviso para confirmar o cadastro pelo aplicativo, não sabe
+se é golpe e espera a neta. A neta faz tudo por ela, que termina sem saber o
+que autorizou e com a sua senha nas mãos de outra pessoa.
+
+Bia tem duas jornadas. Na primeira, uma plataforma pede que ela prove a
+maioridade, e ela entrega documento e rosto a uma empresa que não conhece, ou
+desiste. Na segunda, tem o celular roubado no ônibus, corre para bloquear
+aparelho, linha e aplicativos e, no celular novo, refaz a validação banco por
+banco.
+
+A gerente do funil parte de uma conta aprovada para a pessoa errada, investiga
+o que o fornecedor conferiu, consulta o jurídico e o time técnico e testa um
+novo método em parte dos cadastros. O risco é a integração ficar cara e o
+endurecimento das regras afastar clientes verdadeiros.
+
+Paula precisa adaptar a plataforma ao ECA Digital até março de 2027. Ela
+classifica os recursos por risco, compara os métodos, contrata um fornecedor e
+acompanha o abandono. O risco é o usuário desistir por não querer entregar os
+seus dados, e quem não tem documento ficar de fora.
+
+A agente de registro ficou sem jornada, porque não usa a carteira.
