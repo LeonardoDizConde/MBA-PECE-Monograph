@@ -1,0 +1,40 @@
+# Actions > Release > Run workflow: cria a tag (scripts/release.sh) e dispara o "Thesis: Build PDF"
+# nela, que compila, valida as regras da ABNT e publica a release.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Ex.: v1.2.3 (vazio: a próxima)"
+        required: false
+
+permissions:
+  contents: write # enviar a tag
+  actions: write # disparar o workflow de build
+
+concurrency:
+  group: release
+
+jobs:
+  tag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Create the tag
+        id: tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sh scripts/release.sh "$VERSION"
+
+      # Uma tag enviada com o GITHUB_TOKEN não dispara o "on: push: tags": o disparo é explícito.
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.version }}
+        run: gh workflow run thesis-build-pdf.yml --ref "$TAG"

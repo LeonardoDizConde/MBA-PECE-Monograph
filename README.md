@@ -66,6 +66,10 @@ make thesis:help           # mostra todos os outros comandos
 
 Quem já tem o TeX Live instalado pode usar `make thesis:native:build:main`.
 
+## Publicar uma release
+
+No GitHub, em **Actions > Release > Run workflow**, na `main`. O campo de versão é opcional: vazio, usa a próxima (a primeira é `v1.0.0`). O workflow cria a tag, compila o PDF, valida as regras da ABNT e publica a release.
+
 ## Repetir o método em outro produto
 
 O capítulo 4 da monografia descreve o método, e [`prompt-templates/README.md`](prompt-templates/README.md) explica cada *prompt* e os campos a preencher. Em resumo:
